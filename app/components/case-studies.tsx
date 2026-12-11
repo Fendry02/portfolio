@@ -71,7 +71,7 @@ export default function CaseStudies() {
             Quatre projets, vus de près.
           </h2>
           <p className="mt-6 max-w-2xl text-base leading-7 text-base-content/70 md:text-lg md:leading-8">
-            Chaque projet part d’un blocage concret : inspirer confiance,
+            Chaque projet part d’un blocage concret&nbsp;: inspirer confiance,
             clarifier une offre ou rendre une action évidente sur mobile.
           </p>
         </div>

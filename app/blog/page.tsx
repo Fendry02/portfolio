@@ -13,7 +13,7 @@ import {
 const pagePath = '/blog'
 const pageTitle = 'Conseils n8n et création de site web'
 const pageDescription =
-  'Conseils concrets sur l’automatisation n8n et la création de site web : des méthodes pour clarifier un processus, une offre et les prochaines actions.'
+  'Conseils concrets sur l’automatisation n8n et la création de site web\u00a0: des méthodes pour clarifier un processus, une offre et les prochaines actions.'
 
 export const metadata = buildPageMetadata({
   title: pageTitle,
@@ -67,7 +67,7 @@ export default async function BlogIndexPage() {
             Conseils n8n et création de site web.
           </h1>
           <p className="mt-7 max-w-2xl text-base leading-7 text-base-content/70 md:text-lg md:leading-8">
-            Des méthodes concrètes pour décider plus simplement : rendre un
+            Des méthodes concrètes pour décider plus simplement&nbsp;: rendre un
             processus plus fiable, clarifier une présence en ligne et savoir où
             l’automatisation peut réellement aider.
           </p>
@@ -108,7 +108,7 @@ export default async function BlogIndexPage() {
                   </time>
                   <Link
                     href={`/blog/${post.slug}`}
-                    aria-label={`Lire l’article : ${post.title}`}
+                    aria-label={`Lire l’article\u00a0: ${post.title}`}
                     className="interactive shrink-0 text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
                   >
                     Lire l’article →

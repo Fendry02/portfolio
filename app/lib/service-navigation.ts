@@ -79,7 +79,7 @@ const serviceResources: Partial<
   '/services/creation-site-web-lyon': [
     {
       href: '/blog/prix-site-vitrine-lyon',
-      title: 'Prix d’un site vitrine à Lyon : comparer les devis',
+      title: 'Prix d’un site vitrine à Lyon\u00a0: comparer les devis',
       description:
         'Les contenus, fonctionnalités et frais récurrents à vérifier avant de choisir un prestataire.',
     },
@@ -99,25 +99,26 @@ const serviceResources: Partial<
     },
     {
       href: '/blog/audit-informatique-lyon-processus-automatisation',
-      title: 'Audit informatique à Lyon : quels processus automatiser ?',
+      title:
+        'Audit informatique à Lyon\u00a0: quels processus automatiser\u00a0?',
       description:
         'Préparer les exemples, les outils et les règles à examiner avant de construire un workflow.',
     },
     {
       href: '/blog/prix-automatisation-n8n',
-      title: 'Prix d’une automatisation n8n : comprendre le devis',
+      title: 'Prix d’une automatisation n8n\u00a0: comprendre le devis',
       description:
         'Distinguer le cadrage, les intégrations et les tests de l’hébergement et de la maintenance.',
     },
     {
       href: '/blog/n8n-ou-make-pme',
-      title: 'n8n ou Make : lequel choisir pour une PME ?',
+      title: 'n8n ou Make\u00a0: lequel choisir pour une PME\u00a0?',
       description:
         'Comparer la facturation, l’hébergement des données et la maintenance avant de choisir l’outil.',
     },
     {
       href: '/blog/heberger-n8n-cloud-ou-serveur',
-      title: 'Héberger n8n : n8n Cloud ou votre propre serveur ?',
+      title: 'Héberger n8n\u00a0: n8n Cloud ou votre propre serveur\u00a0?',
       description:
         'Mesurer ce que l’auto-hébergement demande en sauvegardes, mises à jour et conformité RGPD.',
     },

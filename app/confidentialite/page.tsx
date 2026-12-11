@@ -4,7 +4,7 @@ import { buildPageMetadata, siteConfig } from '@/app/lib/seo'
 
 const pageTitle = 'Politique de confidentialité'
 const pageDescription =
-  'Politique de confidentialité du site de Benoit Bruynbroeck : données collectées, finalités, durée de conservation et vos droits RGPD.'
+  'Politique de confidentialité du site de Benoit Bruynbroeck\u00a0: données collectées, finalités, durée de conservation et vos droits RGPD.'
 const pagePath = '/confidentialite'
 
 export const metadata = buildPageMetadata({
@@ -28,7 +28,7 @@ export default function ConfidentialitePage() {
         Politique de confidentialité
       </h1>
       <p className="mt-4 text-sm text-base-content/65">
-        Dernière mise à jour : juillet 2026
+        Dernière mise à jour&nbsp;: juillet 2026
       </p>
 
       <div className="mt-12 space-y-12">

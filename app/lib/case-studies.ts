@@ -15,6 +15,8 @@ export type CaseStudy = {
   stack: readonly string[]
   image: string
   imageAlt: string
+  /** A phone screenshot: shown whole instead of cropped to the frame. */
+  portraitImage?: { width: number; height: number }
   href: string
   /** Dedicated page on this site, when the project has one. */
   productPage?: '/quoiporter'
@@ -93,13 +95,14 @@ export const caseStudies = [
     sector: 'Application mobile météo',
     city: 'Disponible sur l’App Store',
     challenge:
-      'Répondre à la question « quoi mettre ? » sans présenter une succession de cartes météo à décoder.',
+      'Répondre à la question «\u00a0quoi mettre\u00a0?\u00a0» sans présenter une succession de cartes météo à décoder.',
     solution:
       'Une application iPhone qui lit les prévisions de la ville choisie et propose une tenue, les éléments à emporter et une vue de la semaine.',
     impact:
-      'Une réponse disponible en quelques secondes, dans l’app comme dans le widget « Tenue du jour ».',
+      'Une réponse disponible en quelques secondes, dans l’app comme dans le widget «\u00a0Tenue du jour\u00a0».',
     stack: ['Expo', 'React Native', 'Open-Meteo', 'Widget iOS'],
     image: '/quoiporter/tenue-du-jour.png',
+    portraitImage: { width: 1320, height: 2868 },
     imageAlt:
       'Capture de QuoiPorter affichant une tenue conseillée selon la météo du jour',
     href: 'https://apps.apple.com/fr/app/quoiporter/id6801611537',

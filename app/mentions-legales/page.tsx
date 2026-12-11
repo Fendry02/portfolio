@@ -4,7 +4,7 @@ import { buildPageMetadata, siteConfig } from '@/app/lib/seo'
 
 const pageTitle = 'Mentions légales'
 const pageDescription =
-  'Mentions légales du site de Benoit Bruynbroeck : éditeur, hébergeur et informations légales.'
+  'Mentions légales du site de Benoit Bruynbroeck\u00a0: éditeur, hébergeur et informations légales.'
 const pagePath = '/mentions-legales'
 
 export const metadata = buildPageMetadata({
@@ -30,7 +30,7 @@ export default function MentionsLegalesPage() {
         Mentions légales
       </h1>
       <p className="mt-4 text-sm text-base-content/65">
-        Dernière mise à jour : juillet 2026
+        Dernière mise à jour&nbsp;: juillet 2026
       </p>
 
       <div className="mt-12 space-y-12">

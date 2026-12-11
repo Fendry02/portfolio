@@ -1,7 +1,7 @@
-import type { JsonLdNode } from '@/app/lib/seo'
+import { plainSpaces, type JsonLdNode } from '@/app/lib/seo'
 
 export function serializeJsonLd(data: JsonLdNode): string {
-  return JSON.stringify(data).replace(/</g, '\\u003c')
+  return plainSpaces(JSON.stringify(data)).replace(/</g, '\\u003c')
 }
 
 export default function JsonLd({ data }: { data: JsonLdNode }) {

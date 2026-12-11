@@ -210,6 +210,13 @@ export function createStaticSitemapEntries() {
   }))
 }
 
+// Visible copy keeps French non-breaking spaces (« ; », « ? »…); titles,
+// descriptions and structured data get plain spaces so search results and
+// share cards read the same everywhere.
+export function plainSpaces(text: string): string {
+  return text.replace(/[\u00a0\u202f]/g, ' ')
+}
+
 function withBrand(title: string): string {
   return title.includes(siteConfig.name)
     ? title
@@ -240,6 +247,9 @@ export function buildPageMetadata({
   index = true,
   article,
 }: PageMetadataInput): Metadata {
+  title = plainSpaces(title)
+  description = plainSpaces(description)
+  image = { ...image, alt: plainSpaces(image.alt) }
   const canonical = absoluteUrl(path)
   const socialTitle = withBrand(title)
   // Google truncates around 60 characters: long titles keep their keywords

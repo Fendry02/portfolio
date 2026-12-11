@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import CaseStudyImage from '@/app/components/case-study-image'
 import Link from 'next/link'
 
 import JsonLd from '@/app/components/json-ld'
@@ -14,7 +14,7 @@ import {
 const pagePath = '/realisations'
 const pageTitle = 'Réalisations web et applications'
 const pageDescription =
-  'Études de cas de Benoit Bruynbroeck : sites web, applications et expériences numériques conçus pour clarifier une offre et aider une activité à avancer.'
+  'Études de cas de Benoit Bruynbroeck\u00a0: sites web, applications et expériences numériques conçus pour clarifier une offre et aider une activité à avancer.'
 
 export const metadata = buildPageMetadata({
   title: pageTitle,
@@ -76,12 +76,10 @@ export default function CaseStudiesPage() {
               className="group flex flex-col overflow-hidden rounded-xl bg-base-200/70"
             >
               <div className="relative aspect-[16/10] bg-base-200">
-                <Image
-                  src={caseStudy.image}
-                  alt={caseStudy.imageAlt}
-                  fill
+                <CaseStudyImage
+                  caseStudy={caseStudy}
                   sizes="(max-width: 767px) 100vw, 50vw"
-                  className="object-cover object-top transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.02]"
+                  className="transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.02]"
                 />
               </div>
               <div className="flex flex-1 flex-col p-6">

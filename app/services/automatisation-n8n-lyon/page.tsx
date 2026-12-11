@@ -26,7 +26,7 @@ import {
 const pagePath = serviceRoutes.automationN8nLyon
 const pageTitle = 'Automatisation n8n à Lyon'
 const pageDescription =
-  'Automatisation n8n à Lyon : connectez CRM, formulaires et outils métier. Audit des processus, workflows sur mesure, supervision et devis adapté à votre PME.'
+  'Automatisation n8n à Lyon\u00a0: connectez CRM, formulaires et outils métier. Audit des processus, workflows sur mesure, supervision et devis adapté à votre PME.'
 
 const useCases = [
   {
@@ -77,43 +77,44 @@ const processSteps = [
 
 const faqItems = [
   {
-    question: 'Combien coûte une automatisation n8n sur mesure ?',
+    question: 'Combien coûte une automatisation n8n sur mesure\u00a0?',
     answer:
-      'Le devis dépend des outils à connecter, de leurs API, des règles métier et des erreurs à traiter. Je distingue le cadrage, le développement et les tests des frais récurrents : hébergement n8n, abonnements des outils, éventuelles API d’IA et maintenance. Un exemple de processus et quelques données représentatives permettent de préciser le périmètre.',
+      'Le devis dépend des outils à connecter, de leurs API, des règles métier et des erreurs à traiter. Je distingue le cadrage, le développement et les tests des frais récurrents\u00a0: hébergement n8n, abonnements des outils, éventuelles API d’IA et maintenance. Un exemple de processus et quelques données représentatives permettent de préciser le périmètre.',
   },
   {
-    question: 'Faut-il choisir n8n Cloud ou un hébergement sur son serveur ?',
+    question:
+      'Faut-il choisir n8n Cloud ou un hébergement sur son serveur\u00a0?',
     answer:
       'Le choix dépend de vos contraintes et de la personne qui exploitera le service. n8n Cloud simplifie la gestion de l’infrastructure. Un hébergement sur votre serveur demande de prévoir les mises à jour, sauvegardes, accès et surveillance. Ces responsabilités sont définies au cadrage.',
   },
   {
-    question: 'Que faut-il préparer pour un audit de vos processus ?',
+    question: 'Que faut-il préparer pour un audit de vos processus\u00a0?',
     answer:
       'Décrivez une tâche répétitive, les logiciels concernés, son volume, les difficultés rencontrées et le résultat attendu. Un exemple anonymisé d’entrée et de sortie aide à comprendre le flux. Ce diagnostic porte sur les processus et les intégrations entre outils. Pour un audit de cybersécurité, de réseau ou de parc informatique, il faut un spécialiste de ce périmètre.',
   },
   {
-    question: 'Mon équipe pourra-t-elle reprendre les workflows ?',
+    question: 'Mon équipe pourra-t-elle reprendre les workflows\u00a0?',
     answer:
       'La livraison comprend le workflow documenté, ses règles, les outils connectés et la procédure à suivre en cas d’incident. Nous précisons qui possède les comptes, qui reçoit les alertes et qui prend en charge les évolutions pour que votre équipe sache exploiter le flux.',
   },
   {
-    question: 'Quelles tâches peut-on automatiser avec n8n ?',
+    question: 'Quelles tâches peut-on automatiser avec n8n\u00a0?',
     answer:
-      'n8n est adapté aux processus qui font circuler des données entre plusieurs outils : formulaires, CRM, emails, bases de données, facturation, support, reporting ou API métier. Je commence par vérifier que le volume et la fréquence justifient réellement l’automatisation.',
+      'n8n est adapté aux processus qui font circuler des données entre plusieurs outils\u00a0: formulaires, CRM, emails, bases de données, facturation, support, reporting ou API métier. Je commence par vérifier que le volume et la fréquence justifient réellement l’automatisation.',
   },
   {
-    question: 'Faut-il remplacer les outils déjà en place ?',
+    question: 'Faut-il remplacer les outils déjà en place\u00a0?',
     answer:
       'Non. Le plus souvent, n8n sert de couche d’orchestration entre vos outils existants. Il récupère une information, applique des règles puis déclenche les bonnes actions sans imposer un nouveau logiciel à toute l’équipe.',
   },
   {
     question:
-      'Peut-on intégrer de l’intelligence artificielle dans un workflow n8n ?',
+      'Peut-on intégrer de l’intelligence artificielle dans un workflow n8n\u00a0?',
     answer:
       'Oui, pour classer, résumer, extraire ou générer du contenu lorsque le résultat peut être contrôlé. Je conserve des règles déterministes et une validation humaine dès que le risque métier le demande.',
   },
   {
-    question: 'Que se passe-t-il si une automatisation échoue ?',
+    question: 'Que se passe-t-il si une automatisation échoue\u00a0?',
     answer:
       'Un workflow professionnel doit rendre ses erreurs visibles. Je prévois les journaux, alertes, tentatives de reprise et procédures manuelles adaptées pour éviter qu’un échec reste silencieux.',
   },
@@ -282,16 +283,18 @@ export default function AutomationN8nLyonPage() {
           </div>
           <div className="space-y-6">
             <p className={bodyText}>
-              Avant de développer, j’examine une tâche précise avec vous : qui
-              la réalise, à quelle fréquence, dans quels outils et avec quelles
-              exceptions. Le diagnostic permet de décider si une automatisation
-              n8n est utile ou si une simplification du processus suffit.
+              Avant de développer, j’examine une tâche précise avec vous&nbsp;:
+              qui la réalise, à quelle fréquence, dans quels outils et avec
+              quelles exceptions. Le diagnostic permet de décider si une
+              automatisation n8n est utile ou si une simplification du processus
+              suffit.
             </p>
             <p className={bodyText}>
               Vous obtenez une cartographie du flux, les points de ressaisie,
               les accès et API à vérifier, puis un périmètre de réalisation. Le
-              devis distingue la construction du workflow de son exploitation :
-              hébergement, abonnements, surveillance et maintenance.
+              devis distingue la construction du workflow de son
+              exploitation&nbsp;: hébergement, abonnements, surveillance et
+              maintenance.
             </p>
             <Link
               href="/blog/audit-informatique-lyon-processus-automatisation"
@@ -306,7 +309,7 @@ export default function AutomationN8nLyonPage() {
       <section className="qclay-section py-20 lg:py-28">
         <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <h2 className={`max-w-3xl ${sectionTitle}`}>
-            Exemple : du formulaire au CRM.
+            Exemple&nbsp;: du formulaire au CRM.
           </h2>
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[

@@ -54,7 +54,7 @@ export default function Footer() {
     <footer className="qclay-site-footer border-t border-base-300">
       <div className="mx-auto max-w-6xl px-6 py-14 lg:px-10">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
-          <div className="max-w-sm">
+          <div className="max-w-sm sm:col-span-2 lg:col-span-1">
             <BrandLogo size="sm" />
             <p className="mt-4 text-sm leading-6 text-base-content/60">
               Développeur web freelance à Lyon pour vos sites, applications et

@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import citizenplane from '@/public/works/citizenplane.webp'
-import businessDecision from '@/public/works/business-decision.webp'
+import businessDecision from '@/public/works/business-decision-mark.webp'
 import openclassrooms from '@/public/works/openclassrooms.webp'
 import electreau from '@/public/works/electreau.png'
 import petitnid from '@/public/works/petitnid.png'
@@ -111,7 +111,7 @@ const offers: Offer[] = [
     ],
     examples: [
       'Former une équipe marketing à rédiger plus vite avec l’IA',
-      'Atelier « prompts » pour automatiser les réponses du support client',
+      'Atelier «\u00a0prompts\u00a0» pour automatiser les réponses du support client',
     ],
   },
 ]
@@ -228,7 +228,7 @@ export default async function Home() {
               </h2>
             </div>
             <p className="max-w-sm text-base leading-7 text-base-content/65 md:pb-2">
-              Sites, applications, automatisations n8n et formation IA :
+              Sites, applications, automatisations n8n et formation IA&nbsp;:
               l’essentiel de ce que je construis, en une vidéo.
             </p>
           </div>
@@ -300,9 +300,10 @@ export default async function Home() {
               Quatre services, un seul interlocuteur.
             </h2>
             <p className={`mt-6 max-w-2xl ${leadText}`}>
-              J’accompagne les PME et indépendants à Lyon : création de site
-              vitrine, application métier, automatisation n8n et formation IA.
-              Chaque service commence par votre besoin et un périmètre clair.
+              J’accompagne les PME et indépendants à Lyon&nbsp;: création de
+              site vitrine, application métier, automatisation n8n et formation
+              IA. Chaque service commence par votre besoin et un périmètre
+              clair.
             </p>
           </div>
 

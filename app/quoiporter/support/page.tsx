@@ -30,9 +30,9 @@ export default function QuoiPorterSupportPage() {
         Support
       </h1>
       <p className="mt-6 text-lg leading-8 text-base-content/75">
-        QuoiPorter répond à une seule question : qu’est-ce que je mets ? Si la
-        réponse te paraît fausse ou si quelque chose bloque, écris-nous — on lit
-        tout.
+        QuoiPorter répond à une seule question&nbsp;: qu’est-ce que je
+        mets&nbsp;? Si la réponse te paraît fausse ou si quelque chose bloque,
+        écris-nous — on lit tout.
       </p>
 
       <div className="mt-12 space-y-12">
@@ -45,28 +45,29 @@ export default function QuoiPorterSupportPage() {
           </p>
           <p className={body}>
             Pour un problème d’affichage, dis-nous ta ville et le moment de la
-            journée : c’est presque toujours suffisant pour reproduire le souci.
+            journée&nbsp;: c’est presque toujours suffisant pour reproduire le
+            souci.
           </p>
         </section>
 
         <section className="space-y-3">
           <h2 className={heading}>L’app ne trouve pas ma position</h2>
           <p className={question}>
-            « On me demande une ville alors que j’ai un GPS. »
+            «&nbsp;On me demande une ville alors que j’ai un GPS.&nbsp;»
           </p>
           <p className={body}>
             L’autorisation de localisation a probablement été refusée. Tu peux
             la rétablir dans les réglages de ton téléphone, à la fiche de
-            QuoiPorter. Ce n’est pas obligatoire : ouvre la recherche de ville,
-            tape « Paris », « Lisbonne » ou n’importe quel autre nom, et l’app
-            retiendra ce lieu pour les fois suivantes.
+            QuoiPorter. Ce n’est pas obligatoire&nbsp;: ouvre la recherche de
+            ville, tape «&nbsp;Paris&nbsp;», «&nbsp;Lisbonne&nbsp;» ou n’importe
+            quel autre nom, et l’app retiendra ce lieu pour les fois suivantes.
           </p>
         </section>
 
         <section className="space-y-3">
           <h2 className={heading}>La tenue ne me correspond pas</h2>
           <p className={question}>
-            « Je suis toujours plus frileux que ce qu’on me propose. »
+            «&nbsp;Je suis toujours plus frileux que ce qu’on me propose.&nbsp;»
           </p>
           <p className={body}>
             Le vestiaire dans lequel les tenues sont choisies est réglable
@@ -79,7 +80,7 @@ export default function QuoiPorterSupportPage() {
         <section className="space-y-3">
           <h2 className={heading}>Le widget n’est pas à jour</h2>
           <p className={question}>
-            « L’écran d’accueil me montre la tenue d’hier. »
+            «&nbsp;L’écran d’accueil me montre la tenue d’hier.&nbsp;»
           </p>
           <p className={body}>
             iOS et Android limitent la fréquence à laquelle un widget peut se
@@ -91,7 +92,7 @@ export default function QuoiPorterSupportPage() {
 
         <section className="space-y-3">
           <h2 className={heading}>Aucune prévision ne s’affiche</h2>
-          <p className={question}>« L’écran reste vide. »</p>
+          <p className={question}>«&nbsp;L’écran reste vide.&nbsp;»</p>
           <p className={body}>
             Une connexion internet est nécessaire pour aller chercher le
             bulletin. Les prévisions viennent d’{' '}
@@ -111,9 +112,9 @@ export default function QuoiPorterSupportPage() {
         <section className="space-y-3">
           <h2 className={heading}>Supprimer mes données</h2>
           <p className={body}>
-            Il n’y a rien à supprimer ailleurs que sur ton téléphone : le lieu
-            et les préférences ne quittent jamais l’appareil. Désinstaller l’app
-            efface tout. Le détail est sur la page{' '}
+            Il n’y a rien à supprimer ailleurs que sur ton téléphone&nbsp;: le
+            lieu et les préférences ne quittent jamais l’appareil. Désinstaller
+            l’app efface tout. Le détail est sur la page{' '}
             <Link href="/quoiporter/confidentialite" className={link}>
               confidentialité
             </Link>

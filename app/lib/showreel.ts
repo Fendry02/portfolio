@@ -7,7 +7,7 @@ export const showreelVideo = {
   portraitQuery: '(max-width: 40rem)',
   title: 'Benoit Bruynbroeck, développeur web freelance à Lyon, en 30 secondes',
   description:
-    'Sites web vitrines, applications web et mobile, automatisations n8n et formation IA : un aperçu en 30 secondes de ce que je construis pour les entreprises.',
+    'Sites web vitrines, applications web et mobile, automatisations n8n et formation IA\u00a0: un aperçu en 30 secondes de ce que je construis pour les entreprises.',
   duration: 30,
   // First production deployment containing the video (Vercel READY timestamp).
   uploadDate: '2026-09-26T12:24:17.944Z',

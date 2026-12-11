@@ -21,7 +21,7 @@ export default function CustomAppLyonPage() {
       title={pageTitle}
       description={pageDescription}
       hero="Application web sur mesure à Lyon."
-      intro="Je conçois des applications web qui remplacent un processus dispersé par un outil clair, fiable et utilisable au quotidien. Le but : faire circuler la bonne information au bon moment, sans ajouter un logiciel de plus."
+      intro="Je conçois des applications web qui remplacent un processus dispersé par un outil clair, fiable et utilisable au quotidien. Le but&nbsp;: faire circuler la bonne information au bon moment, sans ajouter un logiciel de plus."
       problemTitle="Quand le tableur partagé ne suffit plus."
       problem={[
         'Quand un processus métier repose sur des fichiers, des emails et plusieurs outils, les décisions deviennent lentes et les informations importantes se perdent. Une application sur mesure part de ce qui bloque réellement le travail, puis donne une forme simple aux étapes, données et règles utiles.',
@@ -46,7 +46,7 @@ export default function CustomAppLyonPage() {
         },
         {
           title: 'Construire et tester avec les utilisateurs',
-          text: 'Les retours terrain guident les ajustements : vocabulaire, exceptions, droits et enchaînement des actions.',
+          text: 'Les retours terrain guident les ajustements\u00a0: vocabulaire, exceptions, droits et enchaînement des actions.',
         },
         {
           title: 'Faire évoluer sans repartir de zéro',
@@ -73,22 +73,23 @@ export default function CustomAppLyonPage() {
       ]}
       faqItems={[
         {
-          question: 'Quand une application sur mesure est-elle pertinente ?',
+          question:
+            'Quand une application sur mesure est-elle pertinente\u00a0?',
           answer:
             'Lorsqu’un processus important ne tient plus dans des outils généralistes, ou quand leur assemblage coûte plus de temps qu’il n’en fait gagner. Le cadrage sert justement à vérifier cette pertinence avant de développer.',
         },
         {
-          question: 'Peut-on commencer petit ?',
+          question: 'Peut-on commencer petit\u00a0?',
           answer:
             'Oui. Une première version peut se concentrer sur un parcours, une équipe ou une décision. L’essentiel est qu’elle soit utilisable et qu’elle prépare les évolutions suivantes sans promettre tout dès le départ.',
         },
         {
-          question: 'L’application peut-elle se connecter à nos outils ?',
+          question: 'L’application peut-elle se connecter à nos outils\u00a0?',
           answer:
-            'Oui, lorsque les outils proposent les accès nécessaires. Les connexions sont priorisées selon leur utilité : éviter une ressaisie, synchroniser une information importante ou déclencher une action clairement définie.',
+            'Oui, lorsque les outils proposent les accès nécessaires. Les connexions sont priorisées selon leur utilité\u00a0: éviter une ressaisie, synchroniser une information importante ou déclencher une action clairement définie.',
         },
         {
-          question: 'Qui garde la main après la mise en ligne ?',
+          question: 'Qui garde la main après la mise en ligne\u00a0?',
           answer:
             'Vous conservez la visibilité sur le fonctionnement, les accès et les décisions d’évolution. Je documente la base construite pour que la suite ne dépende pas d’une boîte noire.',
         },

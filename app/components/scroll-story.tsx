@@ -115,7 +115,7 @@ export default function ScrollStory() {
               ans à livrer des produits utiles.
             </h2>
             <p className="mt-7 max-w-lg text-base leading-7 text-base-content/72 md:text-lg md:leading-8">
-              Avec un objectif clair : des clients, du chiffre ou du temps
+              Avec un objectif clair&nbsp;: des clients, du chiffre ou du temps
               gagné. Puis je vous laisse la main sur une solution durable.
             </p>
           </div>

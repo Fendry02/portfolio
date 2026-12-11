@@ -13,7 +13,7 @@ import {
 
 const pageTitle = 'Services web et automatisation à Lyon'
 const pageDescription =
-  'Développeur freelance à Lyon : création de site web, application métier sur mesure, automatisation n8n et formation IA. Choisissez selon votre besoin.'
+  'Développeur freelance à Lyon\u00a0: création de site web, application métier sur mesure, automatisation n8n et formation IA. Choisissez selon votre besoin.'
 
 export const metadata = buildPageMetadata({
   title: pageTitle,
@@ -78,7 +78,7 @@ export default function ServicesPage() {
       <section className="border-y border-base-300 py-16 lg:py-24">
         <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <h2 className="font-display text-3xl font-semibold tracking-tight">
-            Quel problème voulez-vous résoudre ?
+            Quel problème voulez-vous résoudre&nbsp;?
           </h2>
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             {serviceOffers.map((offer) => (
@@ -115,7 +115,7 @@ export default function ServicesPage() {
         <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-10 lg:grid-cols-2">
           <div>
             <h2 className="font-display text-3xl font-semibold tracking-tight">
-              Un projet qui touche plusieurs services ?
+              Un projet qui touche plusieurs services&nbsp;?
             </h2>
             <p className="mt-5 text-base leading-7 text-base-content/70">
               Un site peut alimenter votre CRM, une application peut déclencher

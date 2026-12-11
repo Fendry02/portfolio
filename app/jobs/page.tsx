@@ -3,7 +3,7 @@ import Link from 'next/link'
 
 import profile from '@/public/profile.jpg'
 import citizenplane from '@/public/works/citizenplane.webp'
-import businessDecision from '@/public/works/business-decision.webp'
+import businessDecision from '@/public/works/business-decision-mark.webp'
 import openclassrooms from '@/public/works/openclassrooms.webp'
 import JsonLd from '../components/json-ld'
 import {
@@ -472,7 +472,7 @@ export default function Jobs() {
                         alt={`${role.company} logo`}
                         width={48}
                         height={48}
-                        className="h-12 w-12 shrink-0 rounded-md object-cover"
+                        className="h-12 w-12 shrink-0 rounded-md bg-white object-cover ring-1 ring-base-content/10"
                       />
                     ) : (
                       <div

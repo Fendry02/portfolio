@@ -10,9 +10,9 @@ import {
 
 const pagePath = '/quoiporter'
 const appStoreUrl = 'https://apps.apple.com/fr/app/quoiporter/id6801611537'
-const pageTitle = 'Quoi porter selon la météo ?'
+const pageTitle = 'Quoi porter selon la météo\u00a0?'
 const pageDescription =
-  'QuoiPorter vous dit quoi mettre selon la météo de votre ville : vêtements, couche, chaussures et ce qu’il faut emporter.'
+  'QuoiPorter vous dit quoi mettre selon la météo de votre ville\u00a0: vêtements, couche, chaussures et ce qu’il faut emporter.'
 
 export const metadata = buildPageMetadata({
   title: pageTitle,
@@ -36,17 +36,17 @@ const softwareApplication = {
 
 const faqItems = [
   {
-    question: 'QuoiPorter a besoin d’un compte ?',
+    question: 'QuoiPorter a besoin d’un compte\u00a0?',
     answer:
-      'Non. Autorisez votre position ou recherchez une ville ; elle reste enregistrée sur votre téléphone.',
+      'Non. Autorisez votre position ou recherchez une ville\u00a0; elle reste enregistrée sur votre téléphone.',
   },
   {
-    question: 'L’app peut-elle afficher mon planning de la semaine ?',
+    question: 'L’app peut-elle afficher mon planning de la semaine\u00a0?',
     answer:
       'Oui. Les sept prochains jours sont accessibles par un simple glissement afin de préparer une journée pluvieuse ou fraîche.',
   },
   {
-    question: 'Mes données servent-elles à la publicité ?',
+    question: 'Mes données servent-elles à la publicité\u00a0?',
     answer:
       'Non. QuoiPorter ne contient ni publicité ni pistage. Consultez la politique de confidentialité dans l’app ou sur le site.',
   },
@@ -88,8 +88,9 @@ export default function QuoiPorterPage() {
               Sachez quoi mettre.
             </h1>
             <p className="mt-7 max-w-lg text-lg leading-8 text-slate-800/80 sm:text-xl">
-              QuoiPorter lit la météo de votre ville et donne une tenue claire :
-              vêtements, couche, chaussures et ce qu’il faut emporter.
+              QuoiPorter lit la météo de votre ville et donne une tenue
+              claire&nbsp;: vêtements, couche, chaussures et ce qu’il faut
+              emporter.
             </p>
             <div className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
               <a href={appStoreUrl} className={appLink}>
@@ -135,9 +136,9 @@ export default function QuoiPorterPage() {
             La météo devient une réponse.
           </h2>
           <p className="mt-6 text-lg leading-8 text-slate-700">
-            Ouvrez l’app le matin. La tenue du jour arrive avant le bulletin :
-            vous savez quoi porter, puis vous regardez les détails seulement si
-            vous en avez besoin.
+            Ouvrez l’app le matin. La tenue du jour arrive avant le
+            bulletin&nbsp;: vous savez quoi porter, puis vous regardez les
+            détails seulement si vous en avez besoin.
           </p>
         </div>
 
@@ -194,9 +195,9 @@ export default function QuoiPorterPage() {
               La réponse reste là.
             </h2>
             <p className="mt-6 text-lg leading-8 text-slate-300">
-              Ajoutez « Tenue du jour » à l’écran d’accueil et consultez la
-              recommandation sans ouvrir l’app. Parce qu’à 8 h 12, vous avez
-              autre chose à faire que déchiffrer une météo.
+              Ajoutez «&nbsp;Tenue du jour&nbsp;» à l’écran d’accueil et
+              consultez la recommandation sans ouvrir l’app. Parce qu’à 8 h 12,
+              vous avez autre chose à faire que déchiffrer une météo.
             </p>
             <a
               href={appStoreUrl}

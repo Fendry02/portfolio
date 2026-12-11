@@ -23,29 +23,30 @@ import {
 const pagePath = serviceRoutes.websiteCreationLyon
 const pageTitle = 'Création de site web à Lyon'
 const pageDescription =
-  'Création de site web à Lyon pour indépendants, artisans, cabinets et PME : stratégie, design, développement Next.js, SEO local et mise en ligne.'
+  'Création de site web à Lyon pour indépendants, artisans, cabinets et PME\u00a0: stratégie, design, développement Next.js, SEO local et mise en ligne.'
 
 const faqItems = [
   {
-    question: 'Combien de temps faut-il pour créer un site web professionnel ?',
+    question:
+      'Combien de temps faut-il pour créer un site web professionnel\u00a0?',
     answer:
-      'Pour un site vitrine clair avec quelques pages, le délai dépend surtout de la préparation des contenus et des validations. Je travaille généralement par étapes courtes : cadrage, structure, design, développement, mise en ligne et ajustements.',
+      'Pour un site vitrine clair avec quelques pages, le délai dépend surtout de la préparation des contenus et des validations. Je travaille généralement par étapes courtes\u00a0: cadrage, structure, design, développement, mise en ligne et ajustements.',
   },
   {
     question:
-      'Est-ce qu’un site sur mesure est utile pour une petite activité ?',
+      'Est-ce qu’un site sur mesure est utile pour une petite activité\u00a0?',
     answer:
       'Oui quand le site doit inspirer confiance, expliquer une offre et convertir des visiteurs en prises de contact. L’objectif n’est pas d’ajouter de la complexité, mais de construire une base rapide, lisible, durable et adaptée à l’activité.',
   },
   {
-    question: 'Le référencement local est-il inclus ?',
+    question: 'Le référencement local est-il inclus\u00a0?',
     answer:
-      'La base SEO est intégrée dès la conception : structure de page, titres, contenus, performance, données structurées, sitemap et balises sociales. Pour le référencement local, le contenu doit aussi utiliser les mots et contextes que vos clients recherchent réellement.',
+      'La base SEO est intégrée dès la conception\u00a0: structure de page, titres, contenus, performance, données structurées, sitemap et balises sociales. Pour le référencement local, le contenu doit aussi utiliser les mots et contextes que vos clients recherchent réellement.',
   },
   {
-    question: 'Peut-on faire évoluer le site après la mise en ligne ?',
+    question: 'Peut-on faire évoluer le site après la mise en ligne\u00a0?',
     answer:
-      'Oui. Je privilégie une base technique qui peut évoluer : ajout de pages services, cas clients, formulaire plus avancé, espace admin ou connexion à des outils métier.',
+      'Oui. Je privilégie une base technique qui peut évoluer\u00a0: ajout de pages services, cas clients, formulaire plus avancé, espace admin ou connexion à des outils métier.',
   },
 ] as const
 
@@ -61,11 +62,11 @@ const deliverables = [
 const processSteps = [
   {
     title: 'Clarifier l’objectif',
-    text: 'On commence par le rôle réel du site : générer des demandes, présenter une activité, rassurer avant un rendez-vous ou soutenir une offre déjà vendue ailleurs.',
+    text: 'On commence par le rôle réel du site\u00a0: générer des demandes, présenter une activité, rassurer avant un rendez-vous ou soutenir une offre déjà vendue ailleurs.',
   },
   {
     title: 'Structurer le contenu',
-    text: 'Je transforme les informations importantes en pages lisibles : offre, preuves, zone d’intervention, questions fréquentes, contact et éléments de confiance.',
+    text: 'Je transforme les informations importantes en pages lisibles\u00a0: offre, preuves, zone d’intervention, questions fréquentes, contact et éléments de confiance.',
   },
   {
     title: 'Construire une base fiable',
@@ -246,10 +247,10 @@ export default function WebsiteCreationLyonPage() {
           <div className="space-y-6">
             <p className={bodyText}>
               Beaucoup de sites vitrines donnent une impression correcte, mais
-              ne répondent pas aux questions qui bloquent une prise de contact :
-              est-ce que cette personne comprend mon besoin, est-ce que son
-              offre est claire, est-ce que je peux lui faire confiance, et
-              quelle est la prochaine étape&nbsp;?
+              ne répondent pas aux questions qui bloquent une prise de
+              contact&nbsp;: est-ce que cette personne comprend mon besoin,
+              est-ce que son offre est claire, est-ce que je peux lui faire
+              confiance, et quelle est la prochaine étape&nbsp;?
             </p>
             <p className={bodyText}>
               Mon travail consiste à relier le fond et la technique. Le contenu

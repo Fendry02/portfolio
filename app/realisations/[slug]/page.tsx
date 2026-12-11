@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import CaseStudyImage from '@/app/components/case-study-image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
@@ -101,13 +101,10 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
             </p>
           </div>
           <figure className="relative aspect-[16/10] overflow-hidden rounded-xl bg-base-200">
-            <Image
-              src={caseStudy.image}
-              alt={caseStudy.imageAlt}
-              fill
+            <CaseStudyImage
+              caseStudy={caseStudy}
               priority
               sizes="(max-width: 1024px) 100vw, 55vw"
-              className="object-cover object-top"
             />
           </figure>
         </div>

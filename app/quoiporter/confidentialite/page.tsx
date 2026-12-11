@@ -33,7 +33,7 @@ export default function QuoiPorterConfidentialitePage() {
         même le détail, écrit pour être lu.
       </p>
       <p className="mt-4 text-sm text-base-content/65">
-        Dernière mise à jour : 15 août 2026
+        Dernière mise à jour&nbsp;: 15 août 2026
       </p>
 
       <div className="mt-12 space-y-12">

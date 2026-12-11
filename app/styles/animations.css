@@ -206,6 +206,7 @@
 }
 
 .qclay-hero {
+  position: relative;
   isolation: isolate;
 }
 

@@ -1,13 +1,13 @@
 ---
-title: 'Héberger n8n : n8n Cloud ou votre propre serveur ?'
-description: 'n8n Cloud, serveur loué ou serveur interne : ce que chaque hébergement implique pour la maintenance, les sauvegardes et le RGPD de votre entreprise.'
+title: 'Héberger n8n : n8n Cloud ou votre propre serveur ?'
+description: 'n8n Cloud, serveur loué ou serveur interne : ce que chaque hébergement implique pour la maintenance, les sauvegardes et le RGPD de votre entreprise.'
 datePublished: '2026-10-26'
 dateModified: '2026-10-26'
 servicePath: '/services/automatisation-n8n-lyon'
 cluster: 'automation'
 ---
 
-Un workflow n8n manipule des contacts, des factures et parfois des documents internes. Avant de construire le premier flux, il faut donc décider où il tournera. Le choix porte moins sur la technique que sur une question d’organisation : qui s’occupe de l’instance quand personne ne la regarde ?
+Un workflow n8n manipule des contacts, des factures et parfois des documents internes. Avant de construire le premier flux, il faut donc décider où il tournera. Le choix porte moins sur la technique que sur une question d’organisation&nbsp;: qui s’occupe de l’instance quand personne ne la regarde&nbsp;?
 
 ## Trois façons d’héberger n8n
 
@@ -19,16 +19,16 @@ Un workflow n8n manipule des contacts, des factures et parfois des documents int
 
 ## Ce que l’auto-hébergement demande vraiment
 
-La [documentation d’hébergement](https://docs.n8n.io/hosting/) recommande Docker Compose pour une installation de production. L’installation elle-même va vite ; c’est l’exploitation qui demande de la discipline.
+La [documentation d’hébergement](https://docs.n8n.io/hosting/) recommande Docker Compose pour une installation de production. L’installation elle-même va vite&nbsp;; c’est l’exploitation qui demande de la discipline.
 
-Une instance qu’on peut confier à une PME comprend au minimum :
+Une instance qu’on peut confier à une PME comprend au minimum&nbsp;:
 
-- un accès en HTTPS derrière un proxy, avec des comptes nominatifs et non un identifiant partagé ;
-- une base PostgreSQL plutôt que la base SQLite installée par défaut, dès que les exécutions s’accumulent ;
-- des sauvegardes testées de la base et de la clé `N8N_ENCRYPTION_KEY`, qui chiffre les identifiants enregistrés ([documentation de la clé](https://docs.n8n.io/hosting/configuration/configuration-examples/encryption-key/)) : sans elle, une sauvegarde restaurée ne permet plus de se connecter aux outils ;
+- un accès en HTTPS derrière un proxy, avec des comptes nominatifs et non un identifiant partagé&nbsp;;
+- une base PostgreSQL plutôt que la base SQLite installée par défaut, dès que les exécutions s’accumulent&nbsp;;
+- des sauvegardes testées de la base et de la clé `N8N_ENCRYPTION_KEY`, qui chiffre les identifiants enregistrés ([documentation de la clé](https://docs.n8n.io/hosting/configuration/configuration-examples/encryption-key/))&nbsp;: sans elle, une sauvegarde restaurée ne permet plus de se connecter aux outils&nbsp;;
 - un calendrier de mises à jour et une alerte si l’instance ou un workflow tombe en panne.
 
-Sans ces points, on obtient une installation qui fonctionne jusqu’au premier incident. Le risque typique : un serveur monté pour un essai qui devient indispensable sans que personne ait prévu de le sauvegarder ni de le suivre.
+Sans ces points, on obtient une installation qui fonctionne jusqu’au premier incident. Le risque typique&nbsp;: un serveur monté pour un essai qui devient indispensable sans que personne ait prévu de le sauvegarder ni de le suivre.
 
 ## Le RGPD ne se règle pas avec l’adresse du serveur
 
