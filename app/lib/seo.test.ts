@@ -185,8 +185,9 @@ test('service routes provide a destination for every advertised offer', () => {
     '/services/application-web-sur-mesure-lyon',
   )
   assert.equal(serviceRoutes.aiTrainingLyon, '/services/formation-ia-lyon')
+  const offerUrls: readonly string[] = serviceOffers.map((offer) => offer.url)
   assert.ok(
-    serviceOffers.every((offer) => offer.url !== '/#offres'),
+    !offerUrls.includes('/#offres'),
     'every offer points to a dedicated service page',
   )
 })
@@ -291,10 +292,11 @@ test('buildPageMetadata describes articles with their publication dates', () => 
     article: { publishedTime: '2026-08-11', modifiedTime: '2026-10-02' },
   })
 
-  assert.equal(metadata.openGraph?.type, 'article')
-  assert.equal(metadata.openGraph?.publishedTime, '2026-08-11')
-  assert.equal(metadata.openGraph?.modifiedTime, '2026-10-02')
-  assert.deepEqual(metadata.openGraph?.authors, [siteConfig.url])
+  const openGraph = metadata.openGraph
+  assert.ok(openGraph && 'type' in openGraph && openGraph.type === 'article')
+  assert.equal(openGraph.publishedTime, '2026-08-11')
+  assert.equal(openGraph.modifiedTime, '2026-10-02')
+  assert.deepEqual(openGraph.authors, [siteConfig.url])
 })
 
 test('the professional service points to its Google Business Profile', () => {

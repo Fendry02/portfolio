@@ -7,9 +7,10 @@ import {
   escapeHtml,
   buildSubject,
   buildHtml,
+  type ContactInput,
 } from './contact.ts'
 
-const valid = {
+const valid: ContactInput = {
   name: 'Marie Dupont',
   email: 'marie@example.com',
   projectType: 'Site vitrine',

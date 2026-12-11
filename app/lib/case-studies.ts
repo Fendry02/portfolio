@@ -109,6 +109,6 @@ export const caseStudies = [
   },
 ] as const satisfies readonly CaseStudy[]
 
-export function getCaseStudyBySlug(slug: string) {
+export function getCaseStudyBySlug(slug: string): CaseStudy | undefined {
   return caseStudies.find((caseStudy) => caseStudy.slug === slug)
 }
