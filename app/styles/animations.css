@@ -5,6 +5,8 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-qclay: cubic-bezier(0.22, 1, 0.36, 1);
 
+  /* Press feedback lands faster than anything else: the UI heard you. */
+  --duration-press: 120ms;
   --duration-fast: 140ms;
   --duration-base: 200ms;
   --duration-slow: 280ms;
@@ -85,8 +87,10 @@
   transition: transform var(--duration-base) var(--ease-spring);
 }
 
-.brand-logo:hover .brand-logo-mark {
-  transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+  .brand-logo:hover .brand-logo-mark {
+    transform: translateY(-1px);
+  }
 }
 
 /* ─── Status indicator (static, no pulse) ────────────────────────────── */
@@ -127,8 +131,10 @@
   }
 }
 
+/* Press in fast; the release goes back on the base 200ms curve. */
 .interactive:active {
-  transform: translateY(0) scale(0.985);
+  transform: translateY(0) scale(0.97);
+  transition-duration: var(--duration-press);
 }
 
 .qclay-site-header {
@@ -139,9 +145,10 @@
   background-color: color-mix(in oklch, var(--color-base-100) 92%, transparent);
   backdrop-filter: blur(22px) saturate(170%);
   -webkit-backdrop-filter: blur(22px) saturate(170%);
+  /* Coming back (scrolling up) is the user asking for it: arrive promptly. */
   transition:
-    transform 340ms var(--ease-qclay),
-    opacity 220ms var(--ease-qclay),
+    transform var(--duration-slow) var(--ease-qclay),
+    opacity var(--duration-base) var(--ease-qclay),
     background-color var(--duration-base) var(--ease-qclay),
     border-color var(--duration-base) var(--ease-qclay),
     box-shadow var(--duration-base) var(--ease-qclay);
@@ -151,6 +158,13 @@
   pointer-events: none;
   opacity: 0;
   transform: translate3d(0, calc(-100% - 0.5rem), 0);
+  /* Leaving is quicker than arriving. */
+  transition:
+    transform 220ms var(--ease-qclay),
+    opacity 160ms var(--ease-qclay),
+    background-color var(--duration-base) var(--ease-qclay),
+    border-color var(--duration-base) var(--ease-qclay),
+    box-shadow var(--duration-base) var(--ease-qclay);
 }
 
 .qclay-site-header.is-hidden:focus-within {
@@ -355,8 +369,10 @@
   transform: translate3d(-130%, 0, 0) rotate(12deg);
 }
 
-.qclay-button:hover::after {
-  animation: qclay-sheen 720ms var(--ease-qclay);
+@media (hover: hover) and (pointer: fine) {
+  .qclay-button:hover::after {
+    animation: qclay-sheen 720ms var(--ease-qclay);
+  }
 }
 
 .qclay-metrics > div {
@@ -388,9 +404,11 @@
     transform var(--duration-slow) var(--ease-qclay);
 }
 
-.qclay-metric:hover::after {
-  opacity: 1;
-  transform: scaleX(1);
+@media (hover: hover) and (pointer: fine) {
+  .qclay-metric:hover::after {
+    opacity: 1;
+    transform: scaleX(1);
+  }
 }
 
 .qclay-metrics > :nth-child(1) {
@@ -520,14 +538,16 @@
   transform: translate3d(-110%, 0, 0);
 }
 
-.qclay-tech-strip > div:hover {
-  background-color: oklch(96.8% 0.007 247.896 / 0.72);
-  transform: translate3d(0, -2px, 0);
-}
+@media (hover: hover) and (pointer: fine) {
+  .qclay-tech-strip > div:hover {
+    background-color: oklch(96.8% 0.007 247.896 / 0.72);
+    transform: translate3d(0, -2px, 0);
+  }
 
-.qclay-tech-strip > div:hover::before {
-  opacity: 1;
-  animation: qclay-chip-scan 820ms var(--ease-qclay);
+  .qclay-tech-strip > div:hover::before {
+    opacity: 1;
+    animation: qclay-chip-scan 820ms var(--ease-qclay);
+  }
 }
 
 .qclay-trust {
@@ -580,7 +600,6 @@
   transform-origin: top;
 }
 
-.qclay-offer:hover,
 .qclay-offer.is-open {
   background-color: color-mix(
     in oklch,
@@ -590,6 +609,20 @@
   box-shadow:
     inset 0 0 0 1px color-mix(in oklch, var(--accent) 18%, transparent),
     0 18px 44px oklch(20.8% 0.042 265.755 / 0.05);
+}
+
+/* On touch, a tap would leave a closed offer stuck in its hover tint. */
+@media (hover: hover) and (pointer: fine) {
+  .qclay-offer:hover {
+    background-color: color-mix(
+      in oklch,
+      var(--accent) 7%,
+      var(--color-base-100)
+    );
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklch, var(--accent) 18%, transparent),
+      0 18px 44px oklch(20.8% 0.042 265.755 / 0.05);
+  }
 }
 
 /* ─── Offer visuals: build when the panel opens ──────────────────────── */
@@ -653,9 +686,11 @@
     transform 720ms var(--ease-qclay);
 }
 
-.qclay-card:hover::before {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
+@media (hover: hover) and (pointer: fine) {
+  .qclay-card:hover::before {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 .qclay-card-primary::before {
@@ -673,10 +708,12 @@
     );
 }
 
-.qclay-card:hover {
-  box-shadow:
-    inset 0 1px 0 oklch(100% 0 0 / 0.78),
-    0 24px 60px oklch(20.8% 0.042 265.755 / 0.08);
+@media (hover: hover) and (pointer: fine) {
+  .qclay-card:hover {
+    box-shadow:
+      inset 0 1px 0 oklch(100% 0 0 / 0.78),
+      0 24px 60px oklch(20.8% 0.042 265.755 / 0.08);
+  }
 }
 
 .qclay-card > * {
@@ -702,14 +739,16 @@
   transition: opacity var(--duration-base) var(--ease-spring);
 }
 
-.qclay-subtle-card:hover {
-  background-color: oklch(100% 0 0);
-  border-color: oklch(20.8% 0.042 265.755 / 0.16);
-  box-shadow: 0 14px 32px oklch(20.8% 0.042 265.755 / 0.045);
-}
+@media (hover: hover) and (pointer: fine) {
+  .qclay-subtle-card:hover {
+    background-color: oklch(100% 0 0);
+    border-color: oklch(20.8% 0.042 265.755 / 0.16);
+    box-shadow: 0 14px 32px oklch(20.8% 0.042 265.755 / 0.045);
+  }
 
-.qclay-subtle-card:hover::before {
-  opacity: 1;
+  .qclay-subtle-card:hover::before {
+    opacity: 1;
+  }
 }
 
 .qclay-subtle-card > * {
@@ -851,11 +890,12 @@
   opacity: 0;
   pointer-events: none;
   transform: translate3d(0, 2rem, 0) scale(0.985);
+  /* The outgoing frame clears quickly so the two never read as one muddle. */
   transition:
-    opacity 420ms var(--ease-qclay),
-    transform 520ms var(--ease-qclay),
-    filter 420ms var(--ease-qclay),
-    visibility 0s linear 520ms;
+    opacity 240ms var(--ease-qclay),
+    transform 320ms var(--ease-qclay),
+    filter 240ms var(--ease-qclay),
+    visibility 0s linear 320ms;
   visibility: hidden;
   filter: blur(8px);
 }
@@ -871,7 +911,11 @@
   opacity: 1;
   pointer-events: auto;
   transform: translate3d(0, 0, 0) scale(1);
-  transition-delay: 0s;
+  transition:
+    opacity 420ms var(--ease-qclay),
+    transform 520ms var(--ease-qclay),
+    filter 420ms var(--ease-qclay),
+    visibility 0s linear 0s;
   visibility: visible;
   filter: blur(0);
 }
@@ -1135,10 +1179,16 @@
   border-bottom: 1px solid oklch(20.8% 0.042 265.755 / 0.16);
 }
 
-.qclay-flow-offers .qclay-offer:hover,
 .qclay-flow-offers .qclay-offer.is-open {
   background: color-mix(in oklch, var(--accent) 8%, transparent);
   box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .qclay-flow-offers .qclay-offer:hover {
+    background: color-mix(in oklch, var(--accent) 8%, transparent);
+    box-shadow: none;
+  }
 }
 
 .qclay-flow-offers .qclay-offer-trigger {
@@ -1252,11 +1302,12 @@
   clip-path: inset(9% round 1rem);
   transform: translate3d(0, 1.5rem, 0) scale(0.94);
   transform-origin: 50% 80%;
+  /* Exit faster than enter: the incoming project owns the stage. */
   transition:
-    opacity 520ms var(--ease-qclay),
-    transform 720ms var(--ease-qclay),
-    clip-path 720ms var(--ease-qclay),
-    visibility 0s linear 720ms;
+    opacity 300ms var(--ease-qclay),
+    transform 420ms var(--ease-qclay),
+    clip-path 420ms var(--ease-qclay),
+    visibility 0s linear 420ms;
 }
 
 .qclay-project-stage-image.is-active {
@@ -1265,7 +1316,11 @@
   visibility: visible;
   clip-path: inset(0 round 1.15rem);
   transform: translate3d(0, 0, 0) scale(1);
-  transition-delay: 0s;
+  transition:
+    opacity 520ms var(--ease-qclay),
+    transform 720ms var(--ease-qclay),
+    clip-path 720ms var(--ease-qclay),
+    visibility 0s linear 0s;
 }
 
 .qclay-project-stage-image img {
@@ -1332,9 +1387,14 @@
   transition: transform 260ms var(--ease-qclay);
 }
 
-.qclay-project-link:hover::after,
 .qclay-project-link:focus-visible::after {
   transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .qclay-project-link:hover::after {
+    transform: scaleX(1);
+  }
 }
 
 @media (min-width: 1024px) {
@@ -1564,7 +1624,9 @@ body:has(.qclay-home) .qclay-site-footer img {
   .qclay-offer-panel {
     transition: none;
   }
+  .qclay-site-header.is-hidden,
   .qclay-project-stage-image,
+  .qclay-project-stage-image.is-active,
   .qclay-project-stage-image img,
   .qclay-project-narrative,
   .qclay-project-narrative::before,
@@ -1751,6 +1813,18 @@ body:has(.qclay-home) .qclay-site-footer img {
     0 18px 44px oklch(20.8% 0.042 265.755 / 0.16);
   backdrop-filter: blur(14px) saturate(160%);
   cursor: pointer;
+  transition: scale var(--duration-base) var(--ease-out);
+}
+
+/* Every showreel control acknowledges the press. `scale` (not `transform`)
+   so it composes with the reveal keyframes that hold `transform`. */
+.qclay-showreel-play:active,
+.qclay-showreel-sound:active,
+.qclay-showreel-end-cta:active,
+.qclay-showreel-end-replay:active,
+.qclay-showreel-chapter:active {
+  scale: 0.97;
+  transition-duration: var(--duration-press);
 }
 
 .qclay-showreel-play:focus-visible {
@@ -1840,6 +1914,7 @@ body:has(.qclay-home) .qclay-site-footer img {
   backdrop-filter: blur(14px) saturate(160%);
   cursor: pointer;
   animation: qclay-reveal var(--duration-reveal) var(--ease-qclay) 600ms both;
+  transition: scale var(--duration-base) var(--ease-out);
 }
 
 .qclay-showreel-sound svg {
@@ -1933,6 +2008,9 @@ body:has(.qclay-home) .qclay-site-footer img {
   font-size: 0.9375rem;
   font-weight: 600;
   cursor: pointer;
+  transition:
+    scale var(--duration-base) var(--ease-out),
+    background-color var(--duration-fast) ease;
 }
 
 .qclay-showreel-end-cta {
@@ -1947,8 +2025,10 @@ body:has(.qclay-home) .qclay-site-footer img {
   color: white;
 }
 
-.qclay-showreel-end-replay:hover {
-  background: oklch(100% 0 0 / 0.16);
+@media (hover: hover) and (pointer: fine) {
+  .qclay-showreel-end-replay:hover {
+    background-color: oklch(100% 0 0 / 0.16);
+  }
 }
 
 .qclay-showreel-end-cta:focus-visible,
@@ -1975,11 +2055,18 @@ body:has(.qclay-home) .qclay-site-footer img {
   font-size: 0.875rem;
   color: color-mix(in oklch, var(--color-base-content) 72%, transparent);
   cursor: pointer;
+  transition:
+    scale var(--duration-base) var(--ease-out),
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
 }
 
-.qclay-showreel-chapter:hover {
-  border-color: oklch(54.6% 0.245 262.881 / 0.35);
-  color: var(--color-base-content);
+@media (hover: hover) and (pointer: fine) {
+  .qclay-showreel-chapter:hover {
+    border-color: oklch(54.6% 0.245 262.881 / 0.35);
+    color: var(--color-base-content);
+  }
 }
 
 .qclay-showreel-chapter:focus-visible {
@@ -2052,5 +2139,13 @@ body:has(.qclay-home) .qclay-site-footer img {
   .qclay-showreel-end,
   .qclay-showreel-end > * {
     transition: none;
+  }
+
+  .qclay-showreel-play:active,
+  .qclay-showreel-sound:active,
+  .qclay-showreel-end-cta:active,
+  .qclay-showreel-end-replay:active,
+  .qclay-showreel-chapter:active {
+    scale: none;
   }
 }

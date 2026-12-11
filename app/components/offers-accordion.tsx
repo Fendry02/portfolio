@@ -96,10 +96,10 @@ export default function OffersAccordion({ offers }: { offers: Offer[] }) {
             </button>
             <div
               id={panelId}
-              className={`qclay-offer-panel grid transition-[grid-template-rows,opacity,transform] duration-300 ease-[var(--ease-qclay)] ${
+              className={`qclay-offer-panel grid transition-[grid-template-rows,opacity,transform] ease-[var(--ease-qclay)] ${
                 isOpen
-                  ? 'grid-rows-[1fr] translate-y-0 opacity-100'
-                  : 'grid-rows-[0fr] -translate-y-1 opacity-0'
+                  ? 'grid-rows-[1fr] translate-y-0 opacity-100 duration-300'
+                  : 'grid-rows-[0fr] -translate-y-1 opacity-0 duration-200'
               }`}
             >
               <div className="overflow-hidden">

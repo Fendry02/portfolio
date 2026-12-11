@@ -263,7 +263,7 @@ export default async function Home() {
                   alt=""
                   width={44}
                   height={44}
-                  className="h-11 w-11 shrink-0 rounded-lg object-cover transition group-hover:scale-[1.03]"
+                  className="h-11 w-11 shrink-0 rounded-lg object-cover transition-transform duration-200 ease-[var(--ease-out)] group-hover:scale-[1.03]"
                 />
                 <span>
                   <span className="block text-base font-semibold tracking-tight text-base-content">

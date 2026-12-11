@@ -123,10 +123,10 @@ export default function Header() {
         id="mobile-navigation"
         aria-label="Navigation mobile"
         aria-hidden={!menuOpen}
-        className={`qclay-mobile-nav grid overflow-hidden px-4 transition-[grid-template-rows,opacity,transform] duration-300 ease-[var(--ease-qclay)] motion-reduce:transition-none lg:hidden ${
+        className={`qclay-mobile-nav grid overflow-hidden px-4 transition-[grid-template-rows,opacity,transform] ease-[var(--ease-qclay)] motion-reduce:transition-none lg:hidden ${
           menuOpen
-            ? 'grid-rows-[1fr] translate-y-0 opacity-100'
-            : 'pointer-events-none grid-rows-[0fr] -translate-y-2 opacity-0'
+            ? 'grid-rows-[1fr] translate-y-0 opacity-100 duration-300'
+            : 'pointer-events-none grid-rows-[0fr] -translate-y-2 opacity-0 duration-200'
         }`}
       >
         <div className="min-h-0 overflow-hidden">

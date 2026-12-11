@@ -186,7 +186,7 @@ export default function WebsiteCreationLyonPage() {
                         ? '(max-width: 1024px) 100vw, 560px'
                         : '(max-width: 1024px) 50vw, 280px'
                     }
-                    className="object-cover object-top transition duration-500 group-hover:scale-[1.02]"
+                    className="object-cover object-top transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.02]"
                     priority={index === 0}
                   />
                 </div>

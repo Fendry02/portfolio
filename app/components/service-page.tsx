@@ -210,7 +210,7 @@ export default function ServicePage({
                       alt={caseStudy.imageAlt}
                       fill
                       sizes="(max-width: 640px) 100vw, 33vw"
-                      className="object-cover object-top transition duration-500 group-hover:scale-[1.02]"
+                      className="object-cover object-top transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.02]"
                     />
                   </div>
                   <div className="p-5">

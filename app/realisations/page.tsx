@@ -81,7 +81,7 @@ export default function CaseStudiesPage() {
                   alt={caseStudy.imageAlt}
                   fill
                   sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                  className="object-cover object-top transition duration-500 group-hover:scale-[1.02]"
+                  className="object-cover object-top transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.02]"
                 />
               </div>
               <div className="p-6">
