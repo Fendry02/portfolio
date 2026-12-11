@@ -2,7 +2,7 @@
 workflow: general-video
 flow: automation
 storyboard: no
-message: "Benoit conçoit des sites, apps, automatisations n8n et formations IA qui font avancer votre activité — parlons de votre projet"
+message: 'Benoit conçoit des sites, apps, automatisations n8n et formations IA qui font avancer votre activité — parlons de votre projet'
 destination: website-embed
 aspect: 1920x1080
 language: fr

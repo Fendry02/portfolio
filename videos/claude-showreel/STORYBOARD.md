@@ -1,11 +1,11 @@
 ---
-title: "Claude — Motion Reel 2026"
-message: "Claude is a motion designer with real range — and every frame is a decision"
+title: 'Claude — Motion Reel 2026'
+message: 'Claude is a motion designer with real range — and every frame is a decision'
 mode: autonomous
 canvas: 1920x1080
 fps: 60
 duration: 30
-music: "original 128 BPM synth track, A minor, Am–F–C–G, drop at 3.75s, finale at 26.25s"
+music: 'original 128 BPM synth track, A minor, Am–F–C–G, drop at 3.75s, finale at 26.25s'
 ---
 
 # Storyboard

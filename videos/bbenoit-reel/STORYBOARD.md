@@ -1,16 +1,17 @@
 ---
-title: "Benoit Bruynbroeck — promo 30s"
-message: "Sites, apps, automatisations n8n et formation IA qui font avancer votre activité"
+title: 'Benoit Bruynbroeck — promo 30s'
+message: 'Sites, apps, automatisations n8n et formation IA qui font avancer votre activité'
 mode: autonomous
 canvas: 1920x1080
 fps: 60
 duration: 30
-music: "original 120 BPM, C major C–G–Am–F; groove at 4s, breakdown 20–22s, CTA lift at 22s, final hit 28s"
+music: 'original 120 BPM, C major C–G–Am–F; groove at 4s, breakdown 20–22s, CTA lift at 22s, final hit 28s'
 ---
 
 Grid: 120 BPM · beat 0.5s · bar 2s. Persistent: blob background, site header (B/B + CTA pill), 1px blue progress bar.
 
 ## Frame 1
+
 - id: s1-hook
 - status: outline
 - src: compositions/s1-hook.html
@@ -20,6 +21,7 @@ Grid: 120 BPM · beat 0.5s · bar 2s. Persistent: blob background, site header (
   travers et flottent, puis se remettent parfaitement en place à 3.0 s et un soulignement bleu se trace dessous.
 
 ## Frame 2
+
 - id: s2-intro
 - status: outline
 - src: compositions/s2-intro.html
@@ -30,6 +32,7 @@ Grid: 120 BPM · beat 0.5s · bar 2s. Persistent: blob background, site header (
   produits utiles. »
 
 ## Frame 3
+
 - id: s3-offers
 - status: outline
 - src: compositions/s3-offers.html
@@ -41,6 +44,7 @@ Grid: 120 BPM · beat 0.5s · bar 2s. Persistent: blob background, site header (
   Formation IA (prompt tapé + réponse).
 
 ## Frame 4
+
 - id: s4-proof
 - status: outline
 - src: compositions/s4-proof.html
@@ -50,6 +54,7 @@ Grid: 120 BPM · beat 0.5s · bar 2s. Persistent: blob background, site header (
   puis l'écran projet qui enchaîne Petit Nid → Electreau Lyon → Chez Viko, et le témoignage de Victor Cavrois (Chez Viko).
 
 ## Frame 5
+
 - id: s5-cta
 - status: outline
 - src: compositions/s5-cta.html

@@ -18,11 +18,11 @@ Le correctif sépare maintenant la récupération des trois groupes dans
 d’objet nommé (`queryPageRows`, `queryRows`, `pageRows`), ce qui supprime la
 dépendance à l’ordre implicite dans le script principal.
 
-| Garantie | Test | Type | Résultat |
-| --- | --- | --- | --- |
-| Les opportunités reçoivent des lignes `query + page` | `search-console-report.test.mjs` | Unitaire | Passe |
-| Les meilleures requêtes reçoivent des lignes `query` seules | `search-console-report.test.mjs` | Unitaire | Passe |
-| Les pages reçoivent des lignes `page` seules | `search-console-report.test.mjs` | Unitaire | Passe |
+| Garantie                                                    | Test                             | Type     | Résultat |
+| ----------------------------------------------------------- | -------------------------------- | -------- | -------- |
+| Les opportunités reçoivent des lignes `query + page`        | `search-console-report.test.mjs` | Unitaire | Passe    |
+| Les meilleures requêtes reçoivent des lignes `query` seules | `search-console-report.test.mjs` | Unitaire | Passe    |
+| Les pages reçoivent des lignes `page` seules                | `search-console-report.test.mjs` | Unitaire | Passe    |
 
 ## Vérification
 

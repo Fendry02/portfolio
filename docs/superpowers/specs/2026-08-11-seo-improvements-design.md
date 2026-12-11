@@ -26,7 +26,7 @@ Adding more metadata will not move rankings. The ceiling is elsewhere:
   and the Malt/LinkedIn profiles are in place; Google reviews and inbound links
   from delivered client sites are not.
 
-Verified while auditing, so not in scope: accordion and case-study copy *is*
+Verified while auditing, so not in scope: accordion and case-study copy _is_
 present in the server-rendered HTML (the accordion collapses with CSS, it does
 not conditionally render), and `/jobs` already declares `<main lang="en">`, so
 its language is correctly exposed. No `hreflang` is needed because no French
@@ -218,12 +218,12 @@ for local commercial queries.
 Following the project's existing TDD practice, each lot is driven by failing
 tests first, with evidence recorded in `docs/testing/`.
 
-| Level | Tool | Covers |
-|---|---|---|
-| Unit | `app/lib/seo.test.ts`, `app/lib/case-studies.test.ts` | Route registry completeness, `lastModified` per route, sitemap/registry parity, case-study slug uniqueness, metadata builders |
-| Integration | `scripts/seo-audit.mjs` | Titles, canonicals, descriptions, visible copy, Open Graph tags and required JSON-LD types on every new route; `noindex` on the 404 page |
-| Build | `npm run build` | All new routes statically generated |
-| Manual | Rich Results Test, Search Console | `Article`, `Service` and `FAQPage` validity; indexing coverage |
+| Level       | Tool                                                  | Covers                                                                                                                                   |
+| ----------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Unit        | `app/lib/seo.test.ts`, `app/lib/case-studies.test.ts` | Route registry completeness, `lastModified` per route, sitemap/registry parity, case-study slug uniqueness, metadata builders            |
+| Integration | `scripts/seo-audit.mjs`                               | Titles, canonicals, descriptions, visible copy, Open Graph tags and required JSON-LD types on every new route; `noindex` on the 404 page |
+| Build       | `npm run build`                                       | All new routes statically generated                                                                                                      |
+| Manual      | Rich Results Test, Search Console                     | `Article`, `Service` and `FAQPage` validity; indexing coverage                                                                           |
 
 ## Sequencing and exit points
 

@@ -34,7 +34,7 @@ franchise-in-base wording published by the French tax administration.
 - `npm run lint`: passing.
 - `npm run build`: passing; all public routes statically generated.
 - `SEO_AUDIT_BASE_URL=http://127.0.0.1:3128
-  SEO_SITE_URL=https://www.bbenoit.fr npm run seo:audit`: passing.
+SEO_SITE_URL=https://www.bbenoit.fr npm run seo:audit`: passing.
 - Browser verification at 1440 px and 390 px:
   - legal page and homepage returned HTTP 200;
   - all verified legal fields rendered with no placeholder;
@@ -46,14 +46,14 @@ franchise-in-base wording published by the French tax administration.
 
 ## Test specification
 
-| # | What is guaranteed | Test or command | Type | Result |
-|---|---|---|---|---|
-| 1 | Legal status, address, phone, SIREN, SIRET and VAT wording match the verified values | `app/lib/seo.test.ts` | Unit | PASS |
-| 2 | The SIREN and SIRET formats are valid and internally consistent | `app/lib/seo.test.ts` | Unit | PASS |
-| 3 | `ProfessionalService` JSON-LD publishes the verified phone and full address | `app/lib/seo.test.ts` | Unit | PASS |
-| 4 | The legal page contains every required value and no placeholder | `scripts/seo-audit.mjs` against the production build | Integration | PASS |
-| 5 | The legal page remains `noindex, follow` and outside the sitemap | `scripts/seo-audit.mjs` | Integration | PASS |
-| 6 | Desktop/mobile rendering and the telephone link work without browser errors | Headless browser verification | E2E | PASS |
+| #   | What is guaranteed                                                                   | Test or command                                      | Type        | Result |
+| --- | ------------------------------------------------------------------------------------ | ---------------------------------------------------- | ----------- | ------ |
+| 1   | Legal status, address, phone, SIREN, SIRET and VAT wording match the verified values | `app/lib/seo.test.ts`                                | Unit        | PASS   |
+| 2   | The SIREN and SIRET formats are valid and internally consistent                      | `app/lib/seo.test.ts`                                | Unit        | PASS   |
+| 3   | `ProfessionalService` JSON-LD publishes the verified phone and full address          | `app/lib/seo.test.ts`                                | Unit        | PASS   |
+| 4   | The legal page contains every required value and no placeholder                      | `scripts/seo-audit.mjs` against the production build | Integration | PASS   |
+| 5   | The legal page remains `noindex, follow` and outside the sitemap                     | `scripts/seo-audit.mjs`                              | Integration | PASS   |
+| 6   | Desktop/mobile rendering and the telephone link work without browser errors          | Headless browser verification                        | E2E         | PASS   |
 
 ## Coverage
 

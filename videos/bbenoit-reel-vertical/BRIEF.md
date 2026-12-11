@@ -2,7 +2,7 @@
 workflow: general-video
 flow: automation
 storyboard: no
-message: "Benoit conçoit des sites, apps, automatisations n8n et formations IA qui font avancer votre activité — parlons de votre projet"
+message: 'Benoit conçoit des sites, apps, automatisations n8n et formations IA qui font avancer votre activité — parlons de votre projet'
 destination: website-embed
 aspect: 1080x1350
 language: fr
@@ -14,7 +14,6 @@ angle: promo-freelance
 
 Variante verticale 4:5 (1080×1350) de videos/bbenoit-reel : même bande-son, même minutage,
 mise en page repensée pour être lisible sur téléphone (site mobile, LinkedIn, Instagram).
-
 
 Vidéo promo de 30 s pour le portfolio bbenoit.fr. Elle doit reprendre le style du site et vendre
 les compétences de Benoit. Mots de l'utilisateur : « il faut reprendre le style du site web et le

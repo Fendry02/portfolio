@@ -2,7 +2,7 @@
 workflow: general-video
 flow: automation
 storyboard: no
-message: "Claude is a motion designer with real range — and every frame is a decision"
+message: 'Claude is a motion designer with real range — and every frame is a decision'
 destination: website-embed
 aspect: 1920x1080
 language: en

@@ -3,11 +3,11 @@
 Sources des vidéos du site. Les rendus (`renders/`) et l'audio généré
 (`assets/audio/*.wav`) ne sont pas versionnés : ils se régénèrent.
 
-| Projet                  | Format            | Utilisation                                   |
-| ----------------------- | ----------------- | --------------------------------------------- |
-| `bbenoit-reel`          | 1920×1080, 30 s   | Vidéo de l'accueil (desktop, tablette)        |
-| `bbenoit-reel-vertical` | 1080×1350 (4:5)   | Vidéo de l'accueil sur mobile, LinkedIn, Insta |
-| `claude-showreel`       | 1920×1080, 30 s   | Premier concept (non utilisé sur le site)     |
+| Projet                  | Format          | Utilisation                                    |
+| ----------------------- | --------------- | ---------------------------------------------- |
+| `bbenoit-reel`          | 1920×1080, 30 s | Vidéo de l'accueil (desktop, tablette)         |
+| `bbenoit-reel-vertical` | 1080×1350 (4:5) | Vidéo de l'accueil sur mobile, LinkedIn, Insta |
+| `claude-showreel`       | 1920×1080, 30 s | Premier concept (non utilisé sur le site)      |
 
 ## Régénérer une vidéo
 

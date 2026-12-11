@@ -42,7 +42,7 @@ derived from the SEO diagnosis completed on 2026-07-30.
 - `npm run lint`: passing.
 - `npm run build`: passing; all public routes statically generated.
 - `SEO_AUDIT_BASE_URL=http://127.0.0.1:3127
-  SEO_SITE_URL=https://www.bbenoit.fr npm run seo:audit`: passing.
+SEO_SITE_URL=https://www.bbenoit.fr npm run seo:audit`: passing.
 - Browser verification at 1440 px and 390 px:
   - homepage returned HTTP 200;
   - expected title and H1 rendered;
@@ -52,15 +52,15 @@ derived from the SEO diagnosis completed on 2026-07-30.
 
 ## Test specification
 
-| # | What is guaranteed | Test or command | Type | Result |
-|---|---|---|---|---|
-| 1 | The default title and description target a freelance web developer in Lyon | `app/lib/seo.test.ts` | Unit | PASS |
-| 2 | Website JSON-LD exposes the three recognized brand aliases | `app/lib/seo.test.ts` | Unit | PASS |
-| 3 | Utility metadata can emit `noindex, follow` with a canonical URL | `app/lib/seo.test.ts` | Unit | PASS |
-| 4 | Homepage and service-page HTML contain the intended visible copy | `scripts/seo-audit.mjs` against the production build | Integration | PASS |
-| 5 | Canonicals, social metadata and required JSON-LD types remain present | `scripts/seo-audit.mjs` | Integration | PASS |
-| 6 | Legal/privacy pages are noindex and absent from the sitemap | `scripts/seo-audit.mjs` | Integration | PASS |
-| 7 | Desktop/mobile navigation and page rendering work without browser errors | Headless browser verification | E2E | PASS |
+| #   | What is guaranteed                                                         | Test or command                                      | Type        | Result |
+| --- | -------------------------------------------------------------------------- | ---------------------------------------------------- | ----------- | ------ |
+| 1   | The default title and description target a freelance web developer in Lyon | `app/lib/seo.test.ts`                                | Unit        | PASS   |
+| 2   | Website JSON-LD exposes the three recognized brand aliases                 | `app/lib/seo.test.ts`                                | Unit        | PASS   |
+| 3   | Utility metadata can emit `noindex, follow` with a canonical URL           | `app/lib/seo.test.ts`                                | Unit        | PASS   |
+| 4   | Homepage and service-page HTML contain the intended visible copy           | `scripts/seo-audit.mjs` against the production build | Integration | PASS   |
+| 5   | Canonicals, social metadata and required JSON-LD types remain present      | `scripts/seo-audit.mjs`                              | Integration | PASS   |
+| 6   | Legal/privacy pages are noindex and absent from the sitemap                | `scripts/seo-audit.mjs`                              | Integration | PASS   |
+| 7   | Desktop/mobile navigation and page rendering work without browser errors   | Headless browser verification                        | E2E         | PASS   |
 
 ## Coverage and known gaps
 
@@ -73,4 +73,3 @@ derived from the SEO diagnosis completed on 2026-07-30.
 Search Console submission, Google Business Profile configuration, profile
 updates and external backlinks require account access or third-party approval
 and are intentionally outside the automated test boundary.
-

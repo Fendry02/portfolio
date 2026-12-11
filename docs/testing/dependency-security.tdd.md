@@ -34,7 +34,7 @@ test, lint, build and browser verification commands.
 - `npm run build`: passing with Next.js 16.2.12; all 18 routes and generated
   images completed.
 - `SEO_AUDIT_BASE_URL=http://127.0.0.1:3129
-  SEO_SITE_URL=https://www.bbenoit.fr npm run seo:audit`: passing.
+SEO_SITE_URL=https://www.bbenoit.fr npm run seo:audit`: passing.
 - Browser verification at 1440 px and 390 px:
   - homepage and service page returned HTTP 200;
   - navigation to the web-creation service page worked;
@@ -57,15 +57,15 @@ test, lint, build and browser verification commands.
 
 ## Test specification
 
-| # | What is guaranteed | Test or command | Type | Result |
-|---|---|---|---|---|
-| 1 | The current npm advisory database reports no vulnerable package | `npm run security:audit` | Integration | PASS |
-| 2 | The installed dependency graph has no invalid or missing dependency | `npm ls --all --json` | Integration | PASS |
-| 3 | Application utilities still satisfy their behavior contracts | `npm test` | Unit | PASS |
-| 4 | The upgraded lint stack accepts the codebase | `npm run lint` | Static | PASS |
-| 5 | Next.js compiles every route and generated social image with patched Sharp | `npm run build` | Integration | PASS |
-| 6 | Public-page metadata, structured data, sitemap and social images remain valid | `scripts/seo-audit.mjs` against the production build | Integration | PASS |
-| 7 | Desktop/mobile rendering and navigation work without browser errors | Headless Chromium verification | E2E | PASS |
+| #   | What is guaranteed                                                            | Test or command                                      | Type        | Result |
+| --- | ----------------------------------------------------------------------------- | ---------------------------------------------------- | ----------- | ------ |
+| 1   | The current npm advisory database reports no vulnerable package               | `npm run security:audit`                             | Integration | PASS   |
+| 2   | The installed dependency graph has no invalid or missing dependency           | `npm ls --all --json`                                | Integration | PASS   |
+| 3   | Application utilities still satisfy their behavior contracts                  | `npm test`                                           | Unit        | PASS   |
+| 4   | The upgraded lint stack accepts the codebase                                  | `npm run lint`                                       | Static      | PASS   |
+| 5   | Next.js compiles every route and generated social image with patched Sharp    | `npm run build`                                      | Integration | PASS   |
+| 6   | Public-page metadata, structured data, sitemap and social images remain valid | `scripts/seo-audit.mjs` against the production build | Integration | PASS   |
+| 7   | Desktop/mobile rendering and navigation work without browser errors           | Headless Chromium verification                       | E2E         | PASS   |
 
 ## Coverage and known gaps
 

@@ -78,7 +78,9 @@ export default function QuoiPorterSupportPage() {
 
         <section className="space-y-3">
           <h2 className={heading}>Le widget n’est pas à jour</h2>
-          <p className={question}>« L’écran d’accueil me montre la tenue d’hier. »</p>
+          <p className={question}>
+            « L’écran d’accueil me montre la tenue d’hier. »
+          </p>
           <p className={body}>
             iOS et Android limitent la fréquence à laquelle un widget peut se
             réveiller, pour préserver la batterie — ce n’est pas nous qui

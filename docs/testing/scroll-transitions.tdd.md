@@ -8,19 +8,19 @@ like a connected story, not isolated sections moving independently.
 
 ## Evidence
 
-| # | What is guaranteed | Test | Result |
-| --- | --- | --- | --- |
-| 4 | The final story frame remains selected at exactly 100% progress. | `app/lib/scroll-motion.test.ts` | PASS |
-| 5 | The project gallery selects the most visible project. | `app/lib/project-gallery.test.ts` | PASS |
-| 6 | A project that leaves the viewport cannot remain selected. | `app/lib/project-gallery.test.ts` | PASS |
-| 7 | The active project is preserved between visible project ranges. | `app/lib/project-gallery.test.ts` | PASS |
-| 8 | The project gallery does not use a transform-based section reveal. | `app/components/layout-contract.test.ts` | PASS |
-| 9 | The project flow does not clip the sticky visual scene. | `app/components/layout-contract.test.ts` | PASS |
-| 10 | The avatar wrapper cannot cast a square shadow behind the portrait. | `app/components/layout-contract.test.ts` | PASS |
-| 11 | The project scene retains the 16:10 horizontal capture ratio. | `app/components/layout-contract.test.ts` | PASS |
-| 12 | The header hides only after deliberate downward travel. | `app/lib/scroll-motion.test.ts` | PASS |
-| 13 | The header remains stable when scrolling down and reappears on return. | `app/lib/scroll-motion.test.ts` | PASS |
-| 14 | The header is always restored at the top of the page. | `app/lib/scroll-motion.test.ts` | PASS |
+| #   | What is guaranteed                                                     | Test                                     | Result |
+| --- | ---------------------------------------------------------------------- | ---------------------------------------- | ------ |
+| 4   | The final story frame remains selected at exactly 100% progress.       | `app/lib/scroll-motion.test.ts`          | PASS   |
+| 5   | The project gallery selects the most visible project.                  | `app/lib/project-gallery.test.ts`        | PASS   |
+| 6   | A project that leaves the viewport cannot remain selected.             | `app/lib/project-gallery.test.ts`        | PASS   |
+| 7   | The active project is preserved between visible project ranges.        | `app/lib/project-gallery.test.ts`        | PASS   |
+| 8   | The project gallery does not use a transform-based section reveal.     | `app/components/layout-contract.test.ts` | PASS   |
+| 9   | The project flow does not clip the sticky visual scene.                | `app/components/layout-contract.test.ts` | PASS   |
+| 10  | The avatar wrapper cannot cast a square shadow behind the portrait.    | `app/components/layout-contract.test.ts` | PASS   |
+| 11  | The project scene retains the 16:10 horizontal capture ratio.          | `app/components/layout-contract.test.ts` | PASS   |
+| 12  | The header hides only after deliberate downward travel.                | `app/lib/scroll-motion.test.ts`          | PASS   |
+| 13  | The header remains stable when scrolling down and reappears on return. | `app/lib/scroll-motion.test.ts`          | PASS   |
+| 14  | The header is always restored at the top of the page.                  | `app/lib/scroll-motion.test.ts`          | PASS   |
 
 ## RED → GREEN
 

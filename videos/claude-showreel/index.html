@@ -7,16 +7,16 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
       @font-face {
-        font-family: "Instrument Serif";
+        font-family: 'Instrument Serif';
         font-style: italic;
         font-weight: 400;
-        src: url("assets/fonts/InstrumentSerif-Italic.woff2") format("woff2");
+        src: url('assets/fonts/InstrumentSerif-Italic.woff2') format('woff2');
       }
       @font-face {
-        font-family: "Instrument Serif";
+        font-family: 'Instrument Serif';
         font-style: normal;
         font-weight: 400;
-        src: url("assets/fonts/InstrumentSerif-Regular.woff2") format("woff2");
+        src: url('assets/fonts/InstrumentSerif-Regular.woff2') format('woff2');
       }
       :root {
         --ink: #0e0c0a;
@@ -42,7 +42,7 @@
         height: 100%;
         overflow: hidden;
         background: var(--ink);
-        font-family: "JetBrains Mono", monospace;
+        font-family: 'JetBrains Mono', monospace;
       }
       /* ── reel HUD: sits over every scene ───────────────────────────── */
       #hud {
@@ -51,7 +51,7 @@
         z-index: 50;
         pointer-events: none;
         color: var(--paper);
-        font-family: "JetBrains Mono", monospace;
+        font-family: 'JetBrains Mono', monospace;
         font-size: 20px;
         letter-spacing: 0.06em;
         font-variant-numeric: tabular-nums;
@@ -176,7 +176,11 @@
         inset: 0;
         z-index: 39;
         pointer-events: none;
-        background: radial-gradient(ellipse at 50% 50%, rgba(14, 12, 10, 0) 55%, rgba(14, 12, 10, 0.55) 100%);
+        background: radial-gradient(
+          ellipse at 50% 50%,
+          rgba(14, 12, 10, 0) 55%,
+          rgba(14, 12, 10, 0.55) 100%
+        );
       }
       @keyframes hf-grain-noise {
         0%,
@@ -224,16 +228,95 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1920" data-height="1080">
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="30"
+      data-width="1920"
+      data-height="1080"
+    >
       <!-- scenes: 2 bars each at 128 BPM -->
-      <div id="s1-bounce" data-composition-id="s1-bounce" data-composition-src="compositions/s1-bounce.html" data-start="0" data-duration="3.75" data-track-index="1" data-width="1920" data-height="1080"></div>
-      <div id="s2-title" data-composition-id="s2-title" data-composition-src="compositions/s2-title.html" data-start="3.75" data-duration="3.75" data-track-index="1" data-width="1920" data-height="1080"></div>
-      <div id="s3-kinetic" data-composition-id="s3-kinetic" data-composition-src="compositions/s3-kinetic.html" data-start="7.5" data-duration="3.75" data-track-index="1" data-width="1920" data-height="1080"></div>
-      <div id="s4-easing" data-composition-id="s4-easing" data-composition-src="compositions/s4-easing.html" data-start="11.25" data-duration="3.75" data-track-index="1" data-width="1920" data-height="1080"></div>
-      <div id="s5-grid" data-composition-id="s5-grid" data-composition-src="compositions/s5-grid.html" data-start="15" data-duration="3.75" data-track-index="1" data-width="1920" data-height="1080"></div>
-      <div id="s6-depth" data-composition-id="s6-depth" data-composition-src="compositions/s6-depth.html" data-start="18.75" data-duration="3.75" data-track-index="1" data-width="1920" data-height="1080"></div>
-      <div id="s7-range" data-composition-id="s7-range" data-composition-src="compositions/s7-range.html" data-start="22.5" data-duration="3.75" data-track-index="1" data-width="1920" data-height="1080"></div>
-      <div id="s8-endcard" data-composition-id="s8-endcard" data-composition-src="compositions/s8-endcard.html" data-start="26.25" data-duration="3.75" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div
+        id="s1-bounce"
+        data-composition-id="s1-bounce"
+        data-composition-src="compositions/s1-bounce.html"
+        data-start="0"
+        data-duration="3.75"
+        data-track-index="1"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="s2-title"
+        data-composition-id="s2-title"
+        data-composition-src="compositions/s2-title.html"
+        data-start="3.75"
+        data-duration="3.75"
+        data-track-index="1"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="s3-kinetic"
+        data-composition-id="s3-kinetic"
+        data-composition-src="compositions/s3-kinetic.html"
+        data-start="7.5"
+        data-duration="3.75"
+        data-track-index="1"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="s4-easing"
+        data-composition-id="s4-easing"
+        data-composition-src="compositions/s4-easing.html"
+        data-start="11.25"
+        data-duration="3.75"
+        data-track-index="1"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="s5-grid"
+        data-composition-id="s5-grid"
+        data-composition-src="compositions/s5-grid.html"
+        data-start="15"
+        data-duration="3.75"
+        data-track-index="1"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="s6-depth"
+        data-composition-id="s6-depth"
+        data-composition-src="compositions/s6-depth.html"
+        data-start="18.75"
+        data-duration="3.75"
+        data-track-index="1"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="s7-range"
+        data-composition-id="s7-range"
+        data-composition-src="compositions/s7-range.html"
+        data-start="22.5"
+        data-duration="3.75"
+        data-track-index="1"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="s8-endcard"
+        data-composition-id="s8-endcard"
+        data-composition-src="compositions/s8-endcard.html"
+        data-start="26.25"
+        data-duration="3.75"
+        data-track-index="1"
+        data-width="1920"
+        data-height="1080"
+      ></div>
 
       <div id="vignette"></div>
       <div id="flash"></div>
@@ -262,7 +345,9 @@
         <div class="hud-row bottom">
           <div class="hud-cell">
             <span id="hud-scene-num">01/08</span>
-            <div id="scene-bar-wrap"><span id="scene-bar"></span><span id="scene-bar-fill"></span></div>
+            <div id="scene-bar-wrap">
+              <span id="scene-bar"></span><span id="scene-bar-fill"></span>
+            </div>
             <span id="hud-scene-name">SQUASH &amp; STRETCH</span>
           </div>
           <div class="hud-cell">
@@ -271,115 +356,188 @@
         </div>
       </div>
 
-      <div id="grain-overlay" style="position: absolute; inset: 0; pointer-events: none; z-index: 60; overflow: hidden">
+      <div
+        id="grain-overlay"
+        style="
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          z-index: 60;
+          overflow: hidden;
+        "
+      >
         <div class="grain-texture"></div>
       </div>
 
-      <audio id="reel-bgm" src="assets/audio/reel.wav" data-start="0" data-duration="30" data-track-index="10" data-volume="1"></audio>
+      <audio
+        id="reel-bgm"
+        src="assets/audio/reel.wav"
+        data-start="0"
+        data-duration="30"
+        data-track-index="10"
+        data-volume="1"
+      ></audio>
     </div>
     <script>
-      const B = 60 / 128;
-      const BAR = B * 4;
-      const SCENE = BAR * 2;
-      const FPS = 60;
+      const B = 60 / 128
+      const BAR = B * 4
+      const SCENE = BAR * 2
+      const FPS = 60
       const SCENES = [
-        "SQUASH & STRETCH",
-        "TITLE / KINETIC SLAM",
-        "TYPOGRAPHY",
-        "EASING / GRAPH EDITOR",
-        "PATTERN & RHYTHM",
-        "3D CAMERA",
-        "RANGE",
-        "LOCKUP",
-      ];
+        'SQUASH & STRETCH',
+        'TITLE / KINETIC SLAM',
+        'TYPOGRAPHY',
+        'EASING / GRAPH EDITOR',
+        'PATTERN & RHYTHM',
+        '3D CAMERA',
+        'RANGE',
+        'LOCKUP',
+      ]
 
-      const tl = gsap.timeline({ paused: true });
+      const tl = gsap.timeline({ paused: true })
       const hudEls = {
-        tc: document.getElementById("hud-tc"),
-        frame: document.getElementById("hud-frame"),
-        num: document.getElementById("hud-scene-num"),
-        name: document.getElementById("hud-scene-name"),
-      };
-      const beatFills = Array.from(document.querySelectorAll(".beat-fill"));
-      const pad = (n, w = 2) => String(n).padStart(w, "0");
-      let lastScene = -1;
-      let lastFrame = -1;
+        tc: document.getElementById('hud-tc'),
+        frame: document.getElementById('hud-frame'),
+        num: document.getElementById('hud-scene-num'),
+        name: document.getElementById('hud-scene-name'),
+      }
+      const beatFills = Array.from(document.querySelectorAll('.beat-fill'))
+      const pad = (n, w = 2) => String(n).padStart(w, '0')
+      let lastScene = -1
+      let lastFrame = -1
 
       // one linear driver → every readout is a pure function of time
-      const clock = { t: 0 };
+      const clock = { t: 0 }
       tl.fromTo(
         clock,
         { t: 0 },
         {
           t: 30,
           duration: 30,
-          ease: "none",
+          ease: 'none',
           onUpdate: () => {
-            const t = clock.t;
-            const f = Math.min(1799, Math.floor(t * FPS + 1e-6));
+            const t = clock.t
+            const f = Math.min(1799, Math.floor(t * FPS + 1e-6))
             if (f !== lastFrame) {
-              lastFrame = f;
-              const s = Math.floor(f / FPS);
-              hudEls.tc.textContent = `TC 00:00:${pad(s)}:${pad(f % FPS)}`;
-              hudEls.frame.textContent = `F ${pad(f, 4)} / 1800`;
+              lastFrame = f
+              const s = Math.floor(f / FPS)
+              hudEls.tc.textContent = `TC 00:00:${pad(s)}:${pad(f % FPS)}`
+              hudEls.frame.textContent = `F ${pad(f, 4)} / 1800`
             }
-            const si = Math.min(7, Math.floor(t / SCENE + 1e-6));
+            const si = Math.min(7, Math.floor(t / SCENE + 1e-6))
             if (si !== lastScene) {
-              lastScene = si;
-              hudEls.num.textContent = `${pad(si + 1)}/08`;
-              hudEls.name.textContent = SCENES[si];
+              lastScene = si
+              hudEls.num.textContent = `${pad(si + 1)}/08`
+              hudEls.name.textContent = SCENES[si]
             }
             // beat meter: current beat of the bar lit, decays over the beat
-            const beatPos = t / B;
-            const bi = Math.floor(beatPos + 1e-6) % 4;
-            const frac = beatPos - Math.floor(beatPos + 1e-6);
+            const beatPos = t / B
+            const bi = Math.floor(beatPos + 1e-6) % 4
+            const frac = beatPos - Math.floor(beatPos + 1e-6)
             beatFills.forEach((el, i) => {
-              el.style.opacity = i === bi ? String(1 - 0.7 * frac) : "0";
-            });
+              el.style.opacity = i === bi ? String(1 - 0.7 * frac) : '0'
+            })
           },
         },
         0,
-      );
+      )
 
       // scene progress bar refills every scene
-      tl.set("#scene-bar-fill", { scaleX: 0 }, 0);
+      tl.set('#scene-bar-fill', { scaleX: 0 }, 0)
       for (let i = 0; i < 8; i++) {
-        tl.fromTo("#scene-bar-fill", { scaleX: 0 }, { scaleX: 1, duration: SCENE, ease: "none", immediateRender: false }, i * SCENE);
+        tl.fromTo(
+          '#scene-bar-fill',
+          { scaleX: 0 },
+          { scaleX: 1, duration: SCENE, ease: 'none', immediateRender: false },
+          i * SCENE,
+        )
       }
 
       // rec dot blinks on the half-bar
-      tl.set("#rec-dot", { opacity: 1 }, 0);
+      tl.set('#rec-dot', { opacity: 1 }, 0)
       for (let i = 0; i < 16; i++) {
-        tl.set("#rec-dot", { opacity: 0.25 }, i * BAR + BAR / 2);
-        tl.set("#rec-dot", { opacity: 1 }, (i + 1) * BAR);
+        tl.set('#rec-dot', { opacity: 0.25 }, i * BAR + BAR / 2)
+        tl.set('#rec-dot', { opacity: 1 }, (i + 1) * BAR)
       }
 
       // HUD colour: ink over the orange title, paper everywhere else
-      tl.to("#hud", { color: "#0e0c0a", duration: 0.12, ease: "none" }, 3.6);
-      tl.to("#hud", { color: "#f3eee5", duration: 0.08, ease: "none" }, 7.5);
+      tl.to('#hud', { color: '#0e0c0a', duration: 0.12, ease: 'none' }, 3.6)
+      tl.to('#hud', { color: '#f3eee5', duration: 0.08, ease: 'none' }, 7.5)
       // range burst: HUD flips with every hard cut (paper / ink / orange / ink / orange / paper / ink)
-      const BURST = 22.5;
-      ["#0e0c0a", "#f3eee5", "#0e0c0a", "#f3eee5", "#0e0c0a", "#0e0c0a", "#f3eee5"].forEach((c, i) => {
-        tl.set("#hud", { color: c }, BURST + i * B);
-      });
+      const BURST = 22.5
+      ;[
+        '#0e0c0a',
+        '#f3eee5',
+        '#0e0c0a',
+        '#f3eee5',
+        '#0e0c0a',
+        '#0e0c0a',
+        '#f3eee5',
+      ].forEach((c, i) => {
+        tl.set('#hud', { color: c }, BURST + i * B)
+      })
 
       // HUD intro: crop marks slide in from beyond the corners on the first beat
-      tl.fromTo(".crop.tl", { x: -30, y: -30, opacity: 0 }, { x: 0, y: 0, opacity: 0.85, duration: 0.5, ease: "expo.out" }, 0.05);
-      tl.fromTo(".crop.tr", { x: 30, y: -30, opacity: 0 }, { x: 0, y: 0, opacity: 0.85, duration: 0.5, ease: "expo.out" }, 0.1);
-      tl.fromTo(".crop.bl", { x: -30, y: 30, opacity: 0 }, { x: 0, y: 0, opacity: 0.85, duration: 0.5, ease: "expo.out" }, 0.15);
-      tl.fromTo(".crop.br", { x: 30, y: 30, opacity: 0 }, { x: 0, y: 0, opacity: 0.85, duration: 0.5, ease: "expo.out" }, 0.2);
-      tl.fromTo(".hud-row.top", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.25);
-      tl.fromTo(".hud-row.bottom", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.35);
+      tl.fromTo(
+        '.crop.tl',
+        { x: -30, y: -30, opacity: 0 },
+        { x: 0, y: 0, opacity: 0.85, duration: 0.5, ease: 'expo.out' },
+        0.05,
+      )
+      tl.fromTo(
+        '.crop.tr',
+        { x: 30, y: -30, opacity: 0 },
+        { x: 0, y: 0, opacity: 0.85, duration: 0.5, ease: 'expo.out' },
+        0.1,
+      )
+      tl.fromTo(
+        '.crop.bl',
+        { x: -30, y: 30, opacity: 0 },
+        { x: 0, y: 0, opacity: 0.85, duration: 0.5, ease: 'expo.out' },
+        0.15,
+      )
+      tl.fromTo(
+        '.crop.br',
+        { x: 30, y: 30, opacity: 0 },
+        { x: 0, y: 0, opacity: 0.85, duration: 0.5, ease: 'expo.out' },
+        0.2,
+      )
+      tl.fromTo(
+        '.hud-row.top',
+        { opacity: 0, y: -12 },
+        { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' },
+        0.25,
+      )
+      tl.fromTo(
+        '.hud-row.bottom',
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' },
+        0.35,
+      )
       // HUD bows out with the lockup so the final frame is clean
-      tl.to(".hud-row, .crop", { opacity: 0, duration: 0.5, ease: "power2.in" }, 28.9);
+      tl.to(
+        '.hud-row, .crop',
+        { opacity: 0, duration: 0.5, ease: 'power2.in' },
+        28.9,
+      )
 
       // seam flashes: 3D corridor punch-through → range burst
-      tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.9, duration: 0.08, ease: "none", immediateRender: false }, 22.42);
-      tl.to("#flash", { opacity: 0, duration: 0.3, ease: "power2.out" }, 22.5);
-      tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.85, duration: 0.06, ease: "none", immediateRender: false }, 26.19);
-      tl.to("#flash", { opacity: 0, duration: 0.4, ease: "power2.out" }, 26.25);
+      tl.fromTo(
+        '#flash',
+        { opacity: 0 },
+        { opacity: 0.9, duration: 0.08, ease: 'none', immediateRender: false },
+        22.42,
+      )
+      tl.to('#flash', { opacity: 0, duration: 0.3, ease: 'power2.out' }, 22.5)
+      tl.fromTo(
+        '#flash',
+        { opacity: 0 },
+        { opacity: 0.85, duration: 0.06, ease: 'none', immediateRender: false },
+        26.19,
+      )
+      tl.to('#flash', { opacity: 0, duration: 0.4, ease: 'power2.out' }, 26.25)
 
-      window.__timelines["main"] = tl;
+      window.__timelines['main'] = tl
     </script>
   </body>
 </html>
