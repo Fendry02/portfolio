@@ -51,6 +51,25 @@ html {
   scroll-padding-top: 5.5rem;
 }
 
+/* No lone word or "?" on the last line of a heading, no short last line in
+   body copy. In the base layer so Tailwind's text-wrap utilities still win. */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  blockquote {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd,
+  figcaption {
+    text-wrap: pretty;
+  }
+}
+
 .font-display {
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
 }

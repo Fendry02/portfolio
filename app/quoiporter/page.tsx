@@ -52,8 +52,10 @@ const faqItems = [
   },
 ]
 
-const appLink =
-  'inline-flex items-center justify-center rounded-full bg-slate-950 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_14px_34px_rgba(15,23,42,0.22)] transition hover:-translate-y-0.5 hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-950'
+const appLinkBase =
+  'inline-flex items-center justify-center rounded-full px-6 py-3.5 text-sm font-semibold shadow-[0_14px_34px_rgba(15,23,42,0.22)] transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-950'
+
+const appLink = `${appLinkBase} bg-slate-950 text-white hover:bg-slate-800`
 
 const sectionTitle =
   'font-display text-[clamp(1.85rem,3.6vw,3.2rem)] font-semibold leading-[1.05] tracking-[-0.045em] text-slate-950'
@@ -198,7 +200,7 @@ export default function QuoiPorterPage() {
             </p>
             <a
               href={appStoreUrl}
-              className={`${appLink} mt-9 bg-white text-slate-950 hover:bg-sky-50`}
+              className={`${appLinkBase} mt-9 bg-white text-slate-950 hover:bg-sky-50`}
             >
               Télécharger QuoiPorter
             </a>

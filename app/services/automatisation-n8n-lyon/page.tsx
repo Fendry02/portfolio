@@ -260,8 +260,8 @@ export default function AutomationN8nLyonPage() {
         </div>
       </section>
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto px-6 py-16 lg:px-10 lg:py-20">
-        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-5 sm:flex-row sm:items-center">
+      <section className="qclay-section qclay-scroll-reveal cv-auto py-16 lg:py-20">
+        <div className="mx-auto flex max-w-6xl px-6 lg:px-10 flex-col justify-between gap-5 sm:flex-row sm:items-center">
           <p className="max-w-2xl text-base leading-7 text-base-content/65">
             Découvrez les projets où la clarté du parcours et des informations a
             été déterminante.
@@ -275,11 +275,8 @@ export default function AutomationN8nLyonPage() {
         </div>
       </section>
 
-      <section
-        id="audit-processus"
-        className="qclay-section px-6 py-20 lg:px-10 lg:py-28"
-      >
-        <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.38fr_0.62fr]">
+      <section id="audit-processus" className="qclay-section py-20 lg:py-28">
+        <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-12 lg:grid-cols-[0.38fr_0.62fr]">
           <div>
             <h2 className={`${sectionTitle}`}>Audit de processus à Lyon.</h2>
           </div>
@@ -306,8 +303,8 @@ export default function AutomationN8nLyonPage() {
         </div>
       </section>
 
-      <section className="qclay-section px-6 py-20 lg:px-10 lg:py-28">
-        <div className="mx-auto max-w-6xl">
+      <section className="qclay-section py-20 lg:py-28">
+        <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <h2 className={`max-w-3xl ${sectionTitle}`}>
             Exemple : du formulaire au CRM.
           </h2>
@@ -348,8 +345,8 @@ export default function AutomationN8nLyonPage() {
           </p>
         </div>
       </section>
-      <section className="qclay-section qclay-scroll-reveal cv-auto px-6 py-20 lg:px-10 lg:py-28">
-        <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.38fr_0.62fr]">
+      <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
+        <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-12 lg:grid-cols-[0.38fr_0.62fr]">
           <div>
             <h2 className={`${sectionTitle}`}>
               n8n comme socle d’intégration lisible.
@@ -379,8 +376,8 @@ export default function AutomationN8nLyonPage() {
         </div>
       </section>
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto bg-base-200/50 px-6 py-20 lg:px-10 lg:py-28">
-        <div className="mx-auto max-w-6xl">
+      <section className="qclay-section qclay-scroll-reveal cv-auto bg-base-200/50 py-20 lg:py-28">
+        <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <div className="max-w-2xl">
             <h2 className={`${sectionTitle}`}>
               Des flux concrets autour de vos outils existants.
@@ -405,8 +402,8 @@ export default function AutomationN8nLyonPage() {
         </div>
       </section>
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto px-6 py-20 lg:px-10 lg:py-28">
-        <div className="mx-auto max-w-6xl">
+      <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
+        <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <div className="max-w-2xl">
             <h2 className={`${sectionTitle}`}>Ce qui est inclus.</h2>
           </div>
@@ -424,8 +421,8 @@ export default function AutomationN8nLyonPage() {
         </div>
       </section>
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto px-6 py-20 lg:px-10 lg:py-28">
-        <div className="mx-auto max-w-6xl">
+      <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
+        <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <div className="max-w-2xl">
             <h2 className={`${sectionTitle}`}>
               Commencer petit, mesurer, puis étendre.
@@ -450,8 +447,8 @@ export default function AutomationN8nLyonPage() {
         </div>
       </section>
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto px-6 py-20 lg:px-10 lg:py-28">
-        <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.38fr_0.62fr]">
+      <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
+        <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-12 lg:grid-cols-[0.38fr_0.62fr]">
           <div>
             <h2 className={`${sectionTitle}`}>Avant d’automatiser avec n8n.</h2>
           </div>

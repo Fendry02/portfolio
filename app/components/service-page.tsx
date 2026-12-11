@@ -98,14 +98,14 @@ export default function ServicePage({
             </div>
           </div>
 
-          <div className="qclay-reveal-stack flex min-h-72 items-center justify-center rounded-2xl bg-base-200/60 p-8 text-[color:var(--brand-blue)] sm:min-h-80 lg:min-h-96">
+          <div className="qclay-reveal-stack qclay-service-visual flex min-h-72 items-center justify-center rounded-2xl bg-base-200/60 p-8 text-[color:var(--brand-blue)] sm:min-h-80 lg:min-h-96">
             {visual}
           </div>
         </div>
       </section>
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto px-6 py-20 lg:px-10 lg:py-28">
-        <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.38fr_0.62fr]">
+      <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
+        <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-12 lg:grid-cols-[0.38fr_0.62fr]">
           <h2 className={sectionTitle}>{problemTitle}</h2>
           <div className="space-y-6">
             {problem.map((paragraph) => (
@@ -117,8 +117,8 @@ export default function ServicePage({
         </div>
       </section>
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto bg-base-200/50 px-6 py-20 lg:px-10 lg:py-28">
-        <div className="mx-auto max-w-6xl">
+      <section className="qclay-section qclay-scroll-reveal cv-auto bg-base-200/50 py-20 lg:py-28">
+        <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <h2 className={`max-w-2xl ${sectionTitle}`}>Ce qui est inclus.</h2>
           <ul className="qclay-reveal-grid mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {deliverables.map((item) => (
@@ -133,8 +133,8 @@ export default function ServicePage({
         </div>
       </section>
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto px-6 py-20 lg:px-10 lg:py-28">
-        <div className="mx-auto max-w-6xl">
+      <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
+        <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <h2 className={`max-w-2xl ${sectionTitle}`}>
             Comment on avance, étape par étape.
           </h2>
@@ -156,8 +156,8 @@ export default function ServicePage({
         </div>
       </section>
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto px-6 py-20 lg:px-10 lg:py-28">
-        <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.42fr_0.58fr]">
+      <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
+        <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-12 lg:grid-cols-[0.42fr_0.58fr]">
           <h2 className={sectionTitle}>À qui ça s’adresse.</h2>
           <div className="qclay-reveal-grid grid gap-4 sm:grid-cols-2">
             {audiences.map((audience) => (
@@ -181,8 +181,8 @@ export default function ServicePage({
       <ServiceResources servicePath={path} />
 
       {relatedCaseStudies.length > 0 && (
-        <section className="qclay-section qclay-scroll-reveal cv-auto px-6 py-20 lg:px-10 lg:py-28">
-          <div className="mx-auto max-w-6xl">
+        <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
+          <div className="mx-auto max-w-6xl px-6 lg:px-10">
             <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
               <h2 className={`max-w-2xl ${sectionTitle}`}>
                 Un projet mené avec cette approche.
@@ -231,8 +231,8 @@ export default function ServicePage({
         </section>
       )}
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto px-6 py-20 lg:px-10 lg:py-28">
-        <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.38fr_0.62fr]">
+      <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
+        <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-12 lg:grid-cols-[0.38fr_0.62fr]">
           <h2 className={sectionTitle}>Questions avant de démarrer.</h2>
           <div className="qclay-reveal-grid divide-y divide-base-300 border-y border-base-300">
             {faqItems.map((item) => (

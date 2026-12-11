@@ -61,8 +61,8 @@ export default async function BlogIndexPage() {
     <main className="bg-base-100 text-base-content">
       <JsonLd data={pageJsonLd} />
 
-      <section className="qclay-hero px-6 pb-16 pt-16 lg:px-10 lg:pb-24 lg:pt-24">
-        <div className="mx-auto max-w-6xl">
+      <section className="qclay-hero pb-16 pt-16 lg:pb-24 lg:pt-24">
+        <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <h1 className="max-w-4xl text-[clamp(2.4rem,5.4vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.035em]">
             Conseils n8n et création de site web.
           </h1>
@@ -74,8 +74,8 @@ export default async function BlogIndexPage() {
         </div>
       </section>
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto px-6 py-16 lg:px-10 lg:py-24">
-        <div className="mx-auto max-w-6xl">
+      <section className="qclay-section qclay-scroll-reveal cv-auto py-16 lg:py-24">
+        <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <h2 className={sectionTitle}>Les derniers articles</h2>
           <div className="qclay-reveal-grid mt-10 grid gap-5 md:grid-cols-2">
             {posts.map((post) => (
@@ -99,7 +99,7 @@ export default async function BlogIndexPage() {
                 <p className="mt-4 text-base leading-7 text-base-content/70">
                   {post.description}
                 </p>
-                <div className="mt-7 flex items-center justify-between gap-4">
+                <div className="mt-auto flex items-center justify-between gap-4 pt-7">
                   <time
                     dateTime={post.datePublished}
                     className="text-sm text-base-content/55"

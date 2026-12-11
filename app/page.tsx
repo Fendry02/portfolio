@@ -121,6 +121,8 @@ type TrustEntry = {
   href: string
   src: typeof citizenplane
   proof: string
+  /** Transparent or non-square mark: show it whole on a white tile. */
+  contain?: boolean
 }
 
 const trustLogos: TrustEntry[] = [
@@ -145,6 +147,7 @@ const trustLogos: TrustEntry[] = [
   {
     name: 'Electreau Lyon',
     src: electreau,
+    contain: true,
     href: 'https://www.electreau-lyon.fr/',
     proof: 'Site local pensé pour les demandes qualifiées',
   },
@@ -256,15 +259,21 @@ export default async function Home() {
                 href={entry.href}
                 target="_blank"
                 rel="noreferrer"
-                className="qclay-flow-trust-entry interactive group flex items-center gap-3 p-3"
+                className="qclay-flow-trust-entry interactive group flex items-start gap-3 p-3 py-5"
               >
-                <Image
-                  src={entry.src}
-                  alt=""
-                  width={44}
-                  height={44}
-                  className="h-11 w-11 shrink-0 rounded-lg object-cover transition-transform duration-200 ease-[var(--ease-out)] group-hover:scale-[1.03]"
-                />
+                <span className="flex h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-white ring-1 ring-base-content/10 transition-transform duration-200 ease-[var(--ease-out)] group-hover:scale-[1.03]">
+                  <Image
+                    src={entry.src}
+                    alt=""
+                    width={44}
+                    height={44}
+                    className={
+                      entry.contain
+                        ? 'h-full w-full object-contain p-1'
+                        : 'h-full w-full object-cover'
+                    }
+                  />
+                </span>
                 <span>
                   <span className="block text-base font-semibold tracking-tight text-base-content">
                     {entry.name}
@@ -299,7 +308,7 @@ export default async function Home() {
 
           <OffersAccordion offers={offers} />
 
-          <div className="qclay-flow-routes mt-12 grid gap-4 md:grid-cols-2">
+          <div className="qclay-flow-routes mt-12 grid md:grid-cols-2">
             <article className="qclay-flow-route p-6 sm:p-8">
               <h3 className="font-display text-lg font-semibold tracking-tight">
                 Création de site web à Lyon
@@ -310,9 +319,10 @@ export default async function Home() {
               </p>
               <Link
                 href={serviceRoutes.websiteCreationLyon}
-                className="interactive mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
+                className="interactive mt-4 inline-block text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
               >
                 Découvrir la création de site web à Lyon
+                {'\u00a0'}
                 <span aria-hidden="true">→</span>
               </Link>
             </article>
@@ -327,9 +337,10 @@ export default async function Home() {
               </p>
               <Link
                 href={serviceRoutes.automationN8nLyon}
-                className="interactive mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
+                className="interactive mt-4 inline-block text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
               >
                 Découvrir l’automatisation n8n à Lyon
+                {'\u00a0'}
                 <span aria-hidden="true">→</span>
               </Link>
             </article>
@@ -343,9 +354,11 @@ export default async function Home() {
               </p>
               <Link
                 href={serviceRoutes.customAppLyon}
-                className="interactive mt-4 inline-flex text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
+                className="interactive mt-4 inline-block text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
               >
-                Découvrir le développement d’application à Lyon →
+                Découvrir le développement d’application à Lyon
+                {'\u00a0'}
+                <span aria-hidden="true">→</span>
               </Link>
             </article>
             <article className="qclay-flow-route p-6 sm:p-8">
@@ -358,9 +371,11 @@ export default async function Home() {
               </p>
               <Link
                 href={serviceRoutes.aiTrainingLyon}
-                className="interactive mt-4 inline-flex text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
+                className="interactive mt-4 inline-block text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
               >
-                Découvrir la formation IA pour votre équipe →
+                Découvrir la formation IA pour votre équipe
+                {'\u00a0'}
+                <span aria-hidden="true">→</span>
               </Link>
             </article>
           </div>
@@ -379,9 +394,9 @@ export default async function Home() {
 
       <section
         aria-labelledby="guides-heading"
-        className="qclay-section px-6 py-20 lg:px-10 lg:py-28"
+        className="qclay-section py-20 lg:py-28"
       >
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <h2 id="guides-heading" className={sectionTitle}>
             Préparer votre projet web ou n8n.
           </h2>

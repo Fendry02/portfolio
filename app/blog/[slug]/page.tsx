@@ -132,12 +132,16 @@ export default async function BlogPostPage({ params }: PageProps) {
             href={post.servicePath}
             className="interactive qclay-button mt-6 inline-flex items-center gap-2 rounded-lg bg-[color:var(--brand-blue)] px-5 py-3 text-sm font-medium text-white hover:bg-[color:var(--brand-blue-strong)]"
           >
-            {
-              serviceOffers.find((offer) => offer.url === post.servicePath)
-                ?.name
-            }{' '}
-            à Lyon
-            <span aria-hidden="true">→</span>
+            <span>
+              {
+                serviceOffers.find((offer) => offer.url === post.servicePath)
+                  ?.name
+              }{' '}
+              à Lyon
+            </span>
+            <span aria-hidden="true" className="shrink-0">
+              →
+            </span>
           </Link>
         </aside>
       </article>

@@ -242,9 +242,14 @@ export default function Jobs() {
 
             <dl className="qclay-metrics mt-12 grid max-w-md grid-cols-3 gap-x-6 border-t border-base-300 pt-6">
               {stats.map((s) => (
-                <div key={s.label} className="qclay-metric">
-                  <dt className="text-sm text-base-content/65">{s.label}</dt>
-                  <dd className="mt-1.5 text-xl font-semibold tracking-tight">
+                <div
+                  key={s.label}
+                  className="qclay-metric flex flex-col-reverse justify-end"
+                >
+                  <dt className="mt-1 text-sm text-base-content/65">
+                    {s.label}
+                  </dt>
+                  <dd className="text-xl font-semibold tracking-tight">
                     {s.value}
                   </dd>
                 </div>
@@ -303,9 +308,9 @@ export default function Jobs() {
       {/* ──────────────────── AI-AUGMENTED WORKFLOW ──────────────────── */}
       <section
         aria-labelledby="ai-heading"
-        className="qclay-section qclay-scroll-reveal cv-auto px-6 py-12 lg:px-10 lg:py-16"
+        className="qclay-section qclay-scroll-reveal cv-auto py-12 lg:py-16"
       >
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <div className="qclay-ai-card relative overflow-hidden rounded-2xl bg-base-content p-8 text-white md:p-12">
             <div className="grid gap-10 lg:grid-cols-[0.42fr_0.58fr] lg:gap-16">
               <div>
@@ -366,9 +371,9 @@ export default function Jobs() {
       {/* ──────────────────── APPROACH / PHILOSOPHY ──────────────────── */}
       <section
         aria-labelledby="approach-heading"
-        className="qclay-section qclay-scroll-reveal cv-auto bg-base-200/50 px-6 py-20 lg:px-10 lg:py-28"
+        className="qclay-section qclay-scroll-reveal cv-auto bg-base-200/50 py-20 lg:py-28"
       >
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <div className="grid gap-10 lg:grid-cols-[0.4fr_0.6fr] lg:gap-16">
             <div>
               <h2 id="approach-heading" className={heading2}>
@@ -400,9 +405,9 @@ export default function Jobs() {
       <section
         id="skills"
         aria-labelledby="skills-heading"
-        className="qclay-section qclay-scroll-reveal cv-auto px-6 py-20 lg:px-10 lg:py-28"
+        className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28"
       >
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <div className="max-w-2xl">
             <h2 id="skills-heading" className={heading2}>
               From the database up to the browser.
@@ -447,9 +452,9 @@ export default function Jobs() {
       <section
         id="experience"
         aria-labelledby="experience-heading"
-        className="qclay-section qclay-scroll-reveal cv-auto bg-base-200/50 px-6 py-20 lg:px-10 lg:py-28"
+        className="qclay-section qclay-scroll-reveal cv-auto bg-base-200/50 py-20 lg:py-28"
       >
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <div className="max-w-2xl">
             <h2 id="experience-heading" className={heading2}>
               Roles, projects and teams I’ve worked with.

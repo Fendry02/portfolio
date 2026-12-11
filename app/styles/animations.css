@@ -653,6 +653,16 @@
   animation-delay: calc(140ms + var(--qov-i, 0) * 90ms);
 }
 
+/* Service page hero: no accordion opens here, so build the shapes on load. */
+.qclay-service-visual .qclay-offer-visual {
+  width: clamp(9rem, 28vw, 14rem);
+}
+
+.qclay-service-visual .qov-shape {
+  animation: qov-build 520ms var(--ease-qclay) both;
+  animation-delay: calc(320ms + var(--qov-i, 0) * 90ms);
+}
+
 .qclay-card {
   --tilt-x: 0deg;
   --tilt-y: 0deg;
@@ -1125,12 +1135,10 @@
   background: transparent;
 }
 
-.qclay-flow-trust-entry:nth-child(odd) {
-  padding-right: 1.5rem;
-}
-
+/* 2 columns: divider + gutter between the pair. */
 @media (min-width: 640px) {
   .qclay-flow-trust-entry:nth-child(odd) {
+    padding-right: 1.5rem;
     border-right: 1px solid oklch(20.8% 0.042 265.755 / 0.13);
   }
 
@@ -1139,20 +1147,20 @@
   }
 }
 
+/* 3 columns: reset the 2-column rules, then set them per column. */
 @media (min-width: 1024px) {
-  .qclay-flow-trust-entry:nth-child(odd) {
-    padding-right: 1rem;
-  }
-
-  .qclay-flow-trust-entry:nth-child(3n) {
-    padding-left: 1rem;
-    border-right: 0;
-  }
-
-  .qclay-flow-trust-entry:nth-child(3n + 2) {
+  .qclay-flow-trust-entry:nth-child(n) {
     padding-right: 1rem;
     padding-left: 1rem;
     border-right: 1px solid oklch(20.8% 0.042 265.755 / 0.13);
+  }
+
+  .qclay-flow-trust-entry:nth-child(3n + 1) {
+    padding-left: 0.75rem;
+  }
+
+  .qclay-flow-trust-entry:nth-child(3n) {
+    border-right: 0;
   }
 }
 
@@ -1232,7 +1240,7 @@
 }
 
 @media (min-width: 768px) {
-  .qclay-flow-route:first-child {
+  .qclay-flow-route:nth-child(odd) {
     border-right: 1px solid oklch(20.8% 0.042 265.755 / 0.16);
   }
 }
@@ -1603,6 +1611,7 @@ body:has(.qclay-home) .qclay-site-footer img {
   .qclay-ai-step,
   .qclay-motion-ready .qclay-scroll-reveal.is-visible .qclay-ai-step,
   .qclay-offer.is-open .qov-shape,
+  .qclay-service-visual .qov-shape,
   .qclay-spinner,
   .qclay-feedback-in {
     animation: none;

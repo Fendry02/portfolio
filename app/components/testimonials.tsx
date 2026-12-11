@@ -77,10 +77,10 @@ export default function Testimonials() {
               >
                 “
               </span>
-              <blockquote className="-mt-3 text-lg font-medium leading-8 tracking-tight text-base-content/85 sm:text-xl sm:leading-9">
+              <blockquote className="-mt-3 mb-8 text-lg font-medium leading-8 tracking-tight text-base-content/85 sm:text-xl sm:leading-9">
                 {testimonial.quote}
               </blockquote>
-              <figcaption className="mt-8 flex items-center gap-4 border-t border-base-300 pt-6">
+              <figcaption className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-base-300 pt-6">
                 <Image
                   src={testimonial.logo}
                   alt={testimonial.logoAlt}
@@ -88,7 +88,7 @@ export default function Testimonials() {
                   height={44}
                   className="h-11 w-11 shrink-0 rounded-lg border border-base-300 object-cover"
                 />
-                <span className="text-sm">
+                <span className="min-w-0 flex-1 basis-40 text-sm">
                   <span className="block font-semibold text-base-content">
                     {testimonial.name}
                   </span>

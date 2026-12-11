@@ -42,8 +42,8 @@ export function RelatedServiceLinks({ servicePath }: ServiceNavigationProps) {
   const relatedServices = getRelatedServices(servicePath)
 
   return (
-    <section className="qclay-section qclay-scroll-reveal cv-auto bg-base-200/50 px-6 py-20 lg:px-10 lg:py-28">
-      <div className="mx-auto max-w-6xl">
+    <section className="qclay-section qclay-scroll-reveal cv-auto bg-base-200/50 py-20 lg:py-28">
+      <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <div className="max-w-2xl">
           <h2 className={`${sectionTitle}`}>
             Deux services pour aller plus loin.
@@ -81,8 +81,8 @@ export function ServiceResources({ servicePath }: ServiceNavigationProps) {
   }
 
   return (
-    <section className="qclay-section qclay-scroll-reveal cv-auto px-6 py-20 lg:px-10 lg:py-28">
-      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.38fr_0.62fr]">
+    <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
+      <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-12 lg:grid-cols-[0.38fr_0.62fr]">
         <div>
           <h2 className={`${sectionTitle}`}>
             Des guides pour préparer votre projet.

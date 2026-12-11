@@ -108,14 +108,14 @@ export default function Footer() {
           <p className="text-sm text-base-content/60">
             © {currentYear} {siteConfig.name}. Conçu et développé par mes soins.
           </p>
-          <div className="flex items-center gap-3">
+          <div className="-mr-2.5 flex items-center gap-1 max-sm:-ml-2.5">
             {socials.map((s) => (
               <a
                 key={s.href}
                 href={s.href}
                 target="_blank"
                 rel="noreferrer"
-                className="interactive opacity-50 hover:opacity-100"
+                className="interactive grid size-9 place-items-center opacity-50 hover:opacity-100"
                 aria-label={s.alt}
               >
                 <Image

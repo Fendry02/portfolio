@@ -62,8 +62,8 @@ export default function ServicesPage() {
   return (
     <main className="bg-base-100 text-base-content">
       <JsonLd data={pageJsonLd} />
-      <section className="qclay-hero px-6 py-16 lg:px-10 lg:py-24">
-        <div className="mx-auto max-w-6xl">
+      <section className="qclay-hero py-16 lg:py-24">
+        <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <h1 className="max-w-4xl text-[clamp(2.6rem,6vw,5.25rem)] font-semibold leading-[0.98] tracking-[-0.04em]">
             Services web et automatisation à Lyon.
           </h1>
@@ -75,8 +75,8 @@ export default function ServicesPage() {
           </p>
         </div>
       </section>
-      <section className="border-y border-base-300 px-6 py-16 lg:px-10 lg:py-24">
-        <div className="mx-auto max-w-6xl">
+      <section className="border-y border-base-300 py-16 lg:py-24">
+        <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <h2 className="font-display text-3xl font-semibold tracking-tight">
             Quel problème voulez-vous résoudre ?
           </h2>
@@ -84,7 +84,7 @@ export default function ServicesPage() {
             {serviceOffers.map((offer) => (
               <article
                 key={offer.url}
-                className="rounded-xl border border-base-300 p-6 sm:p-8"
+                className="flex flex-col rounded-xl border border-base-300 p-6 sm:p-8"
               >
                 <h3 className="text-2xl font-semibold tracking-tight">
                   <Link
@@ -102,7 +102,7 @@ export default function ServicesPage() {
                 </p>
                 <Link
                   href={offer.url}
-                  className="interactive mt-6 inline-flex text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
+                  className="interactive mt-auto w-fit pt-6 text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
                 >
                   {offer.name} à Lyon →
                 </Link>
@@ -111,8 +111,8 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
-      <section className="px-6 py-16 lg:px-10 lg:py-24">
-        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2">
+      <section className="py-16 lg:py-24">
+        <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-10 lg:grid-cols-2">
           <div>
             <h2 className="font-display text-3xl font-semibold tracking-tight">
               Un projet qui touche plusieurs services ?

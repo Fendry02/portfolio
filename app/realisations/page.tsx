@@ -55,8 +55,8 @@ export default function CaseStudiesPage() {
     <main className="bg-base-100 text-base-content">
       <JsonLd data={pageJsonLd} />
 
-      <section className="qclay-hero px-6 pb-16 pt-16 lg:px-10 lg:pb-24 lg:pt-24">
-        <div className="mx-auto max-w-6xl">
+      <section className="qclay-hero pb-16 pt-16 lg:pb-24 lg:pt-24">
+        <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <h1 className="max-w-4xl text-[clamp(2.4rem,5.4vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.035em]">
             Des réalisations concrètes.
           </h1>
@@ -68,23 +68,23 @@ export default function CaseStudiesPage() {
         </div>
       </section>
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto px-6 py-16 lg:px-10 lg:py-24">
-        <div className="qclay-reveal-grid mx-auto grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <section className="qclay-section qclay-scroll-reveal cv-auto py-16 lg:py-24">
+        <div className="qclay-reveal-grid mx-auto grid max-w-6xl gap-6 px-6 md:grid-cols-2 lg:px-10">
           {caseStudies.map((caseStudy) => (
             <article
               key={caseStudy.slug}
-              className="group overflow-hidden rounded-xl bg-base-200/70"
+              className="group flex flex-col overflow-hidden rounded-xl bg-base-200/70"
             >
               <div className="relative aspect-[16/10] bg-base-200">
                 <Image
                   src={caseStudy.image}
                   alt={caseStudy.imageAlt}
                   fill
-                  sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                  sizes="(max-width: 767px) 100vw, 50vw"
                   className="object-cover object-top transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.02]"
                 />
               </div>
-              <div className="p-6">
+              <div className="flex flex-1 flex-col p-6">
                 <p className="text-sm font-medium text-[color:var(--brand-blue)]">
                   {caseStudy.sector} · {caseStudy.city}
                 </p>
@@ -96,7 +96,7 @@ export default function CaseStudiesPage() {
                 </p>
                 <Link
                   href={`/realisations/${caseStudy.slug}`}
-                  className="interactive mt-6 inline-flex text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
+                  className="interactive mt-auto w-fit pt-6 text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
                 >
                   Lire l’étude de cas →
                 </Link>

@@ -58,7 +58,7 @@ export default function Header() {
 
   return (
     <header className={`qclay-site-header ${isScrolled ? 'is-scrolled' : ''}`}>
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-10">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 lg:px-10">
         <BrandLogo />
 
         <nav
@@ -123,7 +123,7 @@ export default function Header() {
         id="mobile-navigation"
         aria-label="Navigation mobile"
         aria-hidden={!menuOpen}
-        className={`qclay-mobile-nav grid overflow-hidden px-4 transition-[grid-template-rows,opacity,transform] ease-[var(--ease-qclay)] motion-reduce:transition-none lg:hidden ${
+        className={`qclay-mobile-nav grid overflow-hidden px-6 transition-[grid-template-rows,opacity,transform] ease-[var(--ease-qclay)] motion-reduce:transition-none lg:hidden ${
           menuOpen
             ? 'grid-rows-[1fr] translate-y-0 opacity-100 duration-300'
             : 'pointer-events-none grid-rows-[0fr] -translate-y-2 opacity-0 duration-200'

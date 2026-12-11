@@ -210,8 +210,8 @@ export default function WebsiteCreationLyonPage() {
         </div>
       </section>
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto px-6 py-20 lg:px-10 lg:py-28">
-        <div className="mx-auto max-w-6xl">
+      <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
+        <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <h2 className={`max-w-2xl ${sectionTitle}`}>
             Des sites livrés à Lyon.
           </h2>
@@ -235,8 +235,8 @@ export default function WebsiteCreationLyonPage() {
       <RelatedServiceLinks servicePath={pagePath} />
       <ServiceResources servicePath={pagePath} />
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto px-6 py-20 lg:px-10 lg:py-28">
-        <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.38fr_0.62fr]">
+      <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
+        <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-12 lg:grid-cols-[0.38fr_0.62fr]">
           <div>
             <h2 className={sectionTitle}>
               Un site doit donner envie d’appeler.
@@ -269,8 +269,8 @@ export default function WebsiteCreationLyonPage() {
         </div>
       </section>
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto bg-base-200/50 px-6 py-20 lg:px-10 lg:py-28">
-        <div className="mx-auto max-w-6xl">
+      <section className="qclay-section qclay-scroll-reveal cv-auto bg-base-200/50 py-20 lg:py-28">
+        <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <div className="max-w-2xl">
             <h2 className={`${sectionTitle}`}>Ce qui est inclus.</h2>
           </div>
@@ -288,8 +288,8 @@ export default function WebsiteCreationLyonPage() {
         </div>
       </section>
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto px-6 py-20 lg:px-10 lg:py-28">
-        <div className="mx-auto max-w-6xl">
+      <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
+        <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <div className="max-w-2xl">
             <h2 className={sectionTitle}>Du cadrage à la mise en ligne.</h2>
           </div>
@@ -309,8 +309,8 @@ export default function WebsiteCreationLyonPage() {
         </div>
       </section>
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto px-6 py-20 lg:px-10 lg:py-28">
-        <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.42fr_0.58fr]">
+      <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
+        <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-12 lg:grid-cols-[0.42fr_0.58fr]">
           <div>
             <h2 className={sectionTitle}>Pour qui c’est fait.</h2>
           </div>
@@ -347,8 +347,8 @@ export default function WebsiteCreationLyonPage() {
         </div>
       </section>
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto px-6 py-20 lg:px-10 lg:py-28">
-        <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.38fr_0.62fr]">
+      <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
+        <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-12 lg:grid-cols-[0.38fr_0.62fr]">
           <div>
             <h2 className={sectionTitle}>
               Les points à clarifier avant de lancer un site.
