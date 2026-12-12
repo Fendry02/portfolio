@@ -7,7 +7,7 @@ import github from '@/public/socials/github.svg'
 import linkedin from '@/public/socials/linkedin.svg'
 import facebook from '@/public/socials/facebook.svg'
 
-const currentYear = 2026
+const currentYear = new Date().getFullYear()
 
 const socials = [
   {
@@ -27,21 +27,31 @@ const socials = [
   },
 ]
 
-const navLinks = [
-  { label: 'Accueil', href: '/' },
-  { label: 'Tous les services', href: '/services' },
+const linkGroups = [
   {
-    label: 'Solutions IA et automatisation n8n',
-    href: serviceRoutes.automationN8nLyon,
+    title: 'Services',
+    links: [
+      { label: 'Tous les services', href: '/services' },
+      {
+        label: 'Solutions IA et automatisation n8n',
+        href: serviceRoutes.automationN8nLyon,
+      },
+      { label: 'Site web vitrine', href: serviceRoutes.websiteCreationLyon },
+      { label: 'Application web et mobile', href: serviceRoutes.customAppLyon },
+      { label: 'Formation IA', href: serviceRoutes.aiTrainingLyon },
+      { label: 'Audit informatique', href: serviceRoutes.itAuditLyon },
+    ],
   },
-  { label: 'Site web vitrine', href: serviceRoutes.websiteCreationLyon },
-  { label: 'Application web et mobile', href: serviceRoutes.customAppLyon },
-  { label: 'Formation IA', href: serviceRoutes.aiTrainingLyon },
-  { label: 'Audit informatique', href: serviceRoutes.itAuditLyon },
-  { label: 'Réalisations', href: '/realisations' },
-  { label: 'Guides', href: '/blog' },
-  { label: 'Parcours', href: '/jobs' },
-  { label: 'Contact', href: '/#contact' },
+  {
+    title: 'Navigation',
+    links: [
+      { label: 'Accueil', href: '/' },
+      { label: 'Réalisations', href: '/realisations' },
+      { label: 'Guides', href: '/blog' },
+      { label: 'Parcours', href: '/jobs' },
+      { label: 'Contact', href: '/#contact' },
+    ],
+  },
 ]
 
 const legalLinks = [
@@ -51,63 +61,73 @@ const legalLinks = [
 
 export default function Footer() {
   return (
-    <footer className="px-4 pb-4">
+    <footer className="px-4 pb-4 pt-4">
       <div className="apso-card mx-auto max-w-6xl px-6 py-12 lg:px-12 lg:py-16">
-        <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr]">
-          <nav aria-label="Navigation de pied de page">
-            <ul className="grid gap-2 sm:grid-cols-2">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="apso-footer-link interactive"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
+        <div className="grid gap-12 lg:grid-cols-[1.25fr_1fr_0.8fr] lg:gap-16">
+          <div className="max-w-sm">
+            <BrandLogo size="sm" />
+            <p className="mt-4 text-sm leading-6 text-base-content/65">
+              Développeur web freelance à Lyon&nbsp;: sites, applications et
+              solutions IA sur mesure, pour les entreprises et les particuliers.
+            </p>
+            <ul className="mt-6 grid gap-1.5 text-sm">
+              <li>
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  className="apso-footer-link interactive"
+                >
+                  {siteConfig.email}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={siteConfig.phone.href}
+                  className="apso-footer-link interactive"
+                >
+                  {siteConfig.phone.display}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={siteConfig.googleBusinessProfileUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="apso-footer-link interactive"
+                >
+                  Fiche Google et avis ↗
+                </a>
+              </li>
             </ul>
-          </nav>
-
-          <div className="grid content-start gap-8 sm:grid-cols-2">
-            <div>
-              <BrandLogo size="sm" />
-              <p className="mt-4 text-sm leading-6 text-base-content/65">
-                Développeur web freelance à Lyon&nbsp;: sites, applications et
-                solutions IA sur mesure, pour les entreprises et les
-                particuliers.
-              </p>
-            </div>
-            <div>
-              <p className="apso-h3 text-2xl">Lyon</p>
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="interactive mt-3 block text-sm text-base-content/70 hover:text-base-content"
-              >
-                {siteConfig.email}
-              </a>
-              <a
-                href={siteConfig.phone.href}
-                className="interactive mt-1.5 block text-sm text-base-content/70 hover:text-base-content"
-              >
-                {siteConfig.phone.display}
-              </a>
-              <a
-                href={siteConfig.googleBusinessProfileUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="interactive mt-1.5 block text-sm text-base-content/70 hover:text-base-content"
-              >
-                Fiche Google et avis ↗
-              </a>
-              <p className="mt-1.5 text-sm text-base-content/50">
-                Sur place à Lyon, à distance partout en France
-              </p>
-            </div>
+            <p className="mt-4 text-sm text-base-content/50">
+              Sur place à Lyon, à distance partout en France
+            </p>
           </div>
+
+          <nav
+            aria-label="Navigation de pied de page"
+            className="grid grid-cols-2 gap-8 lg:col-span-2 lg:grid-cols-[1fr_0.8fr] lg:gap-16"
+          >
+            {linkGroups.map((group) => (
+              <div key={group.title}>
+                <p className="apso-footer-title">{group.title}</p>
+                <ul className="mt-4 grid gap-2.5 text-sm">
+                  {group.links.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        className="apso-footer-link interactive"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-5 border-t border-[color:var(--surface-line)] pt-6 sm:flex-row sm:items-center">
+        <div className="mt-14 flex flex-col-reverse items-start justify-between gap-5 border-t border-[color:var(--surface-line)] pt-6 sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-base-content/50">
             <p>
               © {currentYear} {siteConfig.name}

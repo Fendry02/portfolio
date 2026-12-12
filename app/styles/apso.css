@@ -434,26 +434,24 @@
 
 /* ─── Footer ─── */
 
+.apso-footer-title {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in oklch, var(--color-base-content) 45%, transparent);
+}
+
 .apso-footer-link {
-  display: block;
-  border: 1px solid var(--surface-line);
-  border-radius: 0.5rem;
-  padding: 0.5rem 0.75rem;
-  font-size: 0.875rem;
-  color: color-mix(in oklch, var(--color-base-content) 78%, transparent);
-  transition:
-    color 160ms ease,
-    border-color 160ms ease;
+  display: inline-block;
+  color: color-mix(in oklch, var(--color-base-content) 75%, transparent);
+  overflow-wrap: anywhere;
+  transition: color 160ms ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .apso-footer-link:hover {
     color: var(--color-base-content);
-    border-color: color-mix(
-      in oklch,
-      var(--brand-blue-strong) 60%,
-      transparent
-    );
   }
 
   .apso-social:hover {
