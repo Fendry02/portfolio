@@ -3,109 +3,24 @@
 import { usePathname } from 'next/navigation'
 import { useEffect } from 'react'
 
-import { gsap, ScrollTrigger, useGSAP } from '@/app/lib/gsap'
-import {
-  getHeaderScrollState,
-  getScrollStoryStep,
-} from '@/app/lib/scroll-motion'
-import { choreographSections, countUp } from '@/app/lib/section-motion'
-
 export default function QClayMotion() {
   const pathname = usePathname()
 
-  useGSAP(
-    () => {
-      const root = document.documentElement
-      const reduceMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)',
-      ).matches
-      const header = document.querySelector<HTMLElement>('.qclay-site-header')
-      let headerState = { isHidden: false, anchorY: window.scrollY }
+  // GSAP is ~50 kB gzipped: load it after hydration instead of shipping it in
+  // the first-load bundle of every page. Content stays visible until then.
+  useEffect(() => {
+    let cancelled = false
+    let teardown: (() => void) | undefined
 
-      root.classList.add('qclay-motion-ready')
-      header?.classList.remove('is-hidden')
+    import('@/app/lib/site-motion').then(({ setupSiteMotion }) => {
+      if (!cancelled) teardown = setupSiteMotion()
+    })
 
-      if (reduceMotion) {
-        return () => root.classList.remove('qclay-motion-ready')
-      }
-
-      ScrollTrigger.create({
-        start: 0,
-        end: 'max',
-        onUpdate: (self) => {
-          const nextHeaderState = getHeaderScrollState(
-            self.scroll(),
-            headerState,
-          )
-
-          if (nextHeaderState.isHidden !== headerState.isHidden) {
-            header?.classList.toggle('is-hidden', nextHeaderState.isHidden)
-          }
-
-          headerState = nextHeaderState
-        },
-      })
-
-      gsap.utils
-        .toArray<HTMLElement>('[data-qclay-scroll-story]')
-        .forEach((story) => {
-          const stepCount = Number(story.dataset.storySteps ?? 1)
-          const figure = story.querySelector<HTMLElement>('[data-motion-count]')
-          const count = story.querySelector<HTMLElement>('[data-story-count]')
-          let hasCounted = false
-
-          story.dataset.storyStep = '0'
-          if (figure) figure.textContent = '0'
-          // Only the backdrop shapes read the progress: setting it on their
-          // container keeps the per-frame style recalc off the text frames.
-          const art =
-            story.querySelector<HTMLElement>('.qclay-hero-story-art') ?? story
-
-          gsap.fromTo(
-            art,
-            { '--qclay-story-progress': 0 },
-            {
-              '--qclay-story-progress': 1,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: story,
-                start: 'top top',
-                end: 'bottom bottom',
-                scrub: true,
-                onUpdate: (self) => {
-                  const step = getScrollStoryStep(self.progress, stepCount)
-
-                  if (story.dataset.storyStep !== `${step}`) {
-                    story.dataset.storyStep = `${step}`
-                    if (count) count.textContent = `${step + 1}`
-                  }
-                  // The figure counts up once, when its chapter comes on stage.
-                  if (figure && !hasCounted && step === stepCount - 1) {
-                    hasCounted = true
-                    countUp(figure)
-                  }
-                },
-              },
-            },
-          )
-        })
-
-      ScrollTrigger.batch('.qclay-scroll-reveal', {
-        start: 'top 88%',
-        once: true,
-        onEnter: (targets) =>
-          targets.forEach((target) => target.classList.add('is-visible')),
-      })
-
-      choreographSections()
-
-      return () => {
-        root.classList.remove('qclay-motion-ready')
-        header?.classList.remove('is-hidden')
-      }
-    },
-    { dependencies: [pathname], revertOnUpdate: true },
-  )
+    return () => {
+      cancelled = true
+      teardown?.()
+    }
+  }, [pathname])
 
   useEffect(() => {
     const canUsePointerEffects = window.matchMedia(

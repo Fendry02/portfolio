@@ -12,7 +12,7 @@ import {
 import { useActionState, useEffect, useRef } from 'react'
 
 import { submitContact, type ContactState } from '@/app/actions/contact'
-import { PROJECT_TYPES } from '@/app/lib/contact'
+import { PROJECT_TYPES } from '@/app/lib/contact-options'
 
 const initialState: ContactState = { status: 'idle' }
 

@@ -1,12 +1,8 @@
 import { z } from 'zod'
 
-export const PROJECT_TYPES = [
-  'Solutions IA',
-  'Site vitrine',
-  'Application web & mobile',
-  'Formation IA',
-  'Autre',
-] as const
+import { PROJECT_TYPES } from './contact-options.ts'
+
+export { PROJECT_TYPES }
 
 export const contactSchema = z.object({
   name: z
