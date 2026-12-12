@@ -47,3 +47,6 @@ next-env.d.ts
 /videos/*/snapshots/
 /videos/*/.hyperframes/
 /videos/*/assets/audio/*.wav
+
+# Written by `next dev` for coding agents
+/AGENTS.md
