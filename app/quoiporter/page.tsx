@@ -118,6 +118,7 @@ export default function QuoiPorterPage() {
                 className="h-[34rem] w-full object-cover object-top sm:h-[39rem]"
                 height={2868}
                 priority
+                sizes="(min-width: 1024px) 416px, (min-width: 432px) 384px, calc(100vw - 3rem)"
                 src="/quoiporter/tenue-du-jour.png"
                 width={1320}
               />
@@ -186,6 +187,7 @@ export default function QuoiPorterPage() {
               alt="Le widget QuoiPorter affiche la tenue du jour sur un écran d’accueil"
               className="relative rounded-[2rem] shadow-2xl"
               height={2868}
+              sizes="(min-width: 400px) 352px, calc(100vw - 3rem)"
               src="/quoiporter/widget.png"
               width={1320}
             />
