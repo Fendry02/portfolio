@@ -483,7 +483,7 @@ export default async function Home() {
                 <span className="grid size-11 place-items-center rounded-xl bg-[color:var(--brand-blue)] text-white">
                   <OfferIcon aria-hidden="true" size={22} />
                 </span>
-                <h3 className="apso-h3 mt-6 text-2xl">
+                <h3 className="apso-card-title mt-6">
                   <Link
                     href={offer.href}
                     className="apso-stretched focus-visible:outline-none"
@@ -528,7 +528,7 @@ export default async function Home() {
           >
             Comparer tous les services →
           </Link>
-          <p className="text-base-content/65">
+          <p className="leading-7 text-base-content/65">
             Vous ne savez pas encore quoi automatiser&nbsp;? Commencez par un{' '}
             <Link
               href={serviceRoutes.itAuditLyon}
@@ -627,7 +627,7 @@ export default async function Home() {
                 key={post.slug}
                 className="apso-card apso-link-card flex flex-col p-6"
               >
-                <h3 className="text-lg font-semibold leading-snug tracking-tight">
+                <h3 className="apso-card-title">
                   <Link
                     href={`/blog/${post.slug}`}
                     className="apso-stretched focus-visible:outline-none"

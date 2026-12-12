@@ -86,7 +86,7 @@ export default function CaseStudiesPage() {
                 <p className="text-sm font-medium text-[color:var(--brand-blue-strong)]">
                   {caseStudy.sector} · {caseStudy.city}
                 </p>
-                <h2 className="apso-h3 mt-2 text-[1.75rem]">
+                <h2 className="apso-card-title mt-2">
                   <Link
                     href={`/realisations/${caseStudy.slug}`}
                     className="apso-stretched focus-visible:outline-none"

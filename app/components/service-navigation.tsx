@@ -38,7 +38,7 @@ export function RelatedServiceLinks({ servicePath }: ServiceNavigationProps) {
             key={service.href}
             className="apso-card apso-link-card flex flex-col p-7"
           >
-            <h3 className="text-xl font-semibold tracking-tight">
+            <h3 className="apso-card-title">
               <Link
                 href={service.href}
                 className="apso-stretched focus-visible:outline-none"
@@ -81,7 +81,7 @@ export function ServiceResources({ servicePath }: ServiceNavigationProps) {
               key={resource.href}
               className="apso-card apso-link-card p-6"
             >
-              <h3 className="text-lg font-semibold tracking-tight">
+              <h3 className="apso-card-title">
                 <Link
                   href={resource.href}
                   className="apso-stretched focus-visible:outline-none"

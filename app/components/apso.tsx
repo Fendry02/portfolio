@@ -329,7 +329,7 @@ export function StepCards({
           <span className="apso-step-index" aria-hidden="true">
             {String(index + 1).padStart(2, '0')}
           </span>
-          <h3 className="mt-6 text-xl font-semibold tracking-tight">
+          <h3 className="apso-item-title mt-6">
             <span className="sr-only">Étape {index + 1}&nbsp;: </span>
             {step.title}
           </h3>

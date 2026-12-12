@@ -90,7 +90,7 @@ export default async function BlogIndexPage() {
                   ? 'n8n et automatisation'
                   : 'Création de site web'}
               </p>
-              <h3 className="apso-h3 mt-4 text-2xl sm:text-[1.75rem]">
+              <h3 className="apso-card-title mt-4">
                 <Link
                   href={`/blog/${post.slug}`}
                   className="apso-stretched focus-visible:outline-none"

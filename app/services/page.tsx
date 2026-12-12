@@ -116,7 +116,7 @@ export default function ServicesPage() {
                 <span className="grid size-11 place-items-center rounded-xl bg-[color:var(--brand-blue)] text-white">
                   <ServiceIcon aria-hidden="true" size={22} />
                 </span>
-                <h3 className="apso-h3 mt-6 text-2xl">
+                <h3 className="apso-card-title mt-6">
                   <Link
                     href={offer.url}
                     className="apso-stretched focus-visible:outline-none"

@@ -192,7 +192,7 @@ export default function QuoiPorterPage() {
               <p className="apso-step-index">
                 {String(index + 1).padStart(2, '0')}
               </p>
-              <h3 className="apso-h3 mt-10 text-[1.875rem]">{feature.title}</h3>
+              <h3 className="apso-card-title mt-10">{feature.title}</h3>
               <p className="mt-3 leading-7 text-base-content/65">
                 {feature.text}
               </p>

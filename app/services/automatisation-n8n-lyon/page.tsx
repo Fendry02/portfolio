@@ -336,7 +336,7 @@ export default function AutomationN8nLyonPage() {
               <span className="apso-step-index" aria-hidden="true">
                 {String(index + 1).padStart(2, '0')}
               </span>
-              <h3 className="mt-6 text-lg font-semibold tracking-tight">
+              <h3 className="apso-item-title mt-6">
                 <span className="sr-only">Étape {index + 1}&nbsp;: </span>
                 {step.title}
               </h3>
@@ -387,9 +387,7 @@ export default function AutomationN8nLyonPage() {
         <div className="mt-12 grid gap-4 sm:grid-cols-2">
           {useCases.map((item) => (
             <article key={item.title} className="apso-card p-7">
-              <h3 className="text-lg font-semibold tracking-tight">
-                {item.title}
-              </h3>
+              <h3 className="apso-item-title">{item.title}</h3>
               <p className="mt-2 leading-7 text-base-content/65">{item.text}</p>
             </article>
           ))}

@@ -42,7 +42,7 @@ export default function ProjectGrid({
             />
           </div>
           <div className="px-2 pb-2 pt-5">
-            <Heading className="text-lg font-semibold tracking-tight">
+            <Heading className="apso-card-title">
               <Link
                 href={caseStudyHref(caseStudy)}
                 className="apso-stretched focus-visible:outline-none"

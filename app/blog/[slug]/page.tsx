@@ -54,6 +54,8 @@ export async function generateMetadata({ params }: PageProps) {
    the theme tokens (blue links and bullets, card-coloured code blocks). */
 const proseClasses = [
   'prose prose-lg prose-code:[overflow-wrap:anywhere] prose-invert mx-auto max-w-3xl',
+  // Headings in the display face, like every other title on the site.
+  'prose-headings:font-[family-name:var(--font-display)] prose-headings:font-normal prose-headings:tracking-[-0.03em]',
   '[--tw-prose-invert-body:color-mix(in_oklch,var(--color-base-content)_76%,transparent)]',
   '[--tw-prose-invert-headings:var(--color-base-content)]',
   '[--tw-prose-invert-lead:color-mix(in_oklch,var(--color-base-content)_80%,transparent)]',

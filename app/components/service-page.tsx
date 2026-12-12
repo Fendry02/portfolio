@@ -149,9 +149,7 @@ export default function ServicePage({
           <div className="grid gap-4 sm:grid-cols-2">
             {audiences.map((audience) => (
               <article key={audience.title} className="apso-card p-6">
-                <h3 className="text-lg font-semibold tracking-tight">
-                  {audience.title}
-                </h3>
+                <h3 className="apso-item-title">{audience.title}</h3>
                 <p className="mt-2 leading-7 text-base-content/65">
                   {audience.text}
                 </p>

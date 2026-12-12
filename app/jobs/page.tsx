@@ -327,9 +327,7 @@ export default function Jobs() {
                   <span className="apso-step-index" aria-hidden="true">
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <h3 className="mt-5 text-base font-semibold leading-tight tracking-tight">
-                    {p.title}
-                  </h3>
+                  <h3 className="apso-item-title mt-5">{p.title}</h3>
                   <p className="mt-2 text-base leading-7 text-base-content/65">
                     {p.text}
                   </p>
@@ -361,9 +359,7 @@ export default function Jobs() {
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <div>
-                  <h3 className="text-lg font-semibold tracking-tight">
-                    {p.title}
-                  </h3>
+                  <h3 className="apso-item-title">{p.title}</h3>
                   <p className="mt-2 text-base leading-7 text-base-content/65">
                     {p.text}
                   </p>
@@ -384,7 +380,7 @@ export default function Jobs() {
         <div className="mt-12 grid gap-4 lg:grid-cols-3">
           {skills.map((group) => (
             <article key={group.title} className="apso-card flex flex-col p-7">
-              <h3 className="apso-h3 text-2xl">{group.title}</h3>
+              <h3 className="apso-card-title">{group.title}</h3>
               <p className="mt-3 text-base leading-7 text-base-content/65">
                 {group.pitch}
               </p>
@@ -446,7 +442,7 @@ export default function Jobs() {
                   <p className="text-sm font-medium text-[color:var(--brand-blue-strong)]">
                     {role.company}
                   </p>
-                  <h3 className="apso-h3 mt-1.5 text-2xl">{role.title}</h3>
+                  <h3 className="apso-card-title mt-1.5">{role.title}</h3>
                   <p className="mt-3 text-base leading-7 text-base-content/65">
                     {role.summary}
                   </p>
