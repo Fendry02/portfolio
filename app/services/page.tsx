@@ -89,7 +89,7 @@ export default function ServicesPage() {
                 <h3 className="text-2xl font-semibold tracking-tight">
                   <Link
                     href={offer.url}
-                    className="interactive hover:text-[color:var(--brand-blue)]"
+                    className="interactive hover:text-[color:var(--brand-blue-strong)]"
                   >
                     {offer.name}
                   </Link>
@@ -102,7 +102,7 @@ export default function ServicesPage() {
                 </p>
                 <Link
                   href={offer.url}
-                  className="interactive mt-auto w-fit pt-6 text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
+                  className="interactive mt-auto w-fit pt-6 text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
                 >
                   {offer.name} à Lyon →
                 </Link>
@@ -131,7 +131,7 @@ export default function ServicesPage() {
               Discuter de mon projet
             </Link>
           </div>
-          <div>
+          <div className="border-t border-base-300 pt-10 lg:border-t-0 lg:pt-0">
             <h2 className="font-display text-3xl font-semibold tracking-tight">
               Préparer votre décision
             </h2>
@@ -140,7 +140,7 @@ export default function ServicesPage() {
               détaillent les questions à poser avant de choisir une solution ou
               de demander un devis.
             </p>
-            <div className="mt-6 flex flex-wrap gap-6 text-sm font-medium text-[color:var(--brand-blue)]">
+            <div className="mt-6 flex flex-wrap gap-6 text-sm font-medium text-[color:var(--brand-blue-strong)]">
               <Link
                 href="/realisations"
                 className="interactive hover:underline"

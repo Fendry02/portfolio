@@ -14,16 +14,15 @@ import {
   jobsOpenGraphImage,
 } from '../lib/seo'
 
-const jobsTitle = 'JavaScript Tech Lead and full-stack developer'
+const jobsTitle = 'Tech Lead JavaScript et développeur full stack à Lyon'
 const jobsDescription =
-  'Background, skills, roles and engineering approach of Benoit Bruynbroeck, JavaScript Tech Lead and full-stack developer building maintainable web products.'
+  'Parcours, compétences, expériences et méthode de Benoit Bruynbroeck, Tech Lead JavaScript et développeur full stack à Lyon, depuis plus de 10 ans.'
 
 export const metadata = buildPageMetadata({
   title: jobsTitle,
   description: jobsDescription,
   path: '/jobs',
   image: jobsOpenGraphImage,
-  locale: 'en_US',
 })
 
 const jobsJsonLd = createJsonLdGraph([
@@ -39,44 +38,43 @@ const jobsJsonLd = createJsonLdGraph([
 ])
 
 const stats = [
-  { value: '6+', label: 'years Node.js' },
-  { value: '5+', label: 'years TypeScript' },
-  { value: '50+', label: 'developers mentored' },
+  { value: '6+', label: 'ans de Node.js' },
+  { value: '5+', label: 'ans de TypeScript' },
+  { value: '50+', label: 'développeurs accompagnés' },
 ]
 
 const skills = [
   {
     title: 'Frontend',
-    pitch:
-      'Crafting interfaces that are fast, accessible and easy to live with.',
+    pitch: 'Des interfaces rapides, accessibles et agréables au quotidien.',
     items: [
-      { name: 'Vue.js', detail: '2+ years' },
-      { name: 'React / Next.js', detail: '2+ years' },
-      { name: 'TypeScript', detail: '5+ years' },
-      { name: 'Tailwind CSS', detail: '2+ years' },
-      { name: 'Figma', detail: '3+ years' },
+      { name: 'Vue.js', detail: '2+ ans' },
+      { name: 'React / Next.js', detail: '2+ ans' },
+      { name: 'TypeScript', detail: '5+ ans' },
+      { name: 'Tailwind CSS', detail: '2+ ans' },
+      { name: 'Figma', detail: '3+ ans' },
     ],
   },
   {
     title: 'Backend',
-    pitch: 'Clean RESTful APIs and well-structured services.',
+    pitch: 'Des API REST propres et des services bien structurés.',
     items: [
-      { name: 'Node.js', detail: '6+ years' },
-      { name: 'NestJS', detail: '2+ years' },
-      { name: 'AWS', detail: '4+ years' },
-      { name: 'RabbitMQ', detail: '4+ years' },
-      { name: 'Datadog', detail: '3+ years' },
+      { name: 'Node.js', detail: '6+ ans' },
+      { name: 'NestJS', detail: '2+ ans' },
+      { name: 'AWS', detail: '4+ ans' },
+      { name: 'RabbitMQ', detail: '4+ ans' },
+      { name: 'Datadog', detail: '3+ ans' },
     ],
   },
   {
     title: 'Data',
-    pitch: 'Modelling, querying and keeping the database honest.',
+    pitch: 'Modéliser, interroger et garder une base de données saine.',
     items: [
-      { name: 'PostgreSQL', detail: '6+ years' },
-      { name: 'Objection.js', detail: '6+ years' },
-      { name: 'Redis', detail: '3+ years' },
-      { name: 'MongoDB', detail: '3+ years' },
-      { name: 'Oracle', detail: '3+ years' },
+      { name: 'PostgreSQL', detail: '6+ ans' },
+      { name: 'Objection.js', detail: '6+ ans' },
+      { name: 'Redis', detail: '3+ ans' },
+      { name: 'MongoDB', detail: '3+ ans' },
+      { name: 'Oracle', detail: '3+ ans' },
     ],
   },
 ]
@@ -94,68 +92,68 @@ type Role = {
 
 const roles: Role[] = [
   {
-    period: '2019 - now',
+    period: '2019 – aujourd’hui',
     company: 'CitizenPlane',
     title: 'Tech Lead JavaScript',
     summary:
-      'Technical lead on a B2B SaaS distribution platform for airlines and travel sellers.',
+      'Responsable technique d’une plateforme SaaS B2B de distribution pour compagnies aériennes et agences de voyage.',
     highlights: [
-      'Leading a team of 4+ developers',
-      'Front-end rebuild and product flow ownership',
-      'API scalability, CI/CD and code-review standards',
+      'Encadrement d’une équipe de plus de 4 développeurs',
+      'Refonte du front-end et responsabilité des parcours produit',
+      'Montée en charge des API, CI/CD et standards de revue de code',
     ],
     stack: ['Vue.js', 'Node.js', 'TypeScript', 'PostgreSQL', 'Docker', 'AWS'],
     href: 'https://citizenplane.com',
     image: citizenplane,
   },
   {
-    period: '2020 - now',
+    period: '2020 – aujourd’hui',
     company: 'OpenClassrooms',
-    title: 'Mentor & Reviewer',
+    title: 'Mentor et évaluateur',
     summary:
-      'Mentoring full-stack JavaScript students through their final projects, from architecture to production.',
+      'Accompagnement d’étudiants en développement JavaScript full stack sur leurs projets de fin de parcours, de l’architecture à la mise en production.',
     highlights: [
-      '50+ students mentored across React and Node tracks',
-      'Code reviews, project evaluation, career guidance',
-      'Curriculum feedback and tooling recommendations',
+      'Plus de 50 étudiants accompagnés sur les parcours React et Node',
+      'Revues de code, évaluation de projets, conseils de carrière',
+      'Retours sur les programmes et recommandations d’outils',
     ],
     stack: ['React', 'JavaScript', 'Node.js', 'Git', 'HTML', 'CSS'],
     href: 'https://openclassrooms.com',
     image: openclassrooms,
   },
   {
-    period: '2017 - 2019',
+    period: '2017 – 2019',
     company: 'Business & Decision',
-    title: 'CRM Consultant',
+    title: 'Consultant CRM',
     summary:
-      'Consulting on CRM and data-driven projects for enterprise accounts including Accor Hotels and Norauto.',
+      'Conseil sur des projets CRM et data pour des grands comptes, dont Accor Hotels et Norauto.',
     highlights: [
-      'Designed ETL pipelines and data-integration flows',
-      'Worked with marketing and IT teams on campaign tooling',
-      'First exposure to demanding production environments',
+      'Conception de pipelines ETL et de flux d’intégration de données',
+      'Travail avec les équipes marketing et IT sur les outils de campagne',
+      'Premières mises en production dans des environnements exigeants',
     ],
     stack: ['Adobe Campaign', 'Talend', 'Oracle SQL', 'PL/SQL', 'ETL'],
     href: 'https://www.businessdecision.com/',
     image: businessDecision,
   },
   {
-    period: '2016 - 2017',
+    period: '2016 – 2017',
     company: 'PrixLibre',
-    title: 'Junior Developer',
+    title: 'Développeur junior',
     summary:
-      'First professional role on an early-stage e-commerce platform in a startup environment.',
+      'Premier poste, sur une plateforme e-commerce en phase de lancement, au sein d’une startup.',
     highlights: [
-      'Feature work on the public storefront',
-      'Worked across stack on a small product team',
+      'Développement de fonctionnalités sur la boutique en ligne',
+      'Intervention sur toute la stack au sein d’une petite équipe produit',
     ],
     stack: ['PHP', 'AngularJS', 'MySQL'],
   },
   {
-    period: '2011 - 2016',
+    period: '2011 – 2016',
     company: 'ESIEE Amiens',
-    title: 'Computer Science Engineer',
+    title: 'Diplôme d’ingénieur en informatique',
     summary:
-      'Engineering degree with a focus on software engineering and database systems.',
+      'Formation d’ingénieur orientée génie logiciel et bases de données.',
     highlights: [],
     stack: [],
   },
@@ -163,35 +161,35 @@ const roles: Role[] = [
 
 const aiPractices = [
   {
-    title: 'Pair programming, every day',
-    text: 'Claude Code, Cursor and Copilot are part of my daily workflow. I use them for scaffolding, refactoring, exploring unfamiliar codebases and reviewing my own work.',
+    title: 'Du pair programming, tous les jours',
+    text: 'Claude Code, Cursor et Copilot font partie de mon quotidien. Je m’en sers pour amorcer du code, refactorer, explorer une base de code inconnue et relire mon propre travail.',
   },
   {
-    title: 'Shipping AI features in production',
-    text: 'Hands-on with the OpenAI and Anthropic SDKs: prompt engineering, function calling, RAG pipelines and agentic patterns, built for real users, not just demos.',
+    title: 'Des fonctionnalités IA en production',
+    text: 'Pratique des SDK OpenAI et Anthropic : prompt engineering, function calling, pipelines RAG et agents, pour de vrais utilisateurs, pas seulement des démos.',
   },
   {
-    title: 'Quality goes up, not down',
-    text: 'AI catches the obvious bugs early and frees me up for the architecture decisions, edge cases and product trade-offs that actually require a human.',
+    title: 'Plus de qualité, pas moins',
+    text: 'L’IA repère tôt les erreurs évidentes et me laisse du temps pour les choix d’architecture, les cas limites et les arbitrages produit qui demandent vraiment un humain.',
   },
   {
-    title: 'Staying current is the job',
-    text: 'I track new models, tools and protocols, including MCP, agentic workflows and eval frameworks, so the teams I work with always have the right tool for the right problem.',
+    title: 'Rester à jour fait partie du métier',
+    text: 'Je suis de près les nouveaux modèles, outils et protocoles, dont MCP, les workflows agentiques et les frameworks d’évaluation, pour que les équipes avec qui je travaille aient le bon outil pour chaque problème.',
   },
 ]
 
 const principles = [
   {
-    title: 'Functional first',
-    text: 'Immutability, pure functions and composition over inheritance. Code that is easier to reason about, test and evolve.',
+    title: 'Le fonctionnel d’abord',
+    text: 'Immutabilité, fonctions pures et composition plutôt qu’héritage. Un code plus simple à comprendre, à tester et à faire évoluer.',
   },
   {
-    title: 'Code is for humans',
-    text: 'Naming, structure and clear boundaries matter more than cleverness. Code is read far more often than it is written.',
+    title: 'Le code s’écrit pour des humains',
+    text: 'Le nommage, la structure et des frontières claires comptent plus que l’astuce. Un code se lit bien plus souvent qu’il ne s’écrit.',
   },
   {
-    title: 'Built to grow',
-    text: 'Architecture decisions should support load, new features and team growth, without rewriting the foundations every year.',
+    title: 'Pensé pour grandir',
+    text: 'L’architecture doit absorber la charge, les nouvelles fonctionnalités et la croissance de l’équipe, sans tout réécrire chaque année.',
   },
 ]
 
@@ -205,7 +203,7 @@ const btnGhost =
 
 export default function Jobs() {
   return (
-    <main lang="en" className="bg-base-100 text-base-content">
+    <main className="bg-base-100 text-base-content">
       <JsonLd data={jobsJsonLd} />
       {/* ─────────────────────────── HERO ─────────────────────────── */}
       <section
@@ -219,24 +217,25 @@ export default function Jobs() {
               id="jobs-hero-heading"
               className="text-[clamp(2.25rem,4.4vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.025em]"
             >
-              Hi, I’m Benoit,{' '}
-              <span style={{ color: accent }}>JavaScript Tech Lead.</span>
+              Je suis Benoit,{' '}
+              <span style={{ color: accent }}>Tech Lead JavaScript.</span>
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-7 text-base-content/70 md:text-lg md:leading-8">
-              Full-stack developer and AI-augmented builder, I turn complex
-              product ideas into scalable web platforms, from the database up to
-              the interface. I care about clean code, sane architecture and
-              shipping things that actually get used.
+              Développeur full stack, l’IA intégrée à ma façon de travailler, je
+              transforme des idées produit complexes en plateformes web qui
+              tiennent la charge, de la base de données à l’interface. Je tiens
+              à un code propre, une architecture saine et des produits
+              réellement utilisés.
             </p>
 
             <div className="mt-8 flex flex-col gap-2.5 sm:flex-row sm:items-center">
-              <Link href="/#offres" className={btnBlue}>
-                See what I build
+              <Link href="/realisations" className={btnBlue}>
+                Voir mes réalisations
                 <span aria-hidden="true">→</span>
               </Link>
               <a href="mailto:bruy.benoit@gmail.com" className={btnGhost}>
-                Get in touch
+                Me contacter
               </a>
             </div>
 
@@ -266,7 +265,7 @@ export default function Jobs() {
             <div className="qclay-portrait relative aspect-square w-full max-w-[240px] sm:max-w-[400px]">
               <Image
                 src={profile}
-                alt="Portrait of Benoit Bruynbroeck"
+                alt="Portrait de Benoit Bruynbroeck"
                 fill
                 priority
                 sizes="(max-width: 640px) 320px, 400px"
@@ -296,9 +295,9 @@ export default function Jobs() {
                 <span className="align-top text-xl">+</span>
               </dd>
               <dt className="text-left text-sm leading-snug text-base-content/70">
-                years
+                ans
                 <br />
-                experience
+                d’expérience
               </dt>
             </dl>
           </div>
@@ -312,19 +311,19 @@ export default function Jobs() {
       >
         <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <div className="qclay-ai-card relative overflow-hidden rounded-2xl bg-base-content p-8 text-white md:p-12">
-            <div className="grid gap-10 lg:grid-cols-[0.42fr_0.58fr] lg:gap-16">
+            <div className="grid gap-10 lg:grid-cols-[0.38fr_0.62fr] lg:gap-16">
               <div>
                 <h2
                   id="ai-heading"
                   className="text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-[1.1] tracking-tight"
                 >
-                  AI is wired into how I ship.
+                  L’IA fait partie de ma façon de livrer.
                 </h2>
 
                 <p className="mt-5 max-w-md text-base leading-7 text-white/65">
-                  I treat modern AI tools the way I treat my IDE: a permanent
-                  part of the workflow. Faster shipping, fewer dumb mistakes,
-                  and more headspace for the calls that actually matter.
+                  J’utilise les outils d’IA comme mon éditeur de code : en
+                  permanence. Des livraisons plus rapides, moins d’erreurs
+                  bêtes, et plus d’attention pour les décisions qui comptent.
                 </p>
 
                 <div className="mt-6 flex flex-wrap gap-1.5">
@@ -336,7 +335,7 @@ export default function Jobs() {
                     'Anthropic SDK',
                     'MCP',
                     'RAG',
-                    'Agentic patterns',
+                    'Agents IA',
                   ].map((tag) => (
                     <span
                       key={tag}
@@ -374,14 +373,15 @@ export default function Jobs() {
         className="qclay-section qclay-scroll-reveal cv-auto bg-base-200/50 py-20 lg:py-28"
       >
         <div className="mx-auto max-w-6xl px-6 lg:px-10">
-          <div className="grid gap-10 lg:grid-cols-[0.4fr_0.6fr] lg:gap-16">
+          <div className="grid gap-10 lg:grid-cols-[0.38fr_0.62fr] lg:gap-16">
             <div>
               <h2 id="approach-heading" className={heading2}>
-                Three principles, applied consistently.
+                Trois principes, appliqués partout.
               </h2>
               <p className="mt-5 max-w-md text-base leading-7 text-base-content/70">
-                I keep code purposeful, justify architecture choices and build
-                solutions meant to last well past their first release.
+                J’écris du code qui a une raison d’être, je justifie mes choix
+                d’architecture et je construis des solutions faites pour durer
+                bien après leur première version.
               </p>
             </div>
 
@@ -410,7 +410,7 @@ export default function Jobs() {
         <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <div className="max-w-2xl">
             <h2 id="skills-heading" className={heading2}>
-              From the database up to the browser.
+              De la base de données au navigateur.
             </h2>
           </div>
 
@@ -457,7 +457,7 @@ export default function Jobs() {
         <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <div className="max-w-2xl">
             <h2 id="experience-heading" className={heading2}>
-              Roles, projects and teams I’ve worked with.
+              Les postes, projets et équipes qui m’ont formé.
             </h2>
           </div>
 
@@ -469,7 +469,7 @@ export default function Jobs() {
                     {role.image ? (
                       <Image
                         src={role.image}
-                        alt={`${role.company} logo`}
+                        alt={`Logo ${role.company}`}
                         width={48}
                         height={48}
                         className="h-12 w-12 shrink-0 rounded-md bg-white object-cover ring-1 ring-base-content/10"
@@ -488,7 +488,7 @@ export default function Jobs() {
                   </div>
 
                   <div>
-                    <p className="text-sm font-semibold text-[color:var(--brand-blue)]">
+                    <p className="text-sm font-semibold text-[color:var(--brand-blue-strong)]">
                       {role.company}
                     </p>
                     <h3 className="mt-1 text-xl font-semibold tracking-tight">
@@ -532,9 +532,9 @@ export default function Jobs() {
                         href={role.href}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
+                        className="text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
                       >
-                        Visit ↗
+                        Voir le site ↗
                       </a>
                     ) : null}
                   </div>
@@ -556,17 +556,18 @@ export default function Jobs() {
             id="jobs-contact-heading"
             className="text-[clamp(1.875rem,3.5vw,3rem)] font-semibold leading-[1.1] tracking-tight"
           >
-            Let’s talk.
+            Parlons-en.
           </h2>
 
           <p className="mt-4 max-w-xl text-base leading-7 text-base-content/65">
-            I’m open to interesting work. Whether you’re hiring, scoping a
-            project or just want to chat about JavaScript, drop me a line.
+            Je reste ouvert aux projets intéressants. Que vous recrutiez,
+            cadriez un projet ou vouliez simplement parler JavaScript,
+            écrivez-moi.
           </p>
 
           <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:justify-center">
             <a href="mailto:bruy.benoit@gmail.com" className={btnBlue}>
-              Get in touch
+              Me contacter
               <span aria-hidden="true">→</span>
             </a>
             <a

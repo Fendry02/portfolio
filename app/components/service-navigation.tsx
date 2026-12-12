@@ -56,13 +56,13 @@ export function RelatedServiceLinks({ servicePath }: ServiceNavigationProps) {
               href={service.href}
               className="interactive group rounded-xl bg-base-200/70 hover:bg-base-200 p-5"
             >
-              <h3 className="text-lg font-semibold tracking-tight group-hover:text-[color:var(--brand-blue)]">
+              <h3 className="text-lg font-semibold tracking-tight group-hover:text-[color:var(--brand-blue-strong)]">
                 {service.title}
               </h3>
               <p className="mt-2 text-base leading-7 text-base-content/70">
                 {service.description}
               </p>
-              <span className="mt-5 inline-flex text-sm font-medium text-[color:var(--brand-blue)]">
+              <span className="mt-5 inline-flex text-sm font-medium text-[color:var(--brand-blue-strong)]">
                 Découvrir ce service →
               </span>
             </Link>
@@ -95,13 +95,13 @@ export function ServiceResources({ servicePath }: ServiceNavigationProps) {
               href={resource.href}
               className="interactive group block rounded-xl bg-base-200/70 hover:bg-base-200 p-5"
             >
-              <h3 className="text-lg font-semibold tracking-tight group-hover:text-[color:var(--brand-blue)]">
+              <h3 className="text-lg font-semibold tracking-tight group-hover:text-[color:var(--brand-blue-strong)]">
                 {resource.title}
               </h3>
               <p className="mt-2 text-base leading-7 text-base-content/70">
                 {resource.description}
               </p>
-              <span className="mt-5 inline-flex text-sm font-medium text-[color:var(--brand-blue)]">
+              <span className="mt-5 inline-flex text-sm font-medium text-[color:var(--brand-blue-strong)]">
                 Lire le guide →
               </span>
             </Link>

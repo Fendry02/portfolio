@@ -424,20 +424,19 @@
   animation-delay: 610ms;
 }
 
-@keyframes qclay-fade-soft {
+/* The portrait is the page's largest paint: it stays visible from the first
+   frame (no opacity or blur) so it can count as LCP, and only settles in. */
+@keyframes qclay-settle {
   from {
-    opacity: 0;
-    filter: blur(8px);
+    transform: translate3d(0, 12px, 0) scale(0.985);
   }
   to {
-    opacity: 1;
-    filter: blur(0);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
 .qclay-portrait-wrap {
-  opacity: 0;
-  animation: qclay-fade-soft 860ms var(--ease-qclay) 220ms both;
+  animation: qclay-settle 860ms var(--ease-qclay) both;
 }
 
 .qclay-portrait {
@@ -962,7 +961,7 @@
   right: clamp(1.5rem, 4vw, 4rem);
   bottom: 2rem;
   z-index: 2;
-  color: oklch(20.8% 0.042 265.755 / 0.65);
+  color: oklch(20.8% 0.042 265.755 / 0.9);
   font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
 }
@@ -1177,15 +1176,42 @@
 }
 
 .qclay-flow-offers .qclay-offer {
+  /* The tint bleeds past the text column so the copy stays aligned with the
+     section heading while never touching the tinted edge. */
+  --offer-bleed: 1rem;
+  overflow: visible;
+  margin-inline: calc(var(--offer-bleed) * -1);
+  padding-inline: var(--offer-bleed);
   border: 0;
-  border-top: 1px solid oklch(20.8% 0.042 265.755 / 0.16);
-  border-radius: 0;
+  border-radius: 1.25rem;
   background: transparent;
   box-shadow: none;
 }
 
-.qclay-flow-offers .qclay-offer:last-child {
-  border-bottom: 1px solid oklch(20.8% 0.042 265.755 / 0.16);
+/* Hairlines span the text column only, and step aside around a tinted row. */
+.qclay-flow-offers .qclay-offer::before,
+.qclay-flow-offers .qclay-offer:last-child::after {
+  position: absolute;
+  right: var(--offer-bleed);
+  left: var(--offer-bleed);
+  height: 1px;
+  content: '';
+  background: oklch(20.8% 0.042 265.755 / 0.16);
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.qclay-flow-offers .qclay-offer::before {
+  top: 0;
+}
+
+.qclay-flow-offers .qclay-offer:last-child::after {
+  bottom: 0;
+}
+
+.qclay-flow-offers .qclay-offer.is-open::before,
+.qclay-flow-offers .qclay-offer.is-open:last-child::after,
+.qclay-flow-offers .qclay-offer.is-open + .qclay-offer::before {
+  opacity: 0;
 }
 
 .qclay-flow-offers .qclay-offer.is-open {
@@ -1195,8 +1221,18 @@
 
 @media (hover: hover) and (pointer: fine) {
   .qclay-flow-offers .qclay-offer:hover {
-    background: color-mix(in oklch, var(--accent) 8%, transparent);
+    background: color-mix(in oklch, var(--accent) 6%, transparent);
     box-shadow: none;
+  }
+
+  .qclay-flow-offers .qclay-offer.is-open:hover {
+    background: color-mix(in oklch, var(--accent) 8%, transparent);
+  }
+
+  .qclay-flow-offers .qclay-offer:hover::before,
+  .qclay-flow-offers .qclay-offer:hover:last-child::after,
+  .qclay-flow-offers .qclay-offer:hover + .qclay-offer::before {
+    opacity: 0;
   }
 }
 
@@ -1204,14 +1240,29 @@
   padding: 2rem 0;
 }
 
+/* The whole row is the press surface; the ring wraps the row, not the text. */
+.qclay-flow-offers .qclay-offer-trigger:active {
+  background-color: transparent;
+}
+
+.qclay-flow-offers .qclay-offer-trigger:focus-visible {
+  outline: none;
+}
+
+.qclay-flow-offers .qclay-offer:has(.qclay-offer-trigger:focus-visible) {
+  outline: 2px solid color-mix(in oklch, var(--accent) 55%, transparent);
+  outline-offset: 2px;
+}
+
 .qclay-flow-offers .qclay-offer-icon {
   border-radius: 42% 58% 53% 47% / 48% 44% 56% 52%;
 }
 
+/* Panel copy starts on the title's edge: icon width + trigger gap. */
 .qclay-flow-offers .qclay-offer-panel > div > div {
   padding-right: 0;
   padding-bottom: 2rem;
-  padding-left: 5rem;
+  padding-left: 4.75rem;
 }
 
 .qclay-flow-routes {
@@ -1420,12 +1471,11 @@
 }
 
 @media (max-width: 1023px) {
-  .qclay-project-stage {
-    margin-bottom: 3.5rem;
-  }
-
+  /* No shared stage to pair with: every project reads at full strength. */
   .qclay-project-narrative {
     min-height: auto;
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -1510,7 +1560,7 @@
 
 .qclay-contact-intro,
 .qclay-contact-links {
-  color: oklch(100% 0 0 / 0.8);
+  color: oklch(100% 0 0);
 }
 
 .qclay-contact-links a {
@@ -1557,8 +1607,17 @@ body:has(.qclay-home) .qclay-site-footer img {
 }
 
 @media (max-width: 639px) {
+  .qclay-flow-offers .qclay-offer {
+    --offer-bleed: 0.75rem;
+  }
+
+  .qclay-flow-offers .qclay-offer-trigger {
+    padding: 1.5rem 0;
+  }
+
   .qclay-flow-offers .qclay-offer-panel > div > div {
     padding-left: 0;
+    padding-bottom: 1.5rem;
   }
 }
 
@@ -2093,7 +2152,7 @@ body:has(.qclay-home) .qclay-site-footer img {
 .qclay-showreel-chapter-time {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--brand-blue);
+  color: var(--brand-blue-strong);
 }
 
 @media (max-width: 40rem) {

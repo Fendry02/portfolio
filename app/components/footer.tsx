@@ -34,8 +34,8 @@ const navLinks = [
   { label: 'Application web sur mesure', href: serviceRoutes.customAppLyon },
   { label: 'Automatisation n8n', href: serviceRoutes.automationN8nLyon },
   { label: 'Formation IA', href: serviceRoutes.aiTrainingLyon },
-  { label: 'Réalisations', href: '/realisations' },
-  { label: 'Blog', href: '/blog' },
+  { label: 'Portfolio', href: '/realisations' },
+  { label: 'Guides', href: '/blog' },
   { label: 'Parcours', href: '/jobs' },
   { label: 'Contact', href: '/#contact' },
 ]
@@ -63,7 +63,7 @@ export default function Footer() {
             </p>
             <a
               href={`mailto:${siteConfig.email}`}
-              className="interactive mt-4 inline-block text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
+              className="interactive mt-4 inline-block text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
             >
               {siteConfig.email}
             </a>

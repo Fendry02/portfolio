@@ -94,7 +94,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         <header className="mx-auto max-w-3xl">
           <Link
             href="/blog"
-            className="interactive text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
+            className="interactive text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
           >
             ← Tous les articles
           </Link>
@@ -115,7 +115,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           </p>
         </header>
 
-        <div className="prose prose-lg mx-auto mt-14 max-w-3xl prose-headings:font-display prose-headings:tracking-tight prose-p:leading-8 prose-a:text-[color:var(--brand-blue)] prose-a:font-medium prose-a:no-underline hover:prose-a:underline">
+        <div className="prose prose-lg mx-auto mt-14 max-w-3xl prose-headings:font-display prose-headings:tracking-tight prose-p:leading-8 prose-a:text-[color:var(--brand-blue-strong)] prose-a:font-medium prose-a:no-underline hover:prose-a:underline">
           <Post />
         </div>
 

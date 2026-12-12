@@ -107,7 +107,7 @@ export default function ScrollStory() {
             </div>
           </div>
           <div>
-            <p className="font-display text-[clamp(3.2rem,7.5vw,6rem)] font-semibold leading-none tracking-[-0.04em] text-[color:var(--brand-blue)]">
+            <p className="font-display text-[clamp(3.2rem,7.5vw,6rem)] font-semibold leading-none tracking-[-0.04em] text-[color:var(--brand-blue-strong)]">
               <span data-motion-count="10">10</span>
               <span className="align-top text-[0.45em]">+</span>
             </p>

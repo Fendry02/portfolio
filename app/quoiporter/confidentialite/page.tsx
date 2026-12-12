@@ -17,7 +17,7 @@ export const metadata = buildPageMetadata({
 const heading =
   'font-display text-xl font-semibold tracking-tight text-base-content'
 const body = 'text-base leading-7 text-base-content/70'
-const link = 'font-medium text-[color:var(--brand-blue)] hover:underline'
+const link = 'font-medium text-[color:var(--brand-blue-strong)] hover:underline'
 
 export default function QuoiPorterConfidentialitePage() {
   return (

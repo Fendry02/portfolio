@@ -53,10 +53,10 @@ const pages = [
   },
   {
     path: '/jobs',
-    title: 'JavaScript Tech Lead and full-stack developer',
+    title: 'Tech Lead JavaScript et développeur full stack à Lyon',
     canonical: `${siteUrl}/jobs`,
-    descriptionIncludes: 'JavaScript Tech Lead',
-    mainLanguage: 'en',
+    descriptionIncludes: 'Tech Lead JavaScript',
+    h1Includes: 'Tech Lead JavaScript',
     requiredJsonLdTypes: [
       'Person',
       'WebSite',
@@ -177,7 +177,7 @@ const pages = [
     path: '/realisations/petit-nid',
     title: 'Petit Nid — Application de suivi bébé | Benoit Bruynbroeck',
     canonical: `${siteUrl}/realisations/petit-nid`,
-    descriptionIncludes: 'Expliquer un produit sensible',
+    descriptionIncludes: 'application mobile de suivi bébé',
     h1Includes: 'Petit Nid',
     contentIncludes: ['Le blocage', 'La réponse', 'Le socle'],
     requiredJsonLdTypes: [
@@ -193,7 +193,7 @@ const pages = [
     path: '/realisations/electreau-lyon',
     title: 'Electreau Lyon — Artisan électricien | Benoit Bruynbroeck',
     canonical: `${siteUrl}/realisations/electreau-lyon`,
-    descriptionIncludes: 'artisan lyonnais',
+    descriptionIncludes: 'électricien lyonnais',
     h1Includes: 'Electreau Lyon',
     contentIncludes: ['Le blocage', 'La réponse', 'Le socle'],
     requiredJsonLdTypes: [
@@ -209,7 +209,7 @@ const pages = [
     path: '/realisations/chez-viko',
     title: 'Chez Viko — Restauration | Benoit Bruynbroeck',
     canonical: `${siteUrl}/realisations/chez-viko`,
-    descriptionIncludes: 'Donner envie avant la visite',
+    descriptionIncludes: 'pizzeria au feu de bois à Lyon',
     h1Includes: 'Chez Viko',
     contentIncludes: ['Le blocage', 'La réponse', 'Le socle'],
     requiredJsonLdTypes: [

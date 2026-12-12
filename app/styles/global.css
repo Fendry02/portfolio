@@ -15,6 +15,11 @@
   --brand-violet: oklch(57% 0.19 296);
   --brand-amber: oklch(70% 0.16 77);
   --brand-rose: oklch(62% 0.18 20);
+  /* Text-safe "ink" variants: ≥4.5:1 on the accent-tinted surfaces where the
+     bright brand hues (used for icons, fills and large display text) fail. */
+  --brand-mint-ink: oklch(48% 0.12 164);
+  --brand-violet-ink: oklch(50% 0.19 296);
+  --brand-amber-ink: oklch(50% 0.12 70);
 }
 
 html[data-theme='corporate'] {

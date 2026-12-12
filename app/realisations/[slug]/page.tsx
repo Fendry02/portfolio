@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps) {
 
   return buildPageMetadata({
     title: `${caseStudy.client} — ${caseStudy.sector}`,
-    description: `${caseStudy.client} : ${caseStudy.challenge}`,
+    description: caseStudy.metaDescription,
     path: `/realisations/${caseStudy.slug}`,
     image: {
       url: `/realisations/${caseStudy.slug}/opengraph-image`,
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: PageProps) {
 
 const sectionTitle =
   'font-display text-[clamp(2rem,3vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.025em]'
-const bodyText = 'text-base leading-7 text-base-content/65'
+const bodyText = 'max-w-[68ch] text-base leading-7 text-base-content/65'
 
 export default async function CaseStudyDetailPage({ params }: PageProps) {
   const { slug } = await params
@@ -93,7 +93,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
             <h1 className="text-[clamp(2.4rem,4.4vw,4rem)] font-semibold leading-[1] tracking-[-0.035em]">
               {caseStudy.client}, {caseStudy.sector.toLocaleLowerCase('fr')}
             </h1>
-            <p className="mt-4 text-base font-medium text-[color:var(--brand-blue)]">
+            <p className="mt-4 text-base font-medium text-[color:var(--brand-blue-strong)]">
               {caseStudy.city}
             </p>
             <p className={`mt-7 ${bodyText} md:text-lg md:leading-8`}>
@@ -110,70 +110,67 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
         </div>
       </section>
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
-        <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-12 lg:grid-cols-[0.38fr_0.62fr]">
-          <h2 className={sectionTitle}>Le contexte</h2>
-          <p className={bodyText}>
-            {caseStudy.client} avait besoin d’une présence numérique qui serve
-            d’abord les personnes concernées par son activité, avec une lecture
-            claire dès les premières secondes.
-          </p>
-        </div>
-      </section>
-
-      <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
-        <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-12 lg:grid-cols-[0.38fr_0.62fr]">
-          <h2 className={sectionTitle}>Le blocage</h2>
-          <p className={bodyText}>{caseStudy.challenge}</p>
-        </div>
-      </section>
-
-      <section className="qclay-section qclay-scroll-reveal cv-auto bg-base-200/50 py-20 lg:py-28">
-        <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-12 lg:grid-cols-[0.38fr_0.62fr]">
-          <h2 className={sectionTitle}>La réponse</h2>
-          <p className={bodyText}>{caseStudy.solution}</p>
-        </div>
-      </section>
-
-      <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
-        <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-12 lg:grid-cols-[0.38fr_0.62fr]">
-          <h2 className={sectionTitle}>Ce que cela change</h2>
-          <p className={bodyText}>{caseStudy.impact}</p>
-        </div>
-      </section>
-
-      <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
-        <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-12 lg:grid-cols-[0.38fr_0.62fr]">
-          <h2 className={sectionTitle}>Le socle</h2>
-          <div>
-            <ul className="flex flex-wrap gap-2">
-              {caseStudy.stack.map((item) => (
-                <li
-                  key={item}
-                  className="rounded-lg bg-base-200/70 px-3 py-2 text-base font-medium text-base-content/75"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
-              <a
-                href={caseStudy.href}
-                target="_blank"
-                rel="noreferrer"
-                className="interactive text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
+      <section
+        aria-labelledby="case-study-heading"
+        className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28"
+      >
+        <div className="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-[0.38fr_0.62fr] lg:gap-12 lg:px-10">
+          <h2 id="case-study-heading" className={sectionTitle}>
+            Le projet en bref
+          </h2>
+          <dl className="border-t border-base-300">
+            {[
+              ['Le blocage', caseStudy.challenge],
+              ['La réponse', caseStudy.solution],
+              ['Ce que cela change', caseStudy.impact],
+            ].map(([label, text]) => (
+              <div
+                key={label}
+                className="grid gap-2 border-b border-base-300 py-6 sm:grid-cols-[11rem_1fr] sm:gap-8"
               >
-                Voir le site en ligne ↗
-              </a>
-              {caseStudy.productPage ? (
-                <Link
-                  href={caseStudy.productPage}
-                  className="interactive text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
-                >
-                  Découvrir la page {caseStudy.title} →
-                </Link>
-              ) : null}
+                <dt className="text-sm font-semibold text-base-content">
+                  {label}
+                </dt>
+                <dd className={`${bodyText} md:text-lg md:leading-8`}>
+                  {text}
+                </dd>
+              </div>
+            ))}
+            <div className="grid gap-3 border-b border-base-300 py-6 sm:grid-cols-[11rem_1fr] sm:gap-8">
+              <dt className="text-sm font-semibold text-base-content">
+                Le socle
+              </dt>
+              <dd>
+                <ul className="flex flex-wrap gap-2">
+                  {caseStudy.stack.map((item) => (
+                    <li
+                      key={item}
+                      className="rounded-lg bg-base-200/70 px-3 py-1.5 text-sm font-medium text-base-content/75"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
             </div>
+          </dl>
+          <div className="flex flex-wrap gap-x-6 gap-y-3 lg:col-start-2">
+            <a
+              href={caseStudy.href}
+              target="_blank"
+              rel="noreferrer"
+              className="interactive text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
+            >
+              Voir le site en ligne ↗
+            </a>
+            {caseStudy.productPage ? (
+              <Link
+                href={caseStudy.productPage}
+                className="interactive text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
+              >
+                Découvrir la page {caseStudy.title} →
+              </Link>
+            ) : null}
           </div>
         </div>
       </section>
@@ -181,7 +178,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
       <section className="qclay-section qclay-scroll-reveal cv-auto px-6 py-20 text-center lg:px-10 lg:py-24">
         <div className="qclay-reveal-stack mx-auto max-w-2xl">
           <h2 className={sectionTitle}>Un besoin comparable&nbsp;?</h2>
-          <p className={`mt-5 ${bodyText}`}>
+          <p className={`mx-auto mt-5 ${bodyText}`}>
             Découvrez l’accompagnement qui correspond à ce type de projet, ou
             partagez directement le contexte du vôtre.
           </p>

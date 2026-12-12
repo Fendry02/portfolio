@@ -36,7 +36,7 @@ type ServicePageProps = {
 
 const sectionTitle =
   'font-display text-[clamp(2rem,3vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.025em]'
-const bodyText = 'text-base leading-7 text-base-content/70'
+const bodyText = 'max-w-[68ch] text-base leading-7 text-base-content/70'
 const btnBlue =
   'interactive qclay-button inline-flex items-center justify-center gap-2 rounded-lg bg-[color:var(--brand-blue)] px-5 py-3 text-sm font-medium text-white hover:bg-[color:var(--brand-blue-strong)]'
 const btnGhost =
@@ -84,7 +84,7 @@ export default function ServicePage({
             <h1 className="text-[clamp(2.25rem,6vw,4.25rem)] font-semibold leading-[1.05] tracking-tight">
               {hero}
             </h1>
-            <p className={`mt-6 max-w-2xl ${bodyText} md:text-lg md:leading-8`}>
+            <p className={`mt-6 ${bodyText} md:text-lg md:leading-8`}>
               {intro}
             </p>
             <div className="mt-8 flex flex-col gap-2.5 sm:flex-row">
@@ -98,7 +98,7 @@ export default function ServicePage({
             </div>
           </div>
 
-          <div className="qclay-reveal-stack qclay-service-visual flex min-h-72 items-center justify-center rounded-2xl bg-base-200/60 p-8 text-[color:var(--brand-blue)] sm:min-h-80 lg:min-h-96">
+          <div className="qclay-reveal-stack qclay-service-visual flex min-h-72 items-center justify-center rounded-2xl bg-base-200/60 p-8 text-[color:var(--brand-blue-strong)] sm:min-h-80 lg:min-h-96">
             {visual}
           </div>
         </div>
@@ -141,7 +141,7 @@ export default function ServicePage({
           <ol className="qclay-reveal-grid mt-10 grid gap-4 sm:grid-cols-2">
             {processSteps.map((step, index) => (
               <li key={step.title} className="rounded-xl bg-base-200/60 p-5">
-                <p className="text-sm font-semibold text-[color:var(--brand-blue)]">
+                <p className="text-sm font-semibold text-[color:var(--brand-blue-strong)]">
                   Étape {index + 1}
                 </p>
                 <h3 className="mt-2 text-lg font-semibold tracking-tight">
@@ -157,7 +157,7 @@ export default function ServicePage({
       </section>
 
       <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
-        <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-12 lg:grid-cols-[0.42fr_0.58fr]">
+        <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-12 lg:grid-cols-[0.38fr_0.62fr]">
           <h2 className={sectionTitle}>À qui ça s’adresse.</h2>
           <div className="qclay-reveal-grid grid gap-4 sm:grid-cols-2">
             {audiences.map((audience) => (
@@ -189,7 +189,7 @@ export default function ServicePage({
               </h2>
               <Link
                 href="/realisations"
-                className="interactive text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
+                className="interactive text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
               >
                 Voir toutes les réalisations
               </Link>
@@ -220,7 +220,7 @@ export default function ServicePage({
                     <h3 className="mt-1 text-xl font-semibold tracking-tight">
                       {caseStudy.client}
                     </h3>
-                    <span className="mt-4 inline-flex text-sm font-medium text-[color:var(--brand-blue)]">
+                    <span className="mt-4 inline-flex text-sm font-medium text-[color:var(--brand-blue-strong)]">
                       Lire l’étude de cas →
                     </span>
                   </div>
@@ -240,7 +240,7 @@ export default function ServicePage({
                 <h3 className="text-lg font-semibold tracking-tight">
                   {item.question}
                 </h3>
-                <p className="mt-3 text-base leading-7 text-base-content/70">
+                <p className="mt-3 max-w-[68ch] text-base leading-7 text-base-content/70">
                   {item.answer}
                 </p>
               </article>
@@ -252,7 +252,7 @@ export default function ServicePage({
       <section className="qclay-section qclay-scroll-reveal cv-auto bg-base-200/50 px-6 py-20 text-center lg:px-10 lg:py-24">
         <div className="qclay-reveal-stack mx-auto max-w-2xl">
           <h2 className={sectionTitle}>Parlons du problème à résoudre.</h2>
-          <p className={`mt-5 ${bodyText}`}>
+          <p className={`mx-auto mt-5 ${bodyText}`}>
             Quelques lignes sur le contexte, les personnes concernées et le
             résultat attendu suffisent pour démarrer une première lecture.
           </p>

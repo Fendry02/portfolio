@@ -14,6 +14,7 @@ type OfferIcon = 'website' | 'app' | 'automation' | 'training'
 
 type Offer = {
   accent: string
+  ink: string
   icon: OfferIcon
   title: string
   desc: string
@@ -71,11 +72,11 @@ export default function OffersAccordion({ offers }: { offers: Offer[] }) {
               <span className="flex-1">
                 <span
                   className="block text-xl font-bold leading-tight tracking-tight sm:text-2xl"
-                  style={{ color: offer.accent }}
+                  style={{ color: offer.ink }}
                 >
                   {offer.title}
                 </span>
-                <span className="mt-1.5 block text-sm leading-6 text-base-content/60 sm:text-base">
+                <span className="mt-1.5 block text-sm leading-6 text-base-content/70 sm:text-base">
                   {offer.desc}
                 </span>
               </span>
@@ -116,7 +117,7 @@ export default function OffersAccordion({ offers }: { offers: Offer[] }) {
                       >
                         <span
                           aria-hidden="true"
-                          className="mt-1.5 inline-block h-1.5 w-1.5 shrink-0 rounded-full"
+                          className="mt-[0.6em] inline-block h-1.5 w-1.5 shrink-0 rounded-full"
                           style={{ backgroundColor: offer.accent }}
                         />
                         {bullet}
@@ -132,7 +133,7 @@ export default function OffersAccordion({ offers }: { offers: Offer[] }) {
                     >
                       <p
                         className="text-sm font-semibold"
-                        style={{ color: offer.accent }}
+                        style={{ color: offer.ink }}
                       >
                         Par exemple
                       </p>
@@ -151,7 +152,7 @@ export default function OffersAccordion({ offers }: { offers: Offer[] }) {
                   <a
                     href="#contact"
                     className="interactive mt-6 inline-flex items-center gap-1.5 text-sm font-medium"
-                    style={{ color: offer.accent }}
+                    style={{ color: offer.ink }}
                   >
                     Discuter de mon projet
                     <span aria-hidden="true">→</span>

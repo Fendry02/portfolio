@@ -83,7 +83,7 @@ export default function CaseStudiesPage() {
                 />
               </div>
               <div className="flex flex-1 flex-col p-6">
-                <p className="text-sm font-medium text-[color:var(--brand-blue)]">
+                <p className="text-sm font-medium text-[color:var(--brand-blue-strong)]">
                   {caseStudy.sector} · {caseStudy.city}
                 </p>
                 <h2 className="mt-2 text-2xl font-semibold tracking-tight">
@@ -94,7 +94,7 @@ export default function CaseStudiesPage() {
                 </p>
                 <Link
                   href={`/realisations/${caseStudy.slug}`}
-                  className="interactive mt-auto w-fit pt-6 text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
+                  className="interactive mt-auto w-fit pt-6 text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
                 >
                   Lire l’étude de cas →
                 </Link>

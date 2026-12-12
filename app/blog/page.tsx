@@ -83,7 +83,7 @@ export default async function BlogIndexPage() {
                 key={post.slug}
                 className="flex flex-col rounded-xl bg-base-200/70 p-6"
               >
-                <p className="text-sm font-medium text-[color:var(--brand-blue)]">
+                <p className="text-sm font-medium text-[color:var(--brand-blue-strong)]">
                   {post.cluster === 'automation'
                     ? 'n8n et automatisation'
                     : 'Création de site web'}
@@ -91,7 +91,7 @@ export default async function BlogIndexPage() {
                 <h3 className="mt-3 text-2xl font-semibold tracking-tight">
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="interactive hover:text-[color:var(--brand-blue)]"
+                    className="interactive hover:text-[color:var(--brand-blue-strong)]"
                   >
                     {post.title}
                   </Link>
@@ -102,14 +102,14 @@ export default async function BlogIndexPage() {
                 <div className="mt-auto flex items-center justify-between gap-4 pt-7">
                   <time
                     dateTime={post.datePublished}
-                    className="text-sm text-base-content/55"
+                    className="text-sm text-base-content/65"
                   >
                     {formatDate(post.datePublished)}
                   </time>
                   <Link
                     href={`/blog/${post.slug}`}
                     aria-label={`Lire l’article\u00a0: ${post.title}`}
-                    className="interactive shrink-0 text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
+                    className="interactive shrink-0 text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
                   >
                     Lire l’article →
                   </Link>

@@ -129,7 +129,7 @@ const pageJsonLd = createJsonLdGraph([
 
 const sectionTitle =
   'text-[clamp(2rem,3vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.025em]'
-const bodyText = 'text-base leading-7 text-base-content/65'
+const bodyText = 'max-w-[68ch] text-base leading-7 text-base-content/65'
 const btnBlue =
   'interactive qclay-button inline-flex items-center justify-center gap-2 rounded-lg bg-[color:var(--brand-blue)] px-5 py-3 text-sm font-medium text-white hover:bg-[color:var(--brand-blue-strong)]'
 const btnGhost =
@@ -147,7 +147,7 @@ export default function WebsiteCreationLyonPage() {
             <h1 className="text-[clamp(2.25rem,6vw,4.25rem)] font-semibold leading-[1.05] tracking-tight">
               Création de site web à Lyon.
             </h1>
-            <p className={`mt-6 max-w-2xl ${bodyText} md:text-lg md:leading-8`}>
+            <p className={`mt-6 ${bodyText} md:text-lg md:leading-8`}>
               Je suis Benoit Bruynbroeck, développeur web freelance à Lyon. Je
               conçois des sites professionnels pour les indépendants, artisans,
               cabinets et PME qui veulent une présence en ligne claire, rapide
@@ -191,7 +191,7 @@ export default function WebsiteCreationLyonPage() {
                   />
                 </div>
                 <div className="p-4">
-                  <p className="text-sm font-medium text-[color:var(--brand-blue)]">
+                  <p className="text-sm font-medium text-[color:var(--brand-blue-strong)]">
                     {example.type}
                   </p>
                   <h2 className="mt-1 text-lg font-semibold tracking-tight">
@@ -200,7 +200,7 @@ export default function WebsiteCreationLyonPage() {
                   <p className="mt-2 text-base leading-7 text-base-content/70">
                     {example.text}
                   </p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[color:var(--brand-blue)]">
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[color:var(--brand-blue-strong)]">
                     Visiter le site
                     <span aria-hidden="true">→</span>
                   </span>
@@ -219,13 +219,13 @@ export default function WebsiteCreationLyonPage() {
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
               href="/realisations/electreau-lyon"
-              className="interactive text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
+              className="interactive text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
             >
               Étude de cas Electreau Lyon →
             </Link>
             <Link
               href="/realisations/chez-viko"
-              className="interactive text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
+              className="interactive text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
             >
               Étude de cas Chez Viko →
             </Link>
@@ -311,7 +311,7 @@ export default function WebsiteCreationLyonPage() {
       </section>
 
       <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
-        <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-12 lg:grid-cols-[0.42fr_0.58fr]">
+        <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-12 lg:grid-cols-[0.38fr_0.62fr]">
           <div>
             <h2 className={sectionTitle}>Pour qui c’est fait.</h2>
           </div>
@@ -362,7 +362,7 @@ export default function WebsiteCreationLyonPage() {
                 <h3 className="text-lg font-semibold tracking-tight">
                   {item.question}
                 </h3>
-                <p className="mt-3 text-base leading-7 text-base-content/70">
+                <p className="mt-3 max-w-[68ch] text-base leading-7 text-base-content/70">
                   {item.answer}
                 </p>
               </article>
@@ -374,7 +374,7 @@ export default function WebsiteCreationLyonPage() {
       <section className="qclay-section qclay-scroll-reveal cv-auto px-6 py-20 text-center lg:px-10 lg:py-24">
         <div className="qclay-reveal-stack mx-auto max-w-2xl">
           <h2 className={sectionTitle}>Parlons de votre site.</h2>
-          <p className={`mt-5 ${bodyText}`}>
+          <p className={`mx-auto mt-5 ${bodyText}`}>
             Envoyez-moi quelques lignes sur votre activité, vos clients et ce
             que le site doit changer pour vous. Je vous réponds sous 24 h
             ouvrées avec une première lecture concrète.

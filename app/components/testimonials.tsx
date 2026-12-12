@@ -53,7 +53,7 @@ export default function Testimonials() {
             id="testimonials-heading"
             className="font-display text-[clamp(2.4rem,5vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.035em]"
           >
-            Ce qu’en disent mes clients
+            Ce qu’en disent mes clients.
           </h2>
           <p className="mt-6 max-w-2xl text-base leading-7 text-base-content/70 md:text-lg md:leading-8">
             Des retours de dirigeants de PME locales que j’ai accompagnés sur
@@ -101,7 +101,7 @@ export default function Testimonials() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`Voir le site de ${testimonial.company}`}
-                  className="interactive ml-auto inline-flex shrink-0 items-center gap-1 text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
+                  className="interactive ml-auto inline-flex shrink-0 items-center gap-1 text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
                 >
                   {testimonial.siteLabel}
                   <span aria-hidden="true">↗</span>

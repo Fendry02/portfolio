@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og'
 
 export const alt =
-  'Benoit Bruynbroeck — JavaScript Tech Lead and full-stack developer'
+  'Benoit Bruynbroeck — Tech Lead JavaScript et développeur full stack'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -39,7 +39,7 @@ export default function JobsOpengraphImage() {
             background: '#22c55e',
           }}
         />
-        JavaScript Tech Lead
+        Tech Lead JavaScript
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column' }}>
@@ -52,7 +52,7 @@ export default function JobsOpengraphImage() {
             letterSpacing: -2,
           }}
         >
-          Full-stack developer building maintainable web products.
+          Développeur full stack, des produits web faits pour durer.
         </div>
         <div
           style={{
@@ -62,7 +62,7 @@ export default function JobsOpengraphImage() {
             lineHeight: 1.35,
           }}
         >
-          Vue.js · React · Next.js · Node.js · PostgreSQL · AI workflows
+          Vue.js · React · Next.js · Node.js · PostgreSQL · IA
         </div>
       </div>
 

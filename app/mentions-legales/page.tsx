@@ -46,7 +46,7 @@ export default function MentionsLegalesPage() {
             Email&nbsp;:{' '}
             <a
               href={`mailto:${siteConfig.email}`}
-              className="font-medium text-[color:var(--brand-blue)] hover:underline"
+              className="font-medium text-[color:var(--brand-blue-strong)] hover:underline"
             >
               {siteConfig.email}
             </a>
@@ -54,7 +54,7 @@ export default function MentionsLegalesPage() {
             Téléphone&nbsp;:{' '}
             <a
               href={siteConfig.phone.href}
-              className="font-medium text-[color:var(--brand-blue)] hover:underline"
+              className="font-medium text-[color:var(--brand-blue-strong)] hover:underline"
             >
               {siteConfig.phone.display}
             </a>
@@ -83,7 +83,7 @@ export default function MentionsLegalesPage() {
               href="https://vercel.com"
               target="_blank"
               rel="noreferrer"
-              className="font-medium text-[color:var(--brand-blue)] hover:underline"
+              className="font-medium text-[color:var(--brand-blue-strong)] hover:underline"
             >
               vercel.com
             </a>
@@ -110,7 +110,7 @@ export default function MentionsLegalesPage() {
             de leur durée de conservation et de vos droits figure dans la{' '}
             <Link
               href="/confidentialite"
-              className="font-medium text-[color:var(--brand-blue)] hover:underline"
+              className="font-medium text-[color:var(--brand-blue-strong)] hover:underline"
             >
               politique de confidentialité
             </Link>

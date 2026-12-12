@@ -64,7 +64,7 @@ export const jobsOpenGraphImage = {
   url: '/jobs/opengraph-image',
   width: 1200,
   height: 630,
-  alt: 'Benoit Bruynbroeck - JavaScript Tech Lead and full-stack developer',
+  alt: 'Benoit Bruynbroeck - Tech Lead JavaScript et développeur full stack',
 } satisfies OpenGraphImage
 
 export const serviceRoutes = {
@@ -500,7 +500,7 @@ export function createProfilePageJsonLd({
     url,
     name,
     description,
-    inLanguage: 'en',
+    inLanguage: siteConfig.language,
     isPartOf: {
       '@id': websiteId,
     },

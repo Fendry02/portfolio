@@ -148,7 +148,7 @@ const pageJsonLd = createJsonLdGraph([
 
 const sectionTitle =
   'text-[clamp(2rem,3vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.025em]'
-const bodyText = 'text-base leading-7 text-base-content/65'
+const bodyText = 'max-w-[68ch] text-base leading-7 text-base-content/65'
 const btnBlue =
   'interactive qclay-button inline-flex items-center justify-center gap-2 rounded-lg bg-[color:var(--brand-blue)] px-5 py-3 text-sm font-medium text-white hover:bg-[color:var(--brand-blue-strong)]'
 const btnGhost =
@@ -166,7 +166,7 @@ export default function AutomationN8nLyonPage() {
             <h1 className="text-[clamp(2.25rem,6vw,4.25rem)] font-semibold leading-[1.05] tracking-tight">
               Automatisation n8n à Lyon.
             </h1>
-            <p className={`mt-6 max-w-2xl ${bodyText} md:text-lg md:leading-8`}>
+            <p className={`mt-6 ${bodyText} md:text-lg md:leading-8`}>
               Je suis Benoit Bruynbroeck, développeur web freelance à Lyon
               spécialisé dans les intégrations. Je conçois des workflows n8n sur
               mesure pour connecter vos outils, fiabiliser les échanges de
@@ -209,7 +209,7 @@ export default function AutomationN8nLyonPage() {
                     aria-hidden="true"
                     size={20}
                     strokeWidth={1.5}
-                    className="shrink-0 text-[color:var(--brand-blue)]"
+                    className="shrink-0 text-[color:var(--brand-blue-strong)]"
                   />
                   Formulaires
                 </div>
@@ -218,7 +218,7 @@ export default function AutomationN8nLyonPage() {
                     aria-hidden="true"
                     size={20}
                     strokeWidth={1.5}
-                    className="shrink-0 text-[color:var(--brand-blue)]"
+                    className="shrink-0 text-[color:var(--brand-blue-strong)]"
                   />
                   Emails
                 </div>
@@ -228,7 +228,7 @@ export default function AutomationN8nLyonPage() {
                 aria-hidden="true"
                 size={26}
                 strokeWidth={1.5}
-                className="text-[color:var(--brand-blue)]"
+                className="text-[color:var(--brand-blue-strong)]"
               />
 
               <div className="grid gap-3">
@@ -237,7 +237,7 @@ export default function AutomationN8nLyonPage() {
                     aria-hidden="true"
                     size={20}
                     strokeWidth={1.5}
-                    className="shrink-0 text-[color:var(--brand-blue)]"
+                    className="shrink-0 text-[color:var(--brand-blue-strong)]"
                   />
                   CRM à jour
                 </div>
@@ -246,7 +246,7 @@ export default function AutomationN8nLyonPage() {
                     aria-hidden="true"
                     size={20}
                     strokeWidth={1.5}
-                    className="shrink-0 text-[color:var(--brand-blue)]"
+                    className="shrink-0 text-[color:var(--brand-blue-strong)]"
                   />
                   Actions suivies
                 </div>
@@ -269,7 +269,7 @@ export default function AutomationN8nLyonPage() {
           </p>
           <Link
             href="/realisations"
-            className="interactive shrink-0 text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
+            className="interactive shrink-0 text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
           >
             Voir les réalisations →
           </Link>
@@ -298,7 +298,7 @@ export default function AutomationN8nLyonPage() {
             </p>
             <Link
               href="/blog/audit-informatique-lyon-processus-automatisation"
-              className="interactive inline-flex text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
+              className="interactive inline-flex text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
             >
               Préparer un audit de vos outils et processus →
             </Link>
@@ -331,17 +331,17 @@ export default function AutomationN8nLyonPage() {
               },
             ].map((step, index) => (
               <li key={step.title} className="rounded-xl bg-base-200/70 p-5">
-                <p className="text-sm text-[color:var(--brand-blue)]">
+                <p className="text-sm text-[color:var(--brand-blue-strong)]">
                   Étape {index + 1}
                 </p>
                 <h3 className="mt-2 text-lg font-semibold">{step.title}</h3>
-                <p className="mt-3 text-base leading-7 text-base-content/70">
+                <p className="mt-3 max-w-[68ch] text-base leading-7 text-base-content/70">
                   {step.text}
                 </p>
               </li>
             ))}
           </ol>
-          <p className={`mt-6 max-w-3xl ${bodyText}`}>
+          <p className={`mt-6 ${bodyText}`}>
             Pour valider ce flux, on teste notamment une demande incomplète, un
             contact déjà connu et un CRM temporairement indisponible. Le
             résultat attendu est défini avant la mise en production.
@@ -435,7 +435,7 @@ export default function AutomationN8nLyonPage() {
           <ol className="qclay-reveal-grid mt-10 grid gap-4 sm:grid-cols-2">
             {processSteps.map((step, index) => (
               <li key={step.title} className="rounded-xl bg-base-200/70 p-5">
-                <p className="text-sm font-semibold text-[color:var(--brand-blue)]">
+                <p className="text-sm font-semibold text-[color:var(--brand-blue-strong)]">
                   Étape {index + 1}
                 </p>
                 <h3 className="mt-2 text-lg font-semibold tracking-tight">
@@ -462,7 +462,7 @@ export default function AutomationN8nLyonPage() {
                 <h3 className="text-lg font-semibold tracking-tight">
                   {item.question}
                 </h3>
-                <p className="mt-3 text-base leading-7 text-base-content/70">
+                <p className="mt-3 max-w-[68ch] text-base leading-7 text-base-content/70">
                   {item.answer}
                 </p>
               </article>
@@ -479,7 +479,7 @@ export default function AutomationN8nLyonPage() {
           <h2 className={sectionTitle}>
             Quel processus vous fait perdre du temps chaque semaine&nbsp;?
           </h2>
-          <p className={`mt-5 ${bodyText}`}>
+          <p className={`mx-auto mt-5 ${bodyText}`}>
             Décrivez-moi les outils concernés, les actions répétitives et le
             résultat attendu. Je vous réponds sous 24 h ouvrées avec une
             première lecture du flux et de son potentiel d’automatisation.

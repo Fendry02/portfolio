@@ -10,6 +10,8 @@ export type CaseStudy = {
   sector: string
   city: string
   challenge: string
+  /** Search-result description, 140–160 characters. */
+  metaDescription: string
   solution: string
   impact: string
   stack: readonly string[]
@@ -27,6 +29,8 @@ export type CaseStudy = {
 export const caseStudies = [
   {
     slug: 'petit-nid',
+    metaDescription:
+      'Petit Nid, application mobile de suivi bébé\u00a0: une page produit mobile-first qui explique l’app en quelques secondes et guide les parents vers l’inscription.',
     title: 'Petit Nid',
     client: 'Petit Nid',
     scope: 'Projet fondateur, application mobile de suivi bébé',
@@ -48,6 +52,8 @@ export const caseStudies = [
   },
   {
     slug: 'electreau-lyon',
+    metaDescription:
+      'Electreau Lyon, site vitrine d’un électricien lyonnais\u00a0: services, avis, zones d’intervention et contact réunis dans un parcours court, pensé pour mobile.',
     title: 'Electreau Lyon',
     client: 'Electreau Lyon',
     scope: "Site vitrine d'électricien",
@@ -69,6 +75,8 @@ export const caseStudies = [
   },
   {
     slug: 'chez-viko',
+    metaDescription:
+      'Chez Viko, pizzeria au feu de bois à Lyon\u00a0: un site vitrine qui donne envie avant la visite et met la carte, les horaires et l’adresse en avant.',
     title: 'Chez Viko',
     client: 'Chez Viko',
     scope: 'Site vitrine de pizzeria',
@@ -89,6 +97,8 @@ export const caseStudies = [
   },
   {
     slug: 'quoiporter',
+    metaDescription:
+      'QuoiPorter, application iPhone qui vous dit quoi mettre selon la météo de votre ville\u00a0: une tenue, les affaires à emporter et le widget «\u00a0Tenue du jour\u00a0».',
     title: 'QuoiPorter',
     client: 'QuoiPorter',
     scope: 'Application iPhone de recommandation vestimentaire selon la météo',

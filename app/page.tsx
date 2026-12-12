@@ -23,16 +23,15 @@ import {
   createBreadcrumbJsonLd,
   createJsonLdGraph,
   createWebPageJsonLd,
-  personJsonLd,
-  professionalServiceJsonLd,
   serviceRoutes,
   siteConfig,
-  websiteJsonLd,
 } from './lib/seo'
 import { createShowreelVideoJsonLd } from './lib/showreel'
 
 type Offer = {
   accent: string
+  /** Text-safe shade of the accent (≥4.5:1 on the tinted open row). */
+  ink: string
   icon: 'website' | 'app' | 'automation' | 'training'
   title: string
   desc: string
@@ -44,6 +43,7 @@ type Offer = {
 const offers: Offer[] = [
   {
     accent: 'var(--brand-blue)',
+    ink: 'var(--brand-blue-strong)',
     icon: 'website',
     title: 'Site web vitrine',
     desc: 'Une présence en ligne claire et rapide qui inspire confiance et déclenche la prise de contact.',
@@ -62,6 +62,7 @@ const offers: Offer[] = [
   },
   {
     accent: 'var(--brand-mint)',
+    ink: 'var(--brand-mint-ink)',
     icon: 'app',
     title: 'Application web et mobile',
     desc: 'Un outil sur mesure, web et mobile, conçu pour répondre à un besoin métier spécifique et s’intégrer à votre activité.',
@@ -80,6 +81,7 @@ const offers: Offer[] = [
   },
   {
     accent: 'var(--brand-violet)',
+    ink: 'var(--brand-violet-ink)',
     icon: 'automation',
     title: 'Automatisation n8n et IA',
     desc: 'Je connecte vos outils avec n8n et automatise les tâches répétitives qui freinent votre activité.',
@@ -98,6 +100,7 @@ const offers: Offer[] = [
   },
   {
     accent: 'var(--brand-amber)',
+    ink: 'var(--brand-amber-ink)',
     icon: 'training',
     title: 'Formation IA',
     desc: 'Je forme vos équipes à utiliser l’IA au quotidien, concrètement et sans jargon.',
@@ -174,10 +177,8 @@ export const metadata = buildPageMetadata({
   path: '/',
 })
 
+// Person, WebSite and ProfessionalService come from the root layout.
 const homeJsonLd = createJsonLdGraph([
-  personJsonLd,
-  websiteJsonLd,
-  professionalServiceJsonLd,
   createWebPageJsonLd({
     path: '/',
     name: homeTitle,
@@ -320,7 +321,7 @@ export default async function Home() {
               </p>
               <Link
                 href={serviceRoutes.websiteCreationLyon}
-                className="interactive mt-4 inline-block text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
+                className="interactive mt-4 inline-block text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
               >
                 Découvrir la création de site web à Lyon
                 {'\u00a0'}
@@ -338,7 +339,7 @@ export default async function Home() {
               </p>
               <Link
                 href={serviceRoutes.automationN8nLyon}
-                className="interactive mt-4 inline-block text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
+                className="interactive mt-4 inline-block text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
               >
                 Découvrir l’automatisation n8n à Lyon
                 {'\u00a0'}
@@ -355,7 +356,7 @@ export default async function Home() {
               </p>
               <Link
                 href={serviceRoutes.customAppLyon}
-                className="interactive mt-4 inline-block text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
+                className="interactive mt-4 inline-block text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
               >
                 Découvrir le développement d’application à Lyon
                 {'\u00a0'}
@@ -372,7 +373,7 @@ export default async function Home() {
               </p>
               <Link
                 href={serviceRoutes.aiTrainingLyon}
-                className="interactive mt-4 inline-block text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
+                className="interactive mt-4 inline-block text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
               >
                 Découvrir la formation IA pour votre équipe
                 {'\u00a0'}
@@ -382,7 +383,7 @@ export default async function Home() {
           </div>
           <Link
             href="/services"
-            className="interactive mt-6 inline-flex text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
+            className="interactive mt-6 inline-flex text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
           >
             Comparer les services web et automatisation →
           </Link>
@@ -414,7 +415,7 @@ export default async function Home() {
                 <h3 className="text-xl font-semibold tracking-tight">
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="interactive hover:text-[color:var(--brand-blue)]"
+                    className="interactive hover:text-[color:var(--brand-blue-strong)]"
                   >
                     {post.title}
                   </Link>
@@ -427,7 +428,7 @@ export default async function Home() {
           </div>
           <Link
             href="/blog"
-            className="interactive mt-6 inline-flex text-sm font-medium text-[color:var(--brand-blue)] hover:underline"
+            className="interactive mt-6 inline-flex text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
           >
             Tous les guides web et automatisation →
           </Link>
@@ -458,19 +459,21 @@ export default async function Home() {
               Vous préférez l’email&nbsp;?{' '}
               <a
                 href="mailto:bruy.benoit@gmail.com"
-                className="font-medium text-[color:var(--brand-blue)] hover:underline"
+                className="font-medium text-[color:var(--brand-blue-strong)] hover:underline"
               >
                 bruy.benoit@gmail.com
               </a>{' '}
-              ·{' '}
-              <a
-                href="https://www.linkedin.com/in/benoit-bruynbroeck-a21214b4/"
-                target="_blank"
-                rel="noreferrer"
-                className="font-medium text-[color:var(--brand-blue)] hover:underline"
-              >
-                LinkedIn
-              </a>
+              <span className="whitespace-nowrap">
+                ·{' '}
+                <a
+                  href="https://www.linkedin.com/in/benoit-bruynbroeck-a21214b4/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-medium text-[color:var(--brand-blue-strong)] hover:underline"
+                >
+                  LinkedIn
+                </a>
+              </span>
             </p>
           </div>
         </div>

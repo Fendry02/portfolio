@@ -1,8 +1,9 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 
 import { buildPageMetadata } from './lib/seo'
 
-export const metadata = buildPageMetadata({
+const notFoundMetadata = buildPageMetadata({
   title: 'Page introuvable',
   description:
     'La page demandée est introuvable. Retrouvez les services et réalisations de Benoit Bruynbroeck, développeur web freelance à Lyon.',
@@ -10,10 +11,17 @@ export const metadata = buildPageMetadata({
   index: false,
 })
 
+// A missing page has no canonical URL: point it nowhere rather than at /404.
+export const metadata: Metadata = {
+  ...notFoundMetadata,
+  alternates: { canonical: null },
+  openGraph: { ...notFoundMetadata.openGraph, url: undefined },
+}
+
 export default function NotFound() {
   return (
     <main className="mx-auto flex min-h-[65vh] max-w-3xl flex-col justify-center px-6 py-20 lg:px-10 lg:py-28">
-      <p className="text-sm font-medium text-[color:var(--brand-blue)]">
+      <p className="text-sm font-medium text-[color:var(--brand-blue-strong)]">
         Erreur 404
       </p>
       <h1 className="mt-4 text-[clamp(2.5rem,6vw,5rem)] font-semibold leading-[0.98] tracking-[-0.04em]">
