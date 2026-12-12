@@ -3,6 +3,7 @@ import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import type { Metadata, Viewport } from 'next'
 import { Caveat, Geist } from 'next/font/google'
+import { ViewTransition } from 'react'
 
 import './styles/global.css'
 
@@ -61,7 +62,7 @@ export default function RootLayout({
         <Header />
         <QClayMotion />
         <div id="contenu" tabIndex={-1} className="outline-none" />
-        {children}
+        <ViewTransition name="page">{children}</ViewTransition>
         <Footer />
         {process.env.VERCEL && (
           <>

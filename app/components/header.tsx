@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useState } from 'react'
+import { useState, ViewTransition } from 'react'
 
 import BrandLogo from './brand-logo'
 
@@ -63,7 +63,12 @@ export default function Header() {
                 aria-current={activeKey === item.key ? 'page' : undefined}
                 className="apso-nav-link interactive"
               >
-                {item.label}
+                {activeKey === item.key && (
+                  <ViewTransition name="nav-pill">
+                    <span aria-hidden="true" className="apso-nav-pill" />
+                  </ViewTransition>
+                )}
+                <span className="relative">{item.label}</span>
               </Link>
             ))}
         </nav>
