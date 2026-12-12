@@ -120,7 +120,7 @@ const lastModified = (value: string) => new Date(`${value}T00:00:00.000Z`)
 export const routeRegistry = [
   {
     path: '/',
-    lastModified: lastModified('2026-10-02'),
+    lastModified: lastModified('2026-12-12'),
     changeFrequency: 'monthly',
     priority: 1,
   },

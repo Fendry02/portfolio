@@ -1,6 +1,7 @@
-import CaseStudyImage from '@/app/components/case-study-image'
+import Image from 'next/image'
 import Link from 'next/link'
 
+import { ContactBand, PageHero, container } from '@/app/components/apso'
 import JsonLd from '@/app/components/json-ld'
 import { caseStudies } from '@/app/lib/case-studies'
 import {
@@ -14,7 +15,7 @@ import {
 const pagePath = '/realisations'
 const pageTitle = 'Réalisations web et applications'
 const pageDescription =
-  'Études de cas de Benoit Bruynbroeck\u00a0: sites web, applications et expériences numériques conçus pour clarifier une offre et aider une activité à avancer.'
+  'Études de cas de Benoit Bruynbroeck : sites web, applications et expériences numériques conçus pour clarifier une offre et aider une activité à avancer.'
 
 export const metadata = buildPageMetadata({
   title: pageTitle,
@@ -47,82 +48,81 @@ const pageJsonLd = createJsonLdGraph([
   ]),
 ])
 
-const sectionTitle =
-  'font-display text-[clamp(2.25rem,3.6vw,3.5rem)] font-semibold leading-[1.08] tracking-tight'
-
 export default function CaseStudiesPage() {
   return (
-    <main className="bg-base-100 text-base-content">
+    <main className="text-base-content">
       <JsonLd data={pageJsonLd} />
 
-      <section className="qclay-hero pb-16 pt-16 lg:pb-24 lg:pt-24">
-        <div className="mx-auto max-w-6xl px-6 lg:px-10">
-          <h1 className="max-w-4xl text-[clamp(2.4rem,5.4vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.035em]">
-            Des réalisations concrètes.
-          </h1>
-          <p className="mt-7 max-w-2xl text-base leading-7 text-base-content/70 md:text-lg md:leading-8">
-            Chaque étude de cas part d’un problème réel et montre le contexte,
-            le blocage et la réponse apportée, sans en faire une recette
-            universelle.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        breadcrumbs={[{ name: 'Accueil', href: '/' }, { name: 'Réalisations' }]}
+        title="Des réalisations concrètes."
+        intro="Chaque étude de cas part d’un problème réel et montre le contexte, le blocage et la réponse apportée, sans en faire une recette universelle."
+      />
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto py-16 lg:py-24">
-        <div className="qclay-reveal-grid mx-auto grid max-w-6xl gap-6 px-6 md:grid-cols-2 lg:px-10">
+      {/* Not ProjectGrid: each card keeps its challenge text and links to the
+          case study itself (ProjectGrid sends QuoiPorter to its product page).
+          Cards sit directly under the h1, so their titles are h2. */}
+      <section aria-label="Études de cas" className="pb-20 lg:pb-28">
+        <div className={`${container} grid gap-4 md:grid-cols-2`}>
           {caseStudies.map((caseStudy) => (
             <article
               key={caseStudy.slug}
-              className="group flex flex-col overflow-hidden rounded-xl bg-base-200/70"
+              className="apso-card apso-project apso-link-card flex flex-col p-3"
             >
-              <div className="relative aspect-[16/10] bg-base-200">
-                <CaseStudyImage
-                  caseStudy={caseStudy}
-                  sizes="(max-width: 767px) 100vw, 50vw"
-                  className="transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.02]"
+              <div className="apso-shot aspect-[16/10]">
+                <Image
+                  src={caseStudy.image}
+                  alt={caseStudy.imageAlt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 560px"
+                  className={
+                    'portraitImage' in caseStudy
+                      ? 'object-contain py-4'
+                      : 'object-cover object-top'
+                  }
                 />
               </div>
-              <div className="flex flex-1 flex-col p-6">
+              <div className="flex flex-1 flex-col px-3 pb-3 pt-6">
                 <p className="text-sm font-medium text-[color:var(--brand-blue-strong)]">
                   {caseStudy.sector} · {caseStudy.city}
                 </p>
-                <h2 className="mt-2 text-2xl font-semibold tracking-tight">
-                  {caseStudy.client}
+                <h2 className="apso-h3 mt-2 text-[1.75rem]">
+                  <Link
+                    href={`/realisations/${caseStudy.slug}`}
+                    className="apso-stretched interactive focus-visible:outline-none"
+                  >
+                    {caseStudy.client}
+                  </Link>
                 </h2>
-                <p className="mt-4 text-base leading-7 text-base-content/70">
+                <p className="mt-3 text-base leading-7 text-base-content/65">
                   {caseStudy.challenge}
                 </p>
-                <Link
-                  href={`/realisations/${caseStudy.slug}`}
-                  className="interactive mt-auto w-fit pt-6 text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {caseStudy.stack.map((item) => (
+                    <li
+                      key={item}
+                      className="apso-chip px-3 py-1.5 text-sm text-base-content/75"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <span
+                  aria-hidden="true"
+                  className="mt-auto pt-6 text-sm font-medium text-[color:var(--brand-blue-strong)]"
                 >
                   Lire l’étude de cas →
-                </Link>
+                </span>
               </div>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto bg-base-200/50 px-6 py-20 text-center lg:px-10 lg:py-24">
-        <div className="qclay-reveal-stack mx-auto max-w-2xl">
-          <h2 className={sectionTitle}>
-            Un projet à clarifier ou à construire&nbsp;?
-          </h2>
-          <p className="mt-5 text-base leading-7 text-base-content/70">
-            Décrivez le point qui bloque aujourd’hui. Nous verrons ensemble si
-            un site, une application ou une automatisation peut vraiment le
-            faire avancer.
-          </p>
-          <Link
-            href="/#contact"
-            className="interactive qclay-button mt-8 inline-flex items-center gap-2 rounded-lg bg-[color:var(--brand-blue)] px-5 py-3 text-sm font-medium text-white hover:bg-[color:var(--brand-blue-hover)]"
-          >
-            Discuter de mon projet
-            <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-      </section>
+      <ContactBand
+        title={'Un projet à clarifier ou à construire ?'}
+        text="Décrivez le point qui bloque aujourd’hui. Nous verrons ensemble si un site, une application ou une automatisation peut vraiment le faire avancer."
+      />
     </main>
   )
 }

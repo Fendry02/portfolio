@@ -6,35 +6,21 @@ import {
   type ServicePath,
 } from '@/app/lib/service-navigation'
 
+import { Breadcrumbs, Section } from './apso'
+
 type ServiceNavigationProps = {
   servicePath: ServicePath
 }
 
-const sectionTitle =
-  'font-display text-[clamp(2rem,3vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.025em]'
-
 export function ServiceBreadcrumbs({ title }: { title: string }) {
   return (
-    <nav
-      aria-label="Fil d’Ariane"
-      className="mx-auto max-w-6xl px-6 pt-6 text-sm text-base-content/60 lg:px-10"
-    >
-      <ol className="flex flex-wrap items-center gap-2">
-        <li>
-          <Link href="/" className="interactive hover:underline">
-            Accueil
-          </Link>
-        </li>
-        <li aria-hidden="true">/</li>
-        <li>
-          <Link href="/services" className="interactive hover:underline">
-            Services
-          </Link>
-        </li>
-        <li aria-hidden="true">/</li>
-        <li aria-current="page">{title}</li>
-      </ol>
-    </nav>
+    <Breadcrumbs
+      items={[
+        { name: 'Accueil', href: '/' },
+        { name: 'Services', href: '/services' },
+        { name: title },
+      ]}
+    />
   )
 }
 
@@ -42,34 +28,37 @@ export function RelatedServiceLinks({ servicePath }: ServiceNavigationProps) {
   const relatedServices = getRelatedServices(servicePath)
 
   return (
-    <section className="qclay-section qclay-scroll-reveal cv-auto bg-base-200/50 py-20 lg:py-28">
-      <div className="mx-auto max-w-6xl px-6 lg:px-10">
-        <div className="max-w-2xl">
-          <h2 className={`${sectionTitle}`}>
-            Deux services pour aller plus loin.
-          </h2>
-        </div>
-        <div className="qclay-reveal-grid mt-10 grid gap-4 sm:grid-cols-2">
-          {relatedServices.map((service) => (
-            <Link
-              key={service.href}
-              href={service.href}
-              className="interactive group rounded-xl bg-base-200/70 hover:bg-base-200 p-5"
-            >
-              <h3 className="text-lg font-semibold tracking-tight group-hover:text-[color:var(--brand-blue-strong)]">
+    <Section labelledBy="related-services-heading">
+      <h2 id="related-services-heading" className="apso-h2 max-w-2xl">
+        Deux services pour aller plus loin
+      </h2>
+      <div className="mt-12 grid gap-4 sm:grid-cols-2">
+        {relatedServices.map((service) => (
+          <article
+            key={service.href}
+            className="apso-card apso-link-card flex flex-col p-7"
+          >
+            <h3 className="text-xl font-semibold tracking-tight">
+              <Link
+                href={service.href}
+                className="apso-stretched interactive focus-visible:outline-none"
+              >
                 {service.title}
-              </h3>
-              <p className="mt-2 text-base leading-7 text-base-content/70">
-                {service.description}
-              </p>
-              <span className="mt-5 inline-flex text-sm font-medium text-[color:var(--brand-blue-strong)]">
-                Découvrir ce service →
-              </span>
-            </Link>
-          ))}
-        </div>
+              </Link>
+            </h3>
+            <p className="mt-2 leading-7 text-base-content/65">
+              {service.description}
+            </p>
+            <span
+              aria-hidden="true"
+              className="mt-auto pt-6 text-sm font-medium text-[color:var(--brand-blue-strong)]"
+            >
+              Découvrir ce service →
+            </span>
+          </article>
+        ))}
       </div>
-    </section>
+    </Section>
   )
 }
 
@@ -81,33 +70,38 @@ export function ServiceResources({ servicePath }: ServiceNavigationProps) {
   }
 
   return (
-    <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
-      <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-12 lg:grid-cols-[0.38fr_0.62fr]">
-        <div>
-          <h2 className={`${sectionTitle}`}>
-            Des guides pour préparer votre projet.
-          </h2>
-        </div>
-        <div className="space-y-4">
+    <Section labelledBy="service-resources-heading">
+      <div className="grid gap-10 lg:grid-cols-[0.42fr_0.58fr] lg:gap-16">
+        <h2 id="service-resources-heading" className="apso-h2">
+          Des guides pour préparer votre projet
+        </h2>
+        <div className="grid gap-3">
           {resources.map((resource) => (
-            <Link
+            <article
               key={resource.href}
-              href={resource.href}
-              className="interactive group block rounded-xl bg-base-200/70 hover:bg-base-200 p-5"
+              className="apso-card apso-link-card p-6"
             >
-              <h3 className="text-lg font-semibold tracking-tight group-hover:text-[color:var(--brand-blue-strong)]">
-                {resource.title}
+              <h3 className="text-lg font-semibold tracking-tight">
+                <Link
+                  href={resource.href}
+                  className="apso-stretched interactive focus-visible:outline-none"
+                >
+                  {resource.title}
+                </Link>
               </h3>
-              <p className="mt-2 text-base leading-7 text-base-content/70">
+              <p className="mt-2 leading-7 text-base-content/65">
                 {resource.description}
               </p>
-              <span className="mt-5 inline-flex text-sm font-medium text-[color:var(--brand-blue-strong)]">
+              <span
+                aria-hidden="true"
+                className="mt-4 inline-flex text-sm font-medium text-[color:var(--brand-blue-strong)]"
+              >
                 Lire le guide →
               </span>
-            </Link>
+            </article>
           ))}
         </div>
       </div>
-    </section>
+    </Section>
   )
 }

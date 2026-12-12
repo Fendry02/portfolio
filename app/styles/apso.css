@@ -394,3 +394,59 @@
 .apso-social img {
   filter: invert(1);
 }
+
+.apso-btn--plain {
+  padding: 0.625rem 1.125rem;
+}
+
+.apso-step-index {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 0.625rem;
+  background: color-mix(in oklch, var(--brand-blue) 22%, transparent);
+  color: var(--brand-blue-strong);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.apso-faq summary h3 {
+  margin: 0;
+  font: inherit;
+}
+
+.apso-faq summary:hover .apso-faq-icon {
+  background: var(--brand-blue-hover);
+}
+
+.apso-faq summary:focus-visible {
+  border-radius: 0.875rem;
+  outline: 2px solid var(--brand-blue-strong);
+  outline-offset: 2px;
+}
+
+/* Linked card: the whole card is the hit area, the title carries the link. */
+.apso-link-card {
+  position: relative;
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.apso-link-card:hover {
+  border-color: color-mix(in oklch, var(--brand-blue-strong) 45%, transparent);
+}
+
+.apso-link-card .apso-stretched::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  border-radius: inherit;
+}
+
+.apso-link-card:has(.apso-stretched:focus-visible) {
+  outline: 2px solid var(--brand-blue-strong);
+  outline-offset: 2px;
+}

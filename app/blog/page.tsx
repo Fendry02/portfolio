@@ -1,5 +1,11 @@
 import Link from 'next/link'
 
+import {
+  ContactBand,
+  PageHero,
+  Section,
+  SectionHeader,
+} from '@/app/components/apso'
 import JsonLd from '@/app/components/json-ld'
 import { getBlogPosts } from '@/app/lib/blog'
 import {
@@ -20,9 +26,6 @@ export const metadata = buildPageMetadata({
   description: pageDescription,
   path: pagePath,
 })
-
-const sectionTitle =
-  'font-display text-[clamp(2.25rem,3.6vw,3.5rem)] font-semibold leading-[1.08] tracking-tight'
 
 function formatDate(date: string) {
   return new Intl.DateTimeFormat('fr-FR', {
@@ -58,67 +61,69 @@ export default async function BlogIndexPage() {
   ])
 
   return (
-    <main className="bg-base-100 text-base-content">
+    <main className="text-base-content">
       <JsonLd data={pageJsonLd} />
 
-      <section className="qclay-hero pb-16 pt-16 lg:pb-24 lg:pt-24">
-        <div className="mx-auto max-w-6xl px-6 lg:px-10">
-          <h1 className="max-w-4xl text-[clamp(2.4rem,5.4vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.035em]">
-            Guides n8n et création de site web.
-          </h1>
-          <p className="mt-7 max-w-2xl text-base leading-7 text-base-content/70 md:text-lg md:leading-8">
+      <PageHero
+        headingId="blog-heading"
+        breadcrumbs={[{ name: 'Accueil', href: '/' }, { name: 'Guides' }]}
+        title="Guides n8n et création de site web."
+        intro={
+          <>
             Des méthodes concrètes pour décider plus simplement&nbsp;: rendre un
             processus plus fiable, clarifier une présence en ligne et savoir où
             l’automatisation peut réellement aider.
-          </p>
-        </div>
-      </section>
+          </>
+        }
+      />
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto py-16 lg:py-24">
-        <div className="mx-auto max-w-6xl px-6 lg:px-10">
-          <h2 className={sectionTitle}>Les derniers guides</h2>
-          <div className="qclay-reveal-grid mt-10 grid gap-5 md:grid-cols-2">
-            {posts.map((post) => (
-              <article
-                key={post.slug}
-                className="flex flex-col rounded-xl bg-base-200/70 p-6"
-              >
-                <p className="text-sm font-medium text-[color:var(--brand-blue-strong)]">
-                  {post.cluster === 'automation'
-                    ? 'n8n et automatisation'
-                    : 'Création de site web'}
-                </p>
-                <h3 className="mt-3 text-2xl font-semibold tracking-tight">
-                  <Link
-                    href={`/blog/${post.slug}`}
-                    className="interactive hover:text-[color:var(--brand-blue-strong)]"
-                  >
-                    {post.title}
-                  </Link>
-                </h3>
-                <p className="mt-4 text-base leading-7 text-base-content/70">
-                  {post.description}
-                </p>
-                <div className="mt-auto flex items-center justify-between gap-4 pt-7">
+      <Section labelledBy="blog-posts-heading" className="pt-4 lg:pt-8">
+        <SectionHeader id="blog-posts-heading" title="Les derniers guides" />
+        <div className="mt-12 grid gap-4 md:grid-cols-2">
+          {posts.map((post) => (
+            <article
+              key={post.slug}
+              className="apso-card apso-link-card flex flex-col p-7 sm:p-8"
+            >
+              <p className="text-sm font-medium text-[color:var(--brand-blue-strong)]">
+                {post.cluster === 'automation'
+                  ? 'n8n et automatisation'
+                  : 'Création de site web'}
+              </p>
+              <h3 className="apso-h3 mt-4 text-2xl sm:text-[1.75rem]">
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className="apso-stretched interactive focus-visible:outline-none"
+                >
+                  {post.title}
+                </Link>
+              </h3>
+              <p className="mt-4 text-base leading-7 text-base-content/65">
+                {post.description}
+              </p>
+              <div className="mt-auto pt-7">
+                <div className="flex items-center justify-between gap-4 border-t border-[color:var(--surface-line)] pt-5">
                   <time
                     dateTime={post.datePublished}
-                    className="text-sm text-base-content/65"
+                    className="text-sm text-base-content/55"
                   >
                     {formatDate(post.datePublished)}
                   </time>
                   <Link
                     href={`/blog/${post.slug}`}
                     aria-label={`Lire le guide\u00a0: ${post.title}`}
-                    className="interactive shrink-0 text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
+                    className="interactive relative z-10 shrink-0 text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
                   >
                     Lire le guide →
                   </Link>
                 </div>
-              </article>
-            ))}
-          </div>
+              </div>
+            </article>
+          ))}
         </div>
-      </section>
+      </Section>
+
+      <ContactBand />
     </main>
   )
 }

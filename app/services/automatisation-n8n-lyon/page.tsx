@@ -7,10 +7,20 @@ import {
   FileTextIcon,
 } from '@phosphor-icons/react/dist/ssr'
 
+import {
+  ButtonGroup,
+  ButtonLink,
+  CheckList,
+  ContactBand,
+  FaqSection,
+  PageHero,
+  Section,
+  SectionHeader,
+  StepCards,
+} from '@/app/components/apso'
 import JsonLd from '@/app/components/json-ld'
 import {
   RelatedServiceLinks,
-  ServiceBreadcrumbs,
   ServiceResources,
 } from '@/app/components/service-navigation'
 import {
@@ -73,6 +83,35 @@ const processSteps = [
     title: 'Mettre en production et suivre',
     text: 'Le flux est testé avec des cas réels, documenté puis supervisé. Vous gardez une vision claire de ce qui s’exécute et de ce qui demande une action.',
   },
+]
+
+const exampleSteps = [
+  {
+    title: 'Recevoir la demande',
+    text: 'Un formulaire déclenche le workflow. Les champs obligatoires sont contrôlés avant toute écriture.',
+  },
+  {
+    title: 'Mettre à jour le CRM',
+    text: 'Le contact est recherché pour éviter un doublon. La demande est ajoutée avec son origine et son statut.',
+  },
+  {
+    title: 'Alerter la bonne personne',
+    text: 'Une notification transmet les informations utiles au responsable, avec un lien vers la fiche client.',
+  },
+  {
+    title: 'Vérifier la suite',
+    text: 'Les échecs sont signalés. Une relance peut être proposée selon une règle validée avec l’équipe.',
+  },
+]
+
+const workflowSources = [
+  { label: 'Formulaires', icon: FileTextIcon },
+  { label: 'E-mails', icon: EnvelopeSimpleIcon },
+]
+
+const workflowTargets = [
+  { label: 'CRM à jour', icon: DatabaseIcon },
+  { label: 'Actions suivies', icon: CheckCircleIcon },
 ]
 
 const faqItems = [
@@ -146,241 +185,191 @@ const pageJsonLd = createJsonLdGraph([
   ]),
 ])
 
-const sectionTitle =
-  'text-[clamp(2rem,3vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.025em]'
-const bodyText = 'max-w-[68ch] text-base leading-7 text-base-content/65'
-const btnBlue =
-  'interactive qclay-button inline-flex items-center justify-center gap-2 rounded-lg bg-[color:var(--brand-blue)] px-5 py-3 text-sm font-medium text-white hover:bg-[color:var(--brand-blue-hover)]'
-const btnGhost =
-  'interactive qclay-button inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-medium text-base-content/70 hover:bg-base-200 hover:text-base-content'
+const linkClass =
+  'interactive inline-flex text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline'
+
+function WorkflowNode({
+  label,
+  icon: NodeIcon,
+}: {
+  label: string
+  icon: typeof FileTextIcon
+}) {
+  return (
+    <div className="apso-chip flex items-center gap-3 px-3 py-3 text-sm font-medium">
+      <NodeIcon
+        aria-hidden="true"
+        size={20}
+        className="shrink-0 text-[color:var(--brand-blue-strong)]"
+      />
+      {label}
+    </div>
+  )
+}
 
 export default function AutomationN8nLyonPage() {
   return (
-    <main className="bg-base-100 text-base-content">
+    <main className="text-base-content">
       <JsonLd data={pageJsonLd} />
-      <ServiceBreadcrumbs title={pageTitle} />
 
-      <section className="qclay-hero relative overflow-hidden">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-16 pt-8 lg:grid-cols-[1.04fr_0.96fr] lg:gap-20 lg:px-10 lg:pb-28 lg:pt-16">
-          <div className="qclay-reveal-stack qclay-reveal-stack--hero flex flex-col justify-center">
-            <h1 className="text-[clamp(2.25rem,6vw,4.25rem)] font-semibold leading-[1.05] tracking-tight">
-              Solutions IA et automatisation n8n à Lyon.
-            </h1>
-            <p className={`mt-6 ${bodyText} md:text-lg md:leading-8`}>
-              Je suis Benoit Bruynbroeck, développeur web freelance à Lyon. Je
-              me sers de l’IA tous les jours en production. Je conçois des
-              assistants IA et des workflows n8n sur mesure pour connecter vos
-              outils, fiabiliser les échanges de données et automatiser les
-              tâches répétitives, sans perdre le contrôle de vos processus.
-            </p>
-            <div className="mt-8 flex flex-col gap-2.5 sm:flex-row">
-              <Link href="/#contact" className={btnBlue}>
-                Étudier un processus
-                <span aria-hidden="true">→</span>
-              </Link>
-              <Link href="/services" className={btnGhost}>
-                Voir les offres
-              </Link>
-            </div>
-          </div>
-
+      <PageHero
+        breadcrumbs={[
+          { name: 'Accueil', href: '/' },
+          { name: 'Services', href: '/services' },
+          { name: pageTitle },
+        ]}
+        title="Solutions IA et automatisation n8n à Lyon."
+        intro="Je suis Benoit Bruynbroeck, développeur web freelance à Lyon. Je me sers de l’IA tous les jours en production. Je conçois des assistants IA et des workflows n8n sur mesure pour connecter vos outils, fiabiliser les échanges de données et automatiser les tâches répétitives, sans perdre le contrôle de vos processus."
+        actions={
+          <ButtonGroup>
+            <ButtonLink href="/#contact">Étudier un processus</ButtonLink>
+            <ButtonLink href="/services" variant="ghost" icon="right">
+              Voir les offres
+            </ButtonLink>
+          </ButtonGroup>
+        }
+        aside={
           <div
             role="img"
             aria-label="Exemple de workflow n8n reliant un formulaire et des e-mails à une base de données et des actions automatisées"
-            className="qclay-reveal-stack rounded-xl border border-base-300 bg-base-100 p-5 shadow-[0_20px_60px_oklch(20.8%_0.042_265.755/0.08)] sm:p-7"
+            className="apso-card p-5 sm:p-7"
           >
-            <div className="flex items-center justify-between border-b border-base-300 pb-4">
+            <div className="flex items-center justify-between border-b border-[color:var(--surface-line)] pb-4">
               <div>
                 <p className="text-sm font-medium text-base-content/60">
                   Workflow opérationnel
                 </p>
-                <p className="mt-1 text-xl font-semibold tracking-tight">n8n</p>
+                <p className="apso-h3 mt-1 text-2xl">n8n</p>
               </div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-base-content/60">
-                <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              <span className="apso-pill text-xs">
+                <span className="ml-1 h-2 w-2 rounded-full bg-[color:var(--brand-mint)]" />
                 Supervisé
               </span>
             </div>
 
             <div className="mt-6 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
               <div className="grid gap-3">
-                <div className="flex items-center gap-3 rounded-lg border border-base-300 px-3 py-3 text-sm font-medium">
-                  <FileTextIcon
-                    aria-hidden="true"
-                    size={20}
-                    strokeWidth={1.5}
-                    className="shrink-0 text-[color:var(--brand-blue-strong)]"
-                  />
-                  Formulaires
-                </div>
-                <div className="flex items-center gap-3 rounded-lg border border-base-300 px-3 py-3 text-sm font-medium">
-                  <EnvelopeSimpleIcon
-                    aria-hidden="true"
-                    size={20}
-                    strokeWidth={1.5}
-                    className="shrink-0 text-[color:var(--brand-blue-strong)]"
-                  />
-                  E-mails
-                </div>
+                {workflowSources.map((node) => (
+                  <WorkflowNode key={node.label} {...node} />
+                ))}
               </div>
 
-              <ArrowsClockwiseIcon
-                aria-hidden="true"
-                size={26}
-                strokeWidth={1.5}
-                className="text-[color:var(--brand-blue-strong)]"
-              />
+              <span className="grid size-10 place-items-center rounded-full bg-[color:var(--brand-blue)] text-white">
+                <ArrowsClockwiseIcon aria-hidden="true" size={20} />
+              </span>
 
               <div className="grid gap-3">
-                <div className="flex items-center gap-3 rounded-lg border border-base-300 px-3 py-3 text-sm font-medium">
-                  <DatabaseIcon
-                    aria-hidden="true"
-                    size={20}
-                    strokeWidth={1.5}
-                    className="shrink-0 text-[color:var(--brand-blue-strong)]"
-                  />
-                  CRM à jour
-                </div>
-                <div className="flex items-center gap-3 rounded-lg border border-base-300 px-3 py-3 text-sm font-medium">
-                  <CheckCircleIcon
-                    aria-hidden="true"
-                    size={20}
-                    strokeWidth={1.5}
-                    className="shrink-0 text-[color:var(--brand-blue-strong)]"
-                  />
-                  Actions suivies
-                </div>
+                {workflowTargets.map((node) => (
+                  <WorkflowNode key={node.label} {...node} />
+                ))}
               </div>
             </div>
 
-            <p className="mt-6 border-t border-base-300 pt-4 text-base leading-7 text-base-content/70">
+            <p className="mt-6 border-t border-[color:var(--surface-line)] pt-4 text-base leading-7 text-base-content/65">
               Déclencheurs, règles métier, contrôles et alertes réunis dans un
               flux documenté.
             </p>
           </div>
-        </div>
-      </section>
-
-      <section className="qclay-section qclay-scroll-reveal cv-auto py-16 lg:py-20">
-        <div className="mx-auto flex max-w-6xl px-6 lg:px-10 flex-col justify-between gap-5 sm:flex-row sm:items-center">
+        }
+      >
+        <div className="apso-card flex flex-col justify-between gap-5 px-6 py-5 sm:flex-row sm:items-center sm:px-8">
           <p className="max-w-2xl text-base leading-7 text-base-content/65">
             Chaque flux part d’un processus réel. Voyez d’abord à quoi ressemble
             un flux type, du formulaire au CRM.
           </p>
-          <Link
-            href="#exemple"
-            className="interactive shrink-0 text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
-          >
+          <Link href="#exemple" className={`${linkClass} shrink-0`}>
             Voir l’exemple →
           </Link>
         </div>
-      </section>
+      </PageHero>
 
-      <section id="audit-processus" className="qclay-section py-20 lg:py-28">
-        <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-12 lg:grid-cols-[0.38fr_0.62fr]">
-          <div>
-            <h2 className={`${sectionTitle}`}>Audit de processus à Lyon.</h2>
-          </div>
+      <Section id="audit-processus" labelledBy="n8n-audit-heading">
+        <div className="grid gap-10 lg:grid-cols-[0.42fr_0.58fr] lg:gap-16">
+          <h2 id="n8n-audit-heading" className="apso-h2">
+            Audit de processus à Lyon
+          </h2>
           <div className="space-y-6">
-            <p className={bodyText}>
+            <p className="apso-lead">
               Avant de développer, j’examine une tâche précise avec vous&nbsp;:
               qui la réalise, à quelle fréquence, dans quels outils et avec
               quelles exceptions. Le diagnostic permet de décider si une
               automatisation n8n est utile ou si une simplification du processus
               suffit.
             </p>
-            <p className={bodyText}>
+            <p className="apso-lead">
               Vous obtenez une cartographie du flux, les points de ressaisie,
               les accès et API à vérifier, puis un périmètre de réalisation. Le
               devis distingue la construction du workflow de son
               exploitation&nbsp;: hébergement, abonnements, surveillance et
               maintenance.
             </p>
-            <div className="flex flex-wrap gap-x-6 gap-y-3">
+            <div className="flex flex-wrap gap-x-6 gap-y-3 pt-2">
               <Link
                 href="/services/audit-informatique-lyon"
-                className="interactive inline-flex text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
+                className={linkClass}
               >
                 Voir l’offre d’audit informatique à Lyon →
               </Link>
               <Link
                 href="/blog/audit-informatique-lyon-processus-automatisation"
-                className="interactive inline-flex text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
+                className={linkClass}
               >
                 Préparer un audit de vos outils et processus →
               </Link>
             </div>
           </div>
         </div>
-      </section>
+      </Section>
 
-      <section
+      <Section
         id="exemple"
-        className="qclay-section scroll-mt-24 py-20 lg:py-28"
+        labelledBy="n8n-example-heading"
+        className="scroll-mt-24"
       >
-        <div className="mx-auto max-w-6xl px-6 lg:px-10">
-          <h2 className={`max-w-3xl ${sectionTitle}`}>
-            Exemple&nbsp;: du formulaire au CRM.
-          </h2>
-          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                title: 'Recevoir la demande',
-                text: 'Un formulaire déclenche le workflow. Les champs obligatoires sont contrôlés avant toute écriture.',
-              },
-              {
-                title: 'Mettre à jour le CRM',
-                text: 'Le contact est recherché pour éviter un doublon. La demande est ajoutée avec son origine et son statut.',
-              },
-              {
-                title: 'Alerter la bonne personne',
-                text: 'Une notification transmet les informations utiles au responsable, avec un lien vers la fiche client.',
-              },
-              {
-                title: 'Vérifier la suite',
-                text: 'Les échecs sont signalés. Une relance peut être proposée selon une règle validée avec l’équipe.',
-              },
-            ].map((step, index) => (
-              <li key={step.title} className="rounded-xl bg-base-200/70 p-5">
-                <p className="text-sm text-[color:var(--brand-blue-strong)]">
-                  Étape {index + 1}
-                </p>
-                <h3 className="mt-2 text-lg font-semibold">{step.title}</h3>
-                <p className="mt-3 max-w-[68ch] text-base leading-7 text-base-content/70">
-                  {step.text}
-                </p>
-              </li>
-            ))}
-          </ol>
-          <p className={`mt-6 ${bodyText}`}>
-            Pour valider ce flux, on teste notamment une demande incomplète, un
-            contact déjà connu et un CRM temporairement indisponible. Le
-            résultat attendu est défini avant la mise en production.
-          </p>
-        </div>
-      </section>
-      <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
-        <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-12 lg:grid-cols-[0.38fr_0.62fr]">
-          <div>
-            <h2 className={`${sectionTitle}`}>
-              n8n comme socle d’intégration lisible.
-            </h2>
-          </div>
+        <SectionHeader
+          id="n8n-example-heading"
+          title={<>Exemple&nbsp;: du formulaire au CRM</>}
+        />
+        <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {exampleSteps.map((step, index) => (
+            <li key={step.title} className="apso-card flex flex-col p-6">
+              <span className="apso-step-index" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <h3 className="mt-6 text-lg font-semibold tracking-tight">
+                <span className="sr-only">Étape {index + 1}&nbsp;: </span>
+                {step.title}
+              </h3>
+              <p className="mt-2 leading-7 text-base-content/65">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-8 max-w-3xl leading-7 text-base-content/65">
+          Pour valider ce flux, on teste notamment une demande incomplète, un
+          contact déjà connu et un CRM temporairement indisponible. Le résultat
+          attendu est défini avant la mise en production.
+        </p>
+      </Section>
 
+      <Section labelledBy="n8n-foundation-heading">
+        <div className="grid gap-10 lg:grid-cols-[0.42fr_0.58fr] lg:gap-16">
+          <h2 id="n8n-foundation-heading" className="apso-h2">
+            n8n comme socle d’intégration lisible
+          </h2>
           <div className="space-y-6">
-            <p className={bodyText}>
+            <p className="apso-lead">
               Une automatisation utile ne consiste pas à empiler des actions.
               Elle doit respecter vos règles métier, gérer les données
               incomplètes et rendre chaque incident visible. Je structure les
               workflows n8n pour qu’ils restent compréhensibles et modifiables.
             </p>
-            <p className={bodyText}>
+            <p className="apso-lead">
               Mon expérience de développeur full stack me permet d’aller au-delà
               des connecteurs prêts à l’emploi&nbsp;: API REST, webhooks,
               authentification, transformation de données, requêtes SQL et code
               personnalisé lorsque le cas le demande.
             </p>
-            <p className={bodyText}>
+            <p className="apso-lead">
               L’intelligence artificielle peut enrichir certains flux, mais elle
               n’est jamais ajoutée par principe. Les étapes critiques conservent
               des contrôles explicites et, si nécessaire, une validation
@@ -388,121 +377,66 @@ export default function AutomationN8nLyonPage() {
             </p>
           </div>
         </div>
-      </section>
+      </Section>
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto bg-base-200/50 py-20 lg:py-28">
-        <div className="mx-auto max-w-6xl px-6 lg:px-10">
-          <div className="max-w-2xl">
-            <h2 className={`${sectionTitle}`}>
-              Des flux concrets autour de vos outils existants.
-            </h2>
-          </div>
-
-          <div className="qclay-reveal-grid mt-10 grid gap-4 sm:grid-cols-2">
-            {useCases.map((item) => (
-              <article
-                key={item.title}
-                className="rounded-xl bg-base-200/70 p-5"
-              >
-                <h3 className="text-lg font-semibold tracking-tight">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-base leading-7 text-base-content/70">
-                  {item.text}
-                </p>
-              </article>
-            ))}
-          </div>
+      <Section labelledBy="n8n-usecases-heading">
+        <SectionHeader
+          id="n8n-usecases-heading"
+          title="Des flux concrets autour de vos outils existants"
+        />
+        <div className="mt-12 grid gap-4 sm:grid-cols-2">
+          {useCases.map((item) => (
+            <article key={item.title} className="apso-card p-7">
+              <h3 className="text-lg font-semibold tracking-tight">
+                {item.title}
+              </h3>
+              <p className="mt-2 leading-7 text-base-content/65">{item.text}</p>
+            </article>
+          ))}
         </div>
-      </section>
+      </Section>
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
-        <div className="mx-auto max-w-6xl px-6 lg:px-10">
-          <div className="max-w-2xl">
-            <h2 className={`${sectionTitle}`}>Ce qui est inclus.</h2>
-          </div>
-
-          <ul className="qclay-reveal-grid mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {deliverables.map((item) => (
-              <li
-                key={item}
-                className="rounded-xl bg-base-200/70 p-5 text-base font-medium leading-7 text-base-content/80"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
+      <Section labelledBy="n8n-deliverables-heading">
+        <div className="apso-card px-6 py-12 sm:px-12 lg:py-16">
+          <SectionHeader
+            id="n8n-deliverables-heading"
+            title="Ce qui est inclus"
+            align="center"
+          />
+          <CheckList
+            items={deliverables}
+            columns={2}
+            className="mx-auto mt-10 max-w-3xl"
+          />
         </div>
-      </section>
+      </Section>
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
-        <div className="mx-auto max-w-6xl px-6 lg:px-10">
-          <div className="max-w-2xl">
-            <h2 className={`${sectionTitle}`}>
-              Commencer petit, mesurer, puis étendre.
-            </h2>
-          </div>
-
-          <ol className="qclay-reveal-grid mt-10 grid gap-4 sm:grid-cols-2">
-            {processSteps.map((step, index) => (
-              <li key={step.title} className="rounded-xl bg-base-200/70 p-5">
-                <p className="text-sm font-semibold text-[color:var(--brand-blue-strong)]">
-                  Étape {index + 1}
-                </p>
-                <h3 className="mt-2 text-lg font-semibold tracking-tight">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-base leading-7 text-base-content/70">
-                  {step.text}
-                </p>
-              </li>
-            ))}
-          </ol>
+      <Section labelledBy="n8n-steps-heading">
+        <SectionHeader
+          id="n8n-steps-heading"
+          title="Commencer petit, mesurer, puis étendre"
+        />
+        <div className="mt-12">
+          <StepCards steps={processSteps} />
         </div>
-      </section>
-
-      <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
-        <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-12 lg:grid-cols-[0.38fr_0.62fr]">
-          <div>
-            <h2 className={`${sectionTitle}`}>Avant d’automatiser avec n8n.</h2>
-          </div>
-
-          <div className="qclay-reveal-grid divide-y divide-base-300 border-y border-base-300">
-            {faqItems.map((item) => (
-              <article key={item.question} className="py-6">
-                <h3 className="text-lg font-semibold tracking-tight">
-                  {item.question}
-                </h3>
-                <p className="mt-3 max-w-[68ch] text-base leading-7 text-base-content/70">
-                  {item.answer}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      </Section>
 
       <RelatedServiceLinks servicePath={pagePath} />
       <ServiceResources servicePath={pagePath} />
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto px-6 py-20 text-center lg:px-10 lg:py-24">
-        <div className="qclay-reveal-stack mx-auto max-w-2xl">
-          <h2 className={sectionTitle}>
-            Quel processus vous fait perdre du temps chaque semaine&nbsp;?
-          </h2>
-          <p className={`mx-auto mt-5 ${bodyText}`}>
-            Décrivez-moi les outils concernés, les actions répétitives et le
-            résultat attendu. Je vous réponds sous 24 h ouvrées avec une
-            première lecture du flux et de son potentiel d’automatisation.
-          </p>
-          <div className="mt-8 flex justify-center">
-            <Link href="/#contact" className={btnBlue}>
-              Étudier mon processus
-              <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      <FaqSection
+        items={faqItems}
+        title="Avant d’automatiser avec n8n"
+        id="n8n-faq-heading"
+      />
+
+      <ContactBand
+        title={
+          <>Quel processus vous fait perdre du temps chaque semaine&nbsp;?</>
+        }
+        text="Décrivez-moi les outils concernés, les actions répétitives et le résultat attendu. Je vous réponds sous 24 h ouvrées avec une première lecture du flux et de son potentiel d’automatisation."
+        ctaLabel="Étudier mon processus"
+      />
     </main>
   )
 }

@@ -18,7 +18,9 @@ import {
 } from '@phosphor-icons/react/dist/ssr'
 import type { Icon } from '@phosphor-icons/react'
 
+import { FaqSection } from './components/apso'
 import ContactForm from './components/contact-form'
+import ProjectGrid from './components/project-grid'
 import Showreel from './components/showreel'
 import JsonLd from './components/json-ld'
 import { getBlogPosts } from './lib/blog'
@@ -429,65 +431,8 @@ export default async function Home() {
             ))}
           </dl>
 
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
-            {caseStudies.map((caseStudy) => {
-              const href =
-                'productPage' in caseStudy
-                  ? caseStudy.productPage
-                  : `/realisations/${caseStudy.slug}`
-              const isPortrait = 'portraitImage' in caseStudy
-              return (
-                <article
-                  key={caseStudy.slug}
-                  className="apso-card apso-project relative p-3"
-                >
-                  <div className="apso-shot aspect-[16/10]">
-                    <Image
-                      src={caseStudy.image}
-                      alt={caseStudy.imageAlt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 560px"
-                      className={
-                        isPortrait
-                          ? 'object-contain py-4'
-                          : 'object-cover object-top'
-                      }
-                    />
-                  </div>
-                  <div className="px-2 pb-2 pt-5">
-                    <h3 className="text-lg font-semibold tracking-tight">
-                      <Link
-                        href={href}
-                        className="interactive after:absolute after:inset-0 after:rounded-[1.25rem]"
-                      >
-                        {caseStudy.title}
-                      </Link>
-                    </h3>
-                    <p className="mt-1 text-sm text-base-content/60">
-                      {caseStudy.scope}
-                    </p>
-                    <div className="mt-4 grid grid-cols-2 gap-2">
-                      <p className="apso-chip text-sm">
-                        <span className="block text-base-content">
-                          {caseStudy.sector}
-                        </span>
-                        <span className="text-base-content/55">
-                          {caseStudy.city}
-                        </span>
-                      </p>
-                      <p className="apso-chip text-sm">
-                        <span className="block text-base-content">
-                          {caseStudy.stack[0]}
-                        </span>
-                        <span className="text-base-content/55">
-                          {caseStudy.stack.slice(1).join(' · ')}
-                        </span>
-                      </p>
-                    </div>
-                  </div>
-                </article>
-              )
-            })}
+          <div className="mt-4">
+            <ProjectGrid caseStudies={caseStudies} />
           </div>
 
           <Link
@@ -577,6 +522,12 @@ export default async function Home() {
         <div
           className={`${container} mt-10 flex flex-col items-center gap-4 text-center`}
         >
+          <Link
+            href="/services"
+            className="interactive text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
+          >
+            Comparer tous les services →
+          </Link>
           <p className="text-base-content/65">
             Vous ne savez pas encore quoi automatiser&nbsp;? Commencez par un{' '}
             <Link
@@ -706,24 +657,10 @@ export default async function Home() {
       </section>
 
       {/* ──────────────────── FAQ ──────────────────── */}
-      <section aria-labelledby="faq-heading" className="py-20 lg:py-28">
-        <div className="mx-auto max-w-3xl px-6">
-          <h2 id="faq-heading" className="apso-h2 text-center">
-            Questions fréquentes sur les sites, les applications et l’IA
-          </h2>
-          <div className="mt-12 grid gap-3">
-            {faqItems.map((item) => (
-              <details key={item.question} className="apso-faq">
-                <summary className="interactive">
-                  <span className="apso-faq-icon" aria-hidden="true" />
-                  {item.question}
-                </summary>
-                <p className="apso-faq-answer">{item.answer}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <FaqSection
+        items={faqItems}
+        title="Questions fréquentes sur les sites, les applications et l’IA"
+      />
 
       {/* ──────────────────── CONTACT ──────────────────── */}
       <section
@@ -755,6 +692,12 @@ export default async function Home() {
                 className="interactive mt-3 block text-lg font-medium hover:underline"
               >
                 {siteConfig.email}
+              </a>
+              <a
+                href={siteConfig.phone.href}
+                className="interactive mt-1 block text-lg font-medium hover:underline"
+              >
+                {siteConfig.phone.display}
               </a>
               <a
                 href="https://www.linkedin.com/in/benoit-bruynbroeck-a21214b4/"

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { Breadcrumbs } from '@/app/components/apso'
 import { buildPageMetadata, siteConfig } from '@/app/lib/seo'
 
 const pageTitle = 'Support — QuoiPorter'
@@ -14,29 +15,33 @@ export const metadata = buildPageMetadata({
   index: false,
 })
 
-const heading =
-  'font-display text-xl font-semibold tracking-tight text-base-content'
+const section =
+  'space-y-3 border-t border-[color:var(--surface-line)] pt-10 first:border-t-0 first:pt-0'
+const heading = 'apso-h3 text-2xl'
 const body = 'text-base leading-7 text-base-content/70'
-const question = 'text-base italic leading-7 text-base-content/65'
-const link = 'font-medium text-[color:var(--brand-blue-strong)] hover:underline'
+const question =
+  'border-l-2 border-[color:var(--brand-blue-strong)]/50 pl-4 text-base italic leading-7 text-base-content/65'
+const link =
+  'interactive font-medium text-[color:var(--brand-blue-strong)] hover:underline'
 
 export default function QuoiPorterSupportPage() {
   return (
-    <main className="mx-auto max-w-3xl px-6 py-20 lg:px-10 lg:py-28">
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-base-content/65">
-        QuoiPorter
-      </p>
-      <h1 className="font-display mt-3 text-[clamp(2rem,3.2vw,3rem)] font-semibold leading-[1.1] tracking-tight">
-        Support
-      </h1>
-      <p className="mt-6 text-lg leading-8 text-base-content/75">
+    <main className="mx-auto max-w-3xl px-6 pb-24 pt-12 text-base-content lg:pb-32 lg:pt-20">
+      <Breadcrumbs
+        items={[
+          { name: 'QuoiPorter', href: '/quoiporter' },
+          { name: 'Support' },
+        ]}
+      />
+      <h1 className="apso-h1 mt-6">Support</h1>
+      <p className="apso-lead mt-6 md:text-lg md:leading-8">
         QuoiPorter répond à une seule question&nbsp;: qu’est-ce que je
         mets&nbsp;? Si la réponse te paraît fausse ou si quelque chose bloque,
         écris-nous — on lit tout.
       </p>
 
-      <div className="mt-12 space-y-12">
-        <section className="space-y-3">
+      <div className="apso-card mt-12 space-y-10 p-6 sm:p-10">
+        <section className={section}>
           <h2 className={heading}>Nous écrire</h2>
           <p className={body}>
             <a href={`mailto:${siteConfig.email}`} className={link}>
@@ -50,7 +55,7 @@ export default function QuoiPorterSupportPage() {
           </p>
         </section>
 
-        <section className="space-y-3">
+        <section className={section}>
           <h2 className={heading}>L’app ne trouve pas ma position</h2>
           <p className={question}>
             «&nbsp;On me demande une ville alors que j’ai un GPS.&nbsp;»
@@ -64,7 +69,7 @@ export default function QuoiPorterSupportPage() {
           </p>
         </section>
 
-        <section className="space-y-3">
+        <section className={section}>
           <h2 className={heading}>La tenue ne me correspond pas</h2>
           <p className={question}>
             «&nbsp;Je suis toujours plus frileux que ce qu’on me propose.&nbsp;»
@@ -77,7 +82,7 @@ export default function QuoiPorterSupportPage() {
           </p>
         </section>
 
-        <section className="space-y-3">
+        <section className={section}>
           <h2 className={heading}>Le widget n’est pas à jour</h2>
           <p className={question}>
             «&nbsp;L’écran d’accueil me montre la tenue d’hier.&nbsp;»
@@ -90,7 +95,7 @@ export default function QuoiPorterSupportPage() {
           </p>
         </section>
 
-        <section className="space-y-3">
+        <section className={section}>
           <h2 className={heading}>Aucune prévision ne s’affiche</h2>
           <p className={question}>«&nbsp;L’écran reste vide.&nbsp;»</p>
           <p className={body}>
@@ -109,7 +114,7 @@ export default function QuoiPorterSupportPage() {
           </p>
         </section>
 
-        <section className="space-y-3">
+        <section className={section}>
           <h2 className={heading}>Supprimer mes données</h2>
           <p className={body}>
             Il n’y a rien à supprimer ailleurs que sur ton téléphone&nbsp;: le
@@ -123,7 +128,7 @@ export default function QuoiPorterSupportPage() {
         </section>
       </div>
 
-      <p className="mt-16 text-sm text-base-content/65">
+      <p className="mt-10 text-sm text-base-content/60">
         Version 1.0 ·{' '}
         <Link href="/quoiporter/confidentialite" className={link}>
           Confidentialité

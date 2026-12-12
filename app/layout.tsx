@@ -1,7 +1,7 @@
 import { GoogleAnalytics } from '@next/third-parties/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Caveat, Geist } from 'next/font/google'
 
 import './styles/global.css'
@@ -52,8 +52,15 @@ export default function RootLayout({
             professionalServiceJsonLd,
           ])}
         />
+        <a
+          href="#contenu"
+          className="sr-only z-[60] rounded-lg bg-white px-4 py-2 text-sm font-medium text-black focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        >
+          Aller au contenu
+        </a>
         <Header />
         <QClayMotion />
+        <div id="contenu" tabIndex={-1} className="outline-none" />
         {children}
         <Footer />
         {process.env.VERCEL && (
@@ -68,6 +75,11 @@ export default function RootLayout({
       )}
     </html>
   )
+}
+
+export const viewport: Viewport = {
+  themeColor: '#141416',
+  colorScheme: 'dark',
 }
 
 export const metadata: Metadata = {

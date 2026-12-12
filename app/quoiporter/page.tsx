@@ -1,5 +1,14 @@
+import { AppleLogoIcon, ArrowDownIcon } from '@phosphor-icons/react/dist/ssr'
 import Image from 'next/image'
+import type { ReactNode } from 'react'
 
+import {
+  ContactBand,
+  FaqSection,
+  PageHero,
+  Section,
+  SectionHeader,
+} from '@/app/components/apso'
 import JsonLd from '@/app/components/json-ld'
 import {
   buildPageMetadata,
@@ -11,9 +20,9 @@ import {
 
 const pagePath = '/quoiporter'
 const appStoreUrl = 'https://apps.apple.com/fr/app/quoiporter/id6801611537'
-const pageTitle = 'Quoi porter selon la météo\u00a0?'
+const pageTitle = 'Quoi porter selon la météo ?'
 const pageDescription =
-  'QuoiPorter vous dit quoi mettre selon la météo de votre ville\u00a0: vêtements, couche, chaussures et ce qu’il faut emporter.'
+  'QuoiPorter vous dit quoi mettre selon la météo de votre ville : vêtements, couche, chaussures et ce qu’il faut emporter.'
 
 export const metadata = buildPageMetadata({
   title: pageTitle,
@@ -37,33 +46,59 @@ const softwareApplication = {
 
 const faqItems = [
   {
-    question: 'QuoiPorter a besoin d’un compte\u00a0?',
+    question: 'QuoiPorter a besoin d’un compte ?',
     answer:
-      'Non. Autorisez votre position ou recherchez une ville\u00a0; elle reste enregistrée sur votre téléphone.',
+      'Non. Autorisez votre position ou recherchez une ville ; elle reste enregistrée sur votre téléphone.',
   },
   {
-    question: 'L’app peut-elle afficher mon planning de la semaine\u00a0?',
+    question: 'L’app peut-elle afficher mon planning de la semaine ?',
     answer:
       'Oui. Les sept prochains jours sont accessibles par un simple glissement afin de préparer une journée pluvieuse ou fraîche.',
   },
   {
-    question: 'Mes données servent-elles à la publicité\u00a0?',
+    question: 'Mes données servent-elles à la publicité ?',
     answer:
       'Non. QuoiPorter ne contient ni publicité ni pistage. Consultez la politique de confidentialité dans l’app ou sur le site.',
   },
 ]
 
-const appLinkBase =
-  'inline-flex items-center justify-center rounded-full px-6 py-3.5 text-sm font-semibold shadow-[0_14px_34px_rgba(15,23,42,0.22)] transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-950'
+const features = [
+  {
+    title: 'Tenue du jour',
+    text: 'Haut, bas, couche extérieure, chaussures et l’accessoire utile.',
+  },
+  {
+    title: 'Météo utile',
+    text: 'Ressenti, pluie, vent et UV n’apparaissent que lorsqu’ils changent vraiment la journée.',
+  },
+  {
+    title: 'Semaine prévue',
+    text: 'Faites glisser les sept prochains jours avant une averse ou un coup de froid.',
+  },
+]
 
-const appLink = `${appLinkBase} bg-slate-950 text-white hover:bg-slate-800`
-
-const sectionTitle =
-  'font-display text-[clamp(1.85rem,3.6vw,3.2rem)] font-semibold leading-[1.05] tracking-[-0.045em] text-slate-950'
+/** App Store button: same shape as ButtonLink, with the Apple mark. */
+function AppStoreLink({
+  children,
+  className = '',
+}: {
+  children: ReactNode
+  className?: string
+}) {
+  return (
+    <a
+      href={appStoreUrl}
+      className={`apso-btn apso-btn--plain interactive gap-2.5 ${className}`}
+    >
+      <AppleLogoIcon aria-hidden="true" size={18} weight="fill" />
+      {children}
+    </a>
+  )
+}
 
 export default function QuoiPorterPage() {
   return (
-    <main className="overflow-hidden bg-[#f6fafb] text-slate-950">
+    <main className="overflow-hidden text-base-content">
       <JsonLd
         data={createJsonLdGraph([
           createWebPageJsonLd({
@@ -80,39 +115,42 @@ export default function QuoiPorterPage() {
         ])}
       />
 
-      <section className="relative isolate overflow-hidden bg-[linear-gradient(145deg,#b8ebf6_0%,#8ed8ed_42%,#c7f0f1_70%,#f6fafb_100%)] pb-20 pt-28 lg:pb-28 lg:pt-36">
-        <div className="absolute -left-28 top-20 h-72 w-72 rounded-full bg-white/40 blur-3xl" />
-        <div className="absolute -right-28 bottom-0 h-96 w-96 rounded-full bg-[#20588b]/20 blur-3xl" />
-
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-[0.96fr_0.72fr] lg:gap-20 lg:px-10">
-          <div className="max-w-xl">
-            <h1 className="font-display text-[clamp(3.4rem,7.4vw,6.5rem)] font-semibold leading-[0.88] tracking-[-0.07em] text-slate-950">
-              Sachez quoi mettre.
-            </h1>
-            <p className="mt-7 max-w-lg text-lg leading-8 text-slate-800/80 sm:text-xl">
-              QuoiPorter lit la météo de votre ville et donne une tenue
-              claire&nbsp;: vêtements, couche, chaussures et ce qu’il faut
-              emporter.
-            </p>
-            <div className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-              <a href={appStoreUrl} className={appLink}>
-                Télécharger sur l’App Store
-              </a>
+      <PageHero
+        breadcrumbs={[{ name: 'Accueil', href: '/' }, { name: 'QuoiPorter' }]}
+        title="Sachez quoi mettre."
+        intro={
+          <>
+            QuoiPorter lit la météo de votre ville et donne une tenue
+            claire&nbsp;: vêtements, couche, chaussures et ce qu’il faut
+            emporter.
+          </>
+        }
+        actions={
+          <>
+            <div className="apso-btn-group">
+              <AppStoreLink>Télécharger sur l’App Store</AppStoreLink>
               <a
                 href="#comment-ca-marche"
-                className="text-sm font-semibold text-slate-800 underline decoration-slate-800/35 underline-offset-4 hover:decoration-slate-800"
+                className="apso-btn apso-btn--ghost interactive"
               >
                 Voir comment ça marche
+                <span className="apso-btn-icon" aria-hidden="true">
+                  <ArrowDownIcon size={16} weight="bold" />
+                </span>
               </a>
             </div>
-            <p className="mt-5 text-sm text-slate-800">
+            <p className="mt-5 text-sm text-base-content/60">
               Gratuit sur iPhone. Sans compte. Sans publicité.
             </p>
-          </div>
-
+          </>
+        }
+        aside={
           <div className="relative mx-auto w-full max-w-[24rem] lg:max-w-[26rem]">
-            <div className="absolute inset-x-10 bottom-0 h-14 rounded-full bg-slate-900/25 blur-2xl" />
-            <div className="relative overflow-hidden rounded-[2.65rem] border-[7px] border-slate-950 bg-slate-950 shadow-[0_28px_70px_rgba(16,48,75,0.35)]">
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-6 top-16 bottom-10 rounded-full bg-[color:var(--brand-blue)] opacity-35 blur-3xl"
+            />
+            <div className="relative overflow-hidden rounded-[2.65rem] border-[7px] border-black bg-black shadow-[0_28px_70px_rgba(0,0,0,0.55)] ring-1 ring-white/10">
               <Image
                 alt="La tenue conseillée par QuoiPorter pour une journée de chaleur"
                 className="h-[34rem] w-full object-cover object-top sm:h-[39rem]"
@@ -126,120 +164,80 @@ export default function QuoiPorterPage() {
                   line of copy against the bezel. */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[rgb(188_224_240)] via-[rgb(188_224_240/0.85)] to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[color:var(--surface-page)] via-[color:var(--surface-page)]/80 to-transparent"
               />
             </div>
           </div>
-        </div>
-      </section>
+        }
+      />
 
-      <section
-        id="comment-ca-marche"
-        className="mx-auto max-w-6xl px-6 py-20 lg:px-10 lg:py-28"
-      >
-        <div className="max-w-2xl">
-          <h2 className={sectionTitle}>La météo devient une réponse.</h2>
-          <p className="mt-6 text-lg leading-8 text-slate-700">
-            Ouvrez l’app le matin. La tenue du jour arrive avant le
-            bulletin&nbsp;: vous savez quoi porter, puis vous regardez les
-            détails seulement si vous en avez besoin.
-          </p>
+      <Section id="comment-ca-marche" labelledBy="quoiporter-how-heading">
+        <SectionHeader
+          id="quoiporter-how-heading"
+          title="La météo devient une réponse"
+          lead={
+            <>
+              Ouvrez l’app le matin. La tenue du jour arrive avant le
+              bulletin&nbsp;: vous savez quoi porter, puis vous regardez les
+              détails seulement si vous en avez besoin.
+            </>
+          }
+        />
+        <div className="mt-12 grid gap-4 lg:grid-cols-3">
+          {features.map((feature, index) => (
+            <article
+              key={feature.title}
+              className="apso-card flex flex-col p-7"
+            >
+              <p className="apso-step-index">
+                {String(index + 1).padStart(2, '0')}
+              </p>
+              <h3 className="apso-h3 mt-10 text-[1.875rem]">{feature.title}</h3>
+              <p className="mt-3 leading-7 text-base-content/65">
+                {feature.text}
+              </p>
+            </article>
+          ))}
         </div>
+      </Section>
 
-        <div className="mt-14 grid gap-px overflow-hidden rounded-[2rem] bg-slate-200 lg:grid-cols-3">
-          <article className="bg-white p-8 sm:p-9">
-            <p className="text-sm font-semibold text-sky-800">01</p>
-            <h3 className="font-display mt-10 text-3xl font-semibold tracking-[-0.045em] text-slate-950">
-              Tenue du jour
-            </h3>
-            <p className="mt-4 leading-7 text-slate-700">
-              Haut, bas, couche extérieure, chaussures et l’accessoire utile.
-            </p>
-          </article>
-          <article className="bg-white p-8 sm:p-9">
-            <p className="text-sm font-semibold text-sky-800">02</p>
-            <h3 className="font-display mt-10 text-3xl font-semibold tracking-[-0.045em] text-slate-950">
-              Météo utile
-            </h3>
-            <p className="mt-4 leading-7 text-slate-700">
-              Ressenti, pluie, vent et UV n’apparaissent que lorsqu’ils changent
-              vraiment la journée.
-            </p>
-          </article>
-          <article className="bg-white p-8 sm:p-9">
-            <p className="text-sm font-semibold text-sky-800">03</p>
-            <h3 className="font-display mt-10 text-3xl font-semibold tracking-[-0.045em] text-slate-950">
-              Semaine prévue
-            </h3>
-            <p className="mt-4 leading-7 text-slate-700">
-              Faites glisser les sept prochains jours avant une averse ou un
-              coup de froid.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section className="bg-slate-950 py-20 text-white lg:py-28">
-        <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 lg:grid-cols-[0.85fr_1fr] lg:gap-20 lg:px-10">
+      <Section labelledBy="quoiporter-widget-heading">
+        <div className="apso-card grid items-center gap-14 overflow-hidden px-6 py-12 sm:px-12 lg:grid-cols-[0.85fr_1fr] lg:gap-20 lg:py-16">
           <div className="relative mx-auto w-full max-w-[22rem]">
-            <div className="absolute inset-8 rounded-[2rem] bg-sky-400/40 blur-3xl" />
+            <div
+              aria-hidden="true"
+              className="absolute inset-8 rounded-[2rem] bg-[color:var(--brand-blue)] opacity-40 blur-3xl"
+            />
             <Image
               alt="Le widget QuoiPorter affiche la tenue du jour sur un écran d’accueil"
-              className="relative rounded-[2rem] shadow-2xl"
+              className="relative rounded-[2rem] shadow-2xl ring-1 ring-white/10"
               height={2868}
-              sizes="(min-width: 400px) 352px, calc(100vw - 3rem)"
+              sizes="(min-width: 400px) 352px, calc(100vw - 6rem)"
               src="/quoiporter/widget.png"
               width={1320}
             />
           </div>
           <div className="max-w-xl">
-            <h2 className="font-display text-[clamp(2.5rem,5vw,4.8rem)] font-semibold leading-[0.95] tracking-[-0.06em]">
-              La réponse reste là.
+            <h2 id="quoiporter-widget-heading" className="apso-h2">
+              La réponse reste là
             </h2>
-            <p className="mt-6 text-lg leading-8 text-slate-300">
+            <p className="apso-lead mt-6">
               Ajoutez «&nbsp;Tenue du jour&nbsp;» à l’écran d’accueil et
               consultez la recommandation sans ouvrir l’app. Parce qu’à 8 h 12,
               vous avez autre chose à faire que déchiffrer une météo.
             </p>
-            <a
-              href={appStoreUrl}
-              className={`${appLinkBase} mt-9 bg-white text-slate-950 hover:bg-sky-50`}
-            >
-              Télécharger QuoiPorter
-            </a>
+            <AppStoreLink className="mt-9">Télécharger QuoiPorter</AppStoreLink>
           </div>
         </div>
-      </section>
+      </Section>
 
-      <section className="mx-auto max-w-6xl px-6 py-20 lg:px-10 lg:py-28">
-        <h2 className={sectionTitle}>Questions fréquentes.</h2>
-        <div className="mt-12 max-w-3xl divide-y divide-slate-200 border-y border-slate-200">
-          {faqItems.map((item) => (
-            <details key={item.question} className="group py-6">
-              <summary className="relative list-none pr-10 marker:hidden [&::-webkit-details-marker]:hidden">
-                <h3 className="inline text-lg font-semibold">
-                  {item.question}
-                </h3>
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  className="absolute right-0 top-1 h-5 w-5 text-slate-500 transition-transform duration-200 group-open:rotate-180"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </summary>
-              <p className="mt-4 max-w-2xl leading-7 text-slate-700">
-                {item.answer}
-              </p>
-            </details>
-          ))}
-        </div>
-      </section>
+      <FaqSection
+        items={faqItems}
+        title="Questions fréquentes"
+        id="quoiporter-faq-heading"
+      />
+
+      <ContactBand />
     </main>
   )
 }

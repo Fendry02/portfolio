@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
+import { ButtonGroup, ButtonLink, container } from './components/apso'
 import { buildPageMetadata } from './lib/seo'
 
 const notFoundMetadata = buildPageMetadata({
@@ -20,37 +21,42 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="mx-auto flex min-h-[65vh] max-w-3xl flex-col justify-center px-6 py-20 lg:px-10 lg:py-28">
-      <p className="text-sm font-medium text-[color:var(--brand-blue-strong)]">
-        Erreur 404
-      </p>
-      <h1 className="mt-4 text-[clamp(2.5rem,6vw,5rem)] font-semibold leading-[0.98] tracking-[-0.04em]">
-        Cette page n’existe pas ou plus.
-      </h1>
-      <p className="mt-7 max-w-2xl text-base leading-7 text-base-content/70 md:text-lg md:leading-8">
-        Vous pouvez revenir à l’accueil, découvrir mes services ou me décrire
-        directement votre projet.
-      </p>
-      <div className="mt-9 flex flex-col gap-2.5 sm:flex-row">
-        <Link
-          href="/"
-          className="interactive qclay-button inline-flex items-center justify-center gap-2 rounded-lg bg-[color:var(--brand-blue)] px-5 py-3 text-sm font-medium text-white hover:bg-[color:var(--brand-blue-hover)]"
-        >
-          Retour à l’accueil
-        </Link>
-        <Link
-          href="/#offres"
-          className="interactive qclay-button inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-medium text-base-content/70 hover:bg-base-200 hover:text-base-content"
-        >
-          Voir les services
-        </Link>
-        <Link
-          href="/#contact"
-          className="interactive qclay-button inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-medium text-base-content/70 hover:bg-base-200 hover:text-base-content"
-        >
-          Me contacter
-        </Link>
-      </div>
+    <main className="text-base-content">
+      <section
+        aria-labelledby="not-found-heading"
+        className="apso-hero -mt-[4.5rem] flex min-h-[80vh] items-center pb-20 pt-36 lg:pb-28 lg:pt-44"
+      >
+        <span className="apso-hero-lamp" aria-hidden="true" />
+        <div className={`${container} flex flex-col items-center text-center`}>
+          <p className="apso-pill pl-3.5 font-medium text-[color:var(--brand-blue-strong)]">
+            Erreur 404
+          </p>
+          <h1 id="not-found-heading" className="apso-h1 mt-7 max-w-3xl">
+            Cette page n’existe pas ou plus.
+          </h1>
+          <p className="apso-lead mt-6 max-w-xl">
+            Vous pouvez revenir à l’accueil, découvrir mes services ou me
+            décrire directement votre projet.
+          </p>
+          <ButtonGroup className="mt-9">
+            <ButtonLink href="/" icon="right">
+              Retour à l’accueil
+            </ButtonLink>
+            <ButtonLink href="/#offres" variant="ghost" icon={false}>
+              Voir les services
+            </ButtonLink>
+            <ButtonLink href="/#contact" variant="ghost" icon={false}>
+              Me contacter
+            </ButtonLink>
+          </ButtonGroup>
+          <Link
+            href="/blog"
+            className="interactive mt-8 text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
+          >
+            Ou lire les guides n8n et création de site web →
+          </Link>
+        </div>
+      </section>
     </main>
   )
 }

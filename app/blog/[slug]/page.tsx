@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
+import { Breadcrumbs, ButtonLink, ContactBand } from '@/app/components/apso'
 import JsonLd from '@/app/components/json-ld'
 import { getBlogPost, getBlogPosts } from '@/app/lib/blog'
 import {
@@ -49,6 +50,39 @@ export async function generateMetadata({ params }: PageProps) {
   })
 }
 
+/* Article body on the dark surface: typography's inverted palette, retuned to
+   the theme tokens (blue links and bullets, card-coloured code blocks). */
+const proseClasses = [
+  'prose prose-lg prose-code:[overflow-wrap:anywhere] prose-invert mx-auto max-w-3xl',
+  '[--tw-prose-invert-body:color-mix(in_oklch,var(--color-base-content)_76%,transparent)]',
+  '[--tw-prose-invert-headings:var(--color-base-content)]',
+  '[--tw-prose-invert-lead:color-mix(in_oklch,var(--color-base-content)_80%,transparent)]',
+  '[--tw-prose-invert-links:var(--brand-blue-strong)]',
+  '[--tw-prose-invert-bold:var(--color-base-content)]',
+  '[--tw-prose-invert-counters:color-mix(in_oklch,var(--color-base-content)_55%,transparent)]',
+  '[--tw-prose-invert-bullets:var(--brand-blue-strong)]',
+  '[--tw-prose-invert-hr:var(--surface-line)]',
+  '[--tw-prose-invert-quotes:var(--color-base-content)]',
+  '[--tw-prose-invert-quote-borders:var(--brand-blue)]',
+  '[--tw-prose-invert-captions:color-mix(in_oklch,var(--color-base-content)_55%,transparent)]',
+  '[--tw-prose-invert-code:var(--color-base-content)]',
+  '[--tw-prose-invert-pre-code:color-mix(in_oklch,var(--color-base-content)_85%,transparent)]',
+  '[--tw-prose-invert-pre-bg:var(--surface-card)]',
+  '[--tw-prose-invert-th-borders:var(--surface-line)]',
+  '[--tw-prose-invert-td-borders:var(--surface-line)]',
+  'prose-headings:font-display prose-headings:font-normal prose-headings:tracking-[-0.03em]',
+  'prose-h2:mt-16 prose-h2:text-[clamp(1.75rem,3vw,2.25rem)] prose-h2:leading-[1.15]',
+  'prose-h3:text-2xl',
+  'prose-p:leading-8',
+  'prose-a:font-medium prose-a:underline-offset-4 prose-a:no-underline prose-a:hover:underline',
+  'prose-strong:font-semibold',
+  'prose-code:rounded-md prose-code:bg-[color:var(--surface-raised)] prose-code:px-1.5 prose-code:py-0.5 prose-code:font-normal prose-code:before:content-none prose-code:after:content-none',
+  'prose-pre:rounded-xl prose-pre:border prose-pre:border-[color:var(--surface-line)]',
+  '[&_pre_code]:bg-transparent [&_pre_code]:p-0',
+  'prose-blockquote:font-normal prose-blockquote:not-italic',
+  'prose-th:text-base-content',
+].join(' ')
+
 function formatDate(date: string) {
   return new Intl.DateTimeFormat('fr-FR', {
     dateStyle: 'long',
@@ -86,65 +120,102 @@ export default async function BlogPostPage({ params }: PageProps) {
     ]),
   ])
 
+  const serviceName = serviceOffers.find(
+    (offer) => offer.url === post.servicePath,
+  )?.name
+  const clusterLabel =
+    post.cluster === 'automation'
+      ? 'n8n et automatisation'
+      : 'Création de site web'
+
   return (
-    <main className="bg-base-100 text-base-content">
+    <main className="text-base-content">
       <JsonLd data={pageJsonLd} />
 
-      <article className="px-6 pb-20 pt-16 lg:px-10 lg:pb-28 lg:pt-24">
-        <header className="mx-auto max-w-3xl">
-          <Link
-            href="/blog"
-            className="interactive text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
-          >
-            ← Tous les guides
-          </Link>
-          <h1 className="mt-8 text-[clamp(2.1rem,4.4vw,3.75rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
-            {post.title}
-          </h1>
-          <p className="mt-7 text-base leading-7 text-base-content/70 md:text-lg md:leading-8">
-            {post.description}
-          </p>
-          <p className="mt-7 text-sm text-base-content/60">
-            {post.cluster === 'automation'
-              ? 'n8n et automatisation'
-              : 'Création de site web'}{' '}
-            · Publié le{' '}
-            <time dateTime={post.datePublished}>
-              {formatDate(post.datePublished)}
-            </time>
-          </p>
+      <article aria-labelledby="post-heading">
+        <header className="apso-hero -mt-[4.5rem] px-6 pb-12 pt-36 lg:px-10 lg:pb-16 lg:pt-44">
+          <span className="apso-hero-lamp" aria-hidden="true" />
+          <div className="mx-auto max-w-3xl">
+            <Breadcrumbs
+              items={[
+                { name: 'Accueil', href: '/' },
+                { name: 'Guides', href: '/blog' },
+                { name: post.title },
+              ]}
+            />
+            <h1
+              id="post-heading"
+              className="apso-h1 mt-8 text-[clamp(2.3rem,5vw,3.75rem)]"
+            >
+              {post.title}
+            </h1>
+            <p className="apso-lead mt-6 md:text-lg md:leading-8">
+              {post.description}
+            </p>
+            <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-[color:var(--surface-line)] pt-5 text-sm text-base-content/60">
+              <span className="font-medium text-[color:var(--brand-blue-strong)]">
+                {clusterLabel}
+              </span>
+              <span aria-hidden="true" className="text-base-content/30">
+                ·
+              </span>
+              <span>
+                Publié le{' '}
+                <time dateTime={post.datePublished}>
+                  {formatDate(post.datePublished)}
+                </time>
+              </span>
+              {post.dateModified !== post.datePublished && (
+                <>
+                  <span aria-hidden="true" className="text-base-content/30">
+                    ·
+                  </span>
+                  <span>
+                    Mis à jour le{' '}
+                    <time dateTime={post.dateModified}>
+                      {formatDate(post.dateModified)}
+                    </time>
+                  </span>
+                </>
+              )}
+            </p>
+          </div>
         </header>
 
-        <div className="prose prose-lg mx-auto mt-14 max-w-3xl prose-headings:font-display prose-headings:tracking-tight prose-p:leading-8 prose-a:text-[color:var(--brand-blue-strong)] prose-a:font-medium prose-a:no-underline hover:prose-a:underline">
-          <Post />
-        </div>
+        <div className="px-6 lg:px-10">
+          <div className={proseClasses}>
+            <Post />
+          </div>
 
-        <aside className="mx-auto mt-16 max-w-3xl rounded-2xl bg-base-200/70 p-8 sm:p-10">
-          <h2 className="font-display text-2xl font-semibold tracking-tight">
-            Aller plus loin sur ce sujet
-          </h2>
-          <p className="mt-3 text-base leading-7 text-base-content/70">
-            Si ce sujet rejoint un problème concret dans votre activité, le
-            meilleur point de départ est d’en examiner le contexte et les
-            contraintes.
-          </p>
-          <Link
-            href={post.servicePath}
-            className="interactive qclay-button mt-6 inline-flex items-center gap-2 rounded-lg bg-[color:var(--brand-blue)] px-5 py-3 text-sm font-medium text-white hover:bg-[color:var(--brand-blue-hover)]"
+          <aside
+            aria-labelledby="post-related-heading"
+            className="apso-card mx-auto mt-16 max-w-3xl p-8 sm:p-10"
           >
-            <span>
-              {
-                serviceOffers.find((offer) => offer.url === post.servicePath)
-                  ?.name
-              }{' '}
-              à Lyon
-            </span>
-            <span aria-hidden="true" className="shrink-0">
-              →
-            </span>
-          </Link>
-        </aside>
+            <h2 id="post-related-heading" className="apso-h3 text-3xl">
+              Aller plus loin sur ce sujet
+            </h2>
+            <p className="mt-4 text-base leading-7 text-base-content/65">
+              Si ce sujet rejoint un problème concret dans votre activité, le
+              meilleur point de départ est d’en examiner le contexte et les
+              contraintes.
+            </p>
+            <ButtonLink href={post.servicePath} icon="right" className="mt-7">
+              {serviceName} à Lyon
+            </ButtonLink>
+          </aside>
+
+          <p className="mx-auto mt-10 max-w-3xl">
+            <Link
+              href="/blog"
+              className="interactive text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
+            >
+              ← Tous les guides
+            </Link>
+          </p>
+        </div>
       </article>
+
+      <ContactBand />
     </main>
   )
 }

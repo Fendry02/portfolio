@@ -87,6 +87,12 @@ export default function Footer() {
                 {siteConfig.email}
               </a>
               <a
+                href={siteConfig.phone.href}
+                className="interactive mt-1.5 block text-sm text-base-content/70 hover:text-base-content"
+              >
+                {siteConfig.phone.display}
+              </a>
+              <a
                 href={siteConfig.googleBusinessProfileUrl}
                 target="_blank"
                 rel="noreferrer"

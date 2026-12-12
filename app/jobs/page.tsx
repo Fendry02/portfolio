@@ -1,10 +1,18 @@
+import { CheckIcon } from '@phosphor-icons/react/dist/ssr'
 import Image from 'next/image'
-import Link from 'next/link'
 
 import profile from '@/public/profile.jpg'
 import citizenplane from '@/public/works/citizenplane.webp'
 import businessDecision from '@/public/works/business-decision-mark.webp'
 import openclassrooms from '@/public/works/openclassrooms.webp'
+import {
+  ButtonGroup,
+  ButtonLink,
+  PageHero,
+  Section,
+  SectionHeader,
+  container,
+} from '../components/apso'
 import JsonLd from '../components/json-ld'
 import {
   buildPageMetadata,
@@ -193,205 +201,136 @@ const principles = [
   },
 ]
 
-const heading2 =
-  'text-[clamp(2rem,3vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.025em]'
-const accent = 'var(--brand-blue)'
-const btnBlue =
-  'interactive qclay-button inline-flex items-center justify-center gap-2 rounded-lg bg-[color:var(--brand-blue)] px-5 py-3 text-sm font-medium text-white hover:bg-[color:var(--brand-blue-hover)]'
-const btnGhost =
-  'interactive qclay-button inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-medium text-base-content/70 hover:bg-base-200 hover:text-base-content'
+const portraitBadge = (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 16 16"
+    className="h-3 w-3 text-[color:var(--brand-blue-strong)]"
+    fill="currentColor"
+  >
+    <path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5c0 3.2 4.05 7.92 4.22 8.12a.36.36 0 0 0 .56 0C8.45 13.92 12.5 9.2 12.5 6A4.5 4.5 0 0 0 8 1.5Zm0 6.25A1.75 1.75 0 1 1 8 4.25a1.75 1.75 0 0 1 0 3.5Z" />
+  </svg>
+)
 
 export default function Jobs() {
   return (
-    <main className="bg-base-100 text-base-content">
+    <main id="home" className="text-base-content">
       <JsonLd data={jobsJsonLd} />
+
       {/* ─────────────────────────── HERO ─────────────────────────── */}
-      <section
-        id="home"
-        aria-labelledby="jobs-hero-heading"
-        className="qclay-hero relative overflow-hidden"
-      >
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 pb-16 pt-8 sm:gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20 lg:px-10 lg:pb-28 lg:pt-16">
-          <div className="qclay-reveal-stack flex flex-col justify-center">
-            <h1
-              id="jobs-hero-heading"
-              className="text-[clamp(2.25rem,4.4vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.025em]"
+      <PageHero
+        headingId="jobs-hero-heading"
+        breadcrumbs={[{ name: 'Accueil', href: '/' }, { name: 'Parcours' }]}
+        title={
+          <>
+            Je suis Benoit,{' '}
+            <span className="text-[color:var(--brand-blue-strong)]">
+              Tech Lead JavaScript.
+            </span>
+          </>
+        }
+        intro="Développeur full stack, l’IA intégrée à ma façon de travailler, je transforme des idées produit complexes en plateformes web qui tiennent la charge, de la base de données à l’interface. Je tiens à un code propre, une architecture saine et des produits réellement utilisés."
+        actions={
+          <ButtonGroup>
+            <ButtonLink href="/realisations">Voir mes réalisations</ButtonLink>
+            <ButtonLink
+              href="mailto:bruy.benoit@gmail.com"
+              variant="ghost"
+              icon={false}
             >
-              Je suis Benoit,{' '}
-              <span style={{ color: accent }}>Tech Lead JavaScript.</span>
-            </h1>
-
-            <p className="mt-6 max-w-xl text-base leading-7 text-base-content/70 md:text-lg md:leading-8">
-              Développeur full stack, l’IA intégrée à ma façon de travailler, je
-              transforme des idées produit complexes en plateformes web qui
-              tiennent la charge, de la base de données à l’interface. Je tiens
-              à un code propre, une architecture saine et des produits
-              réellement utilisés.
-            </p>
-
-            <div className="mt-8 flex flex-col gap-2.5 sm:flex-row sm:items-center">
-              <Link href="/realisations" className={btnBlue}>
-                Voir mes réalisations
-                <span aria-hidden="true">→</span>
-              </Link>
-              <a href="mailto:bruy.benoit@gmail.com" className={btnGhost}>
-                Me contacter
-              </a>
-            </div>
-
-            <dl className="qclay-metrics mt-12 grid max-w-md grid-cols-3 gap-x-6 border-t border-base-300 pt-6">
-              {stats.map((s) => (
-                <div
-                  key={s.label}
-                  className="qclay-metric flex flex-col-reverse justify-end"
-                >
-                  <dt className="mt-1 text-sm text-base-content/65">
-                    {s.label}
-                  </dt>
-                  <dd className="text-xl font-semibold tracking-tight">
-                    {s.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          <div className="qclay-portrait-wrap relative mx-auto flex w-full max-w-xs flex-col items-center sm:max-w-md lg:max-w-none lg:self-start">
-            <div className="qclay-orbit hidden lg:block" aria-hidden="true" />
-            <div
-              className="qclay-orbit qclay-orbit-secondary hidden lg:block"
-              aria-hidden="true"
-            />
-            <div className="qclay-portrait relative aspect-square w-full max-w-[240px] sm:max-w-[400px]">
+              Me contacter
+            </ButtonLink>
+          </ButtonGroup>
+        }
+        aside={
+          <div className="apso-card mx-auto w-full max-w-md p-3 lg:max-w-none">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[0.875rem] sm:aspect-square">
               <Image
                 src={profile}
                 alt="Portrait de Benoit Bruynbroeck"
                 fill
                 priority
-                sizes="(max-width: 640px) 320px, 400px"
-                className="rounded-full object-cover object-[center_32%]"
+                sizes="(max-width: 640px) 90vw, (max-width: 1024px) 448px, 480px"
+                className="object-cover object-[center_32%]"
               />
-
-              <div className="qclay-float-badge absolute right-0 top-4 inline-flex items-center gap-1.5 rounded-md border border-base-300 bg-base-100 px-2.5 py-1 text-[13px] font-medium text-base-content/70">
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 16 16"
-                  className="h-3 w-3"
-                  style={{ color: accent }}
-                  fill="currentColor"
-                >
-                  <path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5c0 3.2 4.05 7.92 4.22 8.12a.36.36 0 0 0 .56 0C8.45 13.92 12.5 9.2 12.5 6A4.5 4.5 0 0 0 8 1.5Zm0 6.25A1.75 1.75 0 1 1 8 4.25a1.75 1.75 0 0 1 0 3.5Z" />
-                </svg>
+              <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-lg border border-[color:var(--surface-line)] bg-[color:var(--surface-page)]/80 px-2.5 py-1 text-[13px] font-medium text-base-content/80 backdrop-blur">
+                {portraitBadge}
                 Lyon, France
               </div>
             </div>
-
-            <dl className="mt-7 flex items-center gap-3.5 rounded-2xl bg-base-200/70 px-5 py-3.5">
-              <dd
-                className="text-3xl font-bold leading-none tracking-tight"
-                style={{ color: accent }}
-              >
-                10
-                <span className="align-top text-xl">+</span>
-              </dd>
-              <dt className="text-left text-sm leading-snug text-base-content/70">
+            <dl className="flex items-center gap-3.5 px-3 pb-2 pt-4">
+              <dt className="order-2 text-left text-sm leading-snug text-base-content/65">
                 ans
                 <br />
                 d’expérience
               </dt>
+              <dd className="apso-h3 order-1 text-4xl leading-none text-[color:var(--brand-blue-strong)]">
+                10
+                <span className="align-top text-2xl">+</span>
+              </dd>
             </dl>
           </div>
-        </div>
-      </section>
+        }
+      >
+        <dl className="grid gap-3 sm:grid-cols-3">
+          {stats.map((s) => (
+            <div key={s.label} className="apso-chip flex flex-col-reverse">
+              <dt className="mt-1 text-sm text-base-content/60">{s.label}</dt>
+              <dd className="apso-h3 text-3xl">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </PageHero>
 
       {/* ──────────────────── AI-AUGMENTED WORKFLOW ──────────────────── */}
-      <section
-        aria-labelledby="ai-heading"
-        className="qclay-section qclay-scroll-reveal cv-auto py-12 lg:py-16"
-      >
-        <div className="mx-auto max-w-6xl px-6 lg:px-10">
-          <div className="qclay-ai-card relative overflow-hidden rounded-2xl bg-base-content p-8 text-white md:p-12">
-            <div className="grid gap-10 lg:grid-cols-[0.38fr_0.62fr] lg:gap-16">
-              <div>
-                <h2
-                  id="ai-heading"
-                  className="text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-[1.1] tracking-tight"
-                >
-                  L’IA fait partie de ma façon de livrer.
-                </h2>
+      <Section labelledBy="ai-heading">
+        <div className="apso-card p-7 sm:p-10 lg:p-12">
+          <div className="grid gap-10 lg:grid-cols-[0.4fr_0.6fr] lg:gap-14">
+            <div>
+              <h2 id="ai-heading" className="apso-h2">
+                L’IA fait partie de ma façon de livrer
+              </h2>
 
-                <p className="mt-5 max-w-md text-base leading-7 text-white/65">
-                  J’utilise les outils d’IA comme mon éditeur de code : en
-                  permanence. Des livraisons plus rapides, moins d’erreurs
-                  bêtes, et plus d’attention pour les décisions qui comptent.
-                </p>
+              <p className="apso-lead mt-5 max-w-md">
+                J’utilise les outils d’IA comme mon éditeur de code : en
+                permanence. Des livraisons plus rapides, moins d’erreurs bêtes,
+                et plus d’attention pour les décisions qui comptent.
+              </p>
 
-                <div className="mt-6 flex flex-wrap gap-1.5">
-                  {[
-                    'Claude Code',
-                    'Cursor',
-                    'Copilot',
-                    'OpenAI SDK',
-                    'Anthropic SDK',
-                    'MCP',
-                    'RAG',
-                    'Agents IA',
-                  ].map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-md bg-white/10 px-2 py-0.5 text-sm font-medium text-white/80"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <ol className="qclay-reveal-grid grid gap-2">
-                {aiPractices.map((p) => (
+              <ul className="mt-7 flex flex-wrap gap-2">
+                {[
+                  'Claude Code',
+                  'Cursor',
+                  'Copilot',
+                  'OpenAI SDK',
+                  'Anthropic SDK',
+                  'MCP',
+                  'RAG',
+                  'Agents IA',
+                ].map((tag) => (
                   <li
-                    key={p.title}
-                    className="qclay-ai-step rounded-lg border border-white/10 p-4"
+                    key={tag}
+                    className="rounded-lg bg-[color:var(--surface-raised)] px-2.5 py-1 text-sm font-medium text-base-content/80"
                   >
-                    <h3 className="text-base font-semibold leading-tight tracking-tight">
-                      {p.title}
-                    </h3>
-                    <p className="mt-1.5 text-base leading-7 text-white/70">
-                      {p.text}
-                    </p>
+                    {tag}
                   </li>
                 ))}
-              </ol>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ──────────────────── APPROACH / PHILOSOPHY ──────────────────── */}
-      <section
-        aria-labelledby="approach-heading"
-        className="qclay-section qclay-scroll-reveal cv-auto bg-base-200/50 py-20 lg:py-28"
-      >
-        <div className="mx-auto max-w-6xl px-6 lg:px-10">
-          <div className="grid gap-10 lg:grid-cols-[0.38fr_0.62fr] lg:gap-16">
-            <div>
-              <h2 id="approach-heading" className={heading2}>
-                Trois principes, appliqués partout.
-              </h2>
-              <p className="mt-5 max-w-md text-base leading-7 text-base-content/70">
-                J’écris du code qui a une raison d’être, je justifie mes choix
-                d’architecture et je construis des solutions faites pour durer
-                bien après leur première version.
-              </p>
+              </ul>
             </div>
 
-            <ol className="qclay-reveal-grid border-t border-base-300">
-              {principles.map((p) => (
-                <li key={p.title} className="border-b border-base-300 py-6">
-                  <h3 className="text-base font-semibold tracking-tight">
+            <ol className="grid gap-3 sm:grid-cols-2">
+              {aiPractices.map((p, index) => (
+                <li
+                  key={p.title}
+                  className="flex flex-col rounded-[0.875rem] bg-[color:var(--surface-raised)] p-5"
+                >
+                  <span className="apso-step-index" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="mt-5 text-base font-semibold leading-tight tracking-tight">
                     {p.title}
                   </h3>
-                  <p className="mt-2 text-base leading-7 text-base-content/70">
+                  <p className="mt-2 text-base leading-7 text-base-content/65">
                     {p.text}
                   </p>
                 </li>
@@ -399,182 +338,196 @@ export default function Jobs() {
             </ol>
           </div>
         </div>
-      </section>
+      </Section>
 
-      {/* ──────────────────── SKILLS ──────────────────── */}
-      <section
-        id="skills"
-        aria-labelledby="skills-heading"
-        className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28"
-      >
-        <div className="mx-auto max-w-6xl px-6 lg:px-10">
-          <div className="max-w-2xl">
-            <h2 id="skills-heading" className={heading2}>
-              De la base de données au navigateur.
+      {/* ──────────────────── APPROACH / PHILOSOPHY ──────────────────── */}
+      <Section labelledBy="approach-heading">
+        <div className="grid gap-10 lg:grid-cols-[0.42fr_0.58fr] lg:gap-16">
+          <div>
+            <h2 id="approach-heading" className="apso-h2">
+              Trois principes, appliqués partout
             </h2>
+            <p className="apso-lead mt-5 max-w-md">
+              J’écris du code qui a une raison d’être, je justifie mes choix
+              d’architecture et je construis des solutions faites pour durer
+              bien après leur première version.
+            </p>
           </div>
 
-          <div className="qclay-reveal-grid mt-10 grid divide-y divide-base-300 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
-            {skills.map((group) => (
-              <article
-                key={group.title}
-                className="flex flex-col py-8 lg:px-8 lg:first:pl-0 lg:last:pr-0"
-              >
-                <h3 className="text-lg font-semibold tracking-tight">
-                  {group.title}
-                </h3>
-                <p className="mt-2.5 text-base leading-7 text-base-content/70">
-                  {group.pitch}
-                </p>
-
-                <ul className="mt-5 space-y-1.5 border-t border-base-300 pt-4">
-                  {group.items.map((item) => (
-                    <li
-                      key={item.name}
-                      className="flex items-center justify-between text-base"
-                    >
-                      <span className="font-medium tracking-tight">
-                        {item.name}
-                      </span>
-                      <span className="text-sm tabular-nums text-base-content/60">
-                        {item.detail}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ──────────────────── EXPERIENCE ──────────────────── */}
-      <section
-        id="experience"
-        aria-labelledby="experience-heading"
-        className="qclay-section qclay-scroll-reveal cv-auto bg-base-200/50 py-20 lg:py-28"
-      >
-        <div className="mx-auto max-w-6xl px-6 lg:px-10">
-          <div className="max-w-2xl">
-            <h2 id="experience-heading" className={heading2}>
-              Les postes, projets et équipes qui m’ont formé.
-            </h2>
-          </div>
-
-          <ol className="qclay-reveal-grid mt-10 space-y-3">
-            {roles.map((role) => (
-              <li key={`${role.period}-${role.company}`}>
-                <article className="group relative grid gap-5 rounded-xl bg-base-100 p-5 md:grid-cols-[160px_1fr_minmax(0,120px)] md:items-start md:gap-7 md:p-6">
-                  <div className="flex items-center gap-3 md:flex-col md:items-start md:gap-2.5">
-                    {role.image ? (
-                      <Image
-                        src={role.image}
-                        alt={`Logo ${role.company}`}
-                        width={48}
-                        height={48}
-                        className="h-12 w-12 shrink-0 rounded-md bg-white object-cover ring-1 ring-base-content/10"
-                      />
-                    ) : (
-                      <div
-                        aria-hidden="true"
-                        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-base-200 text-sm font-semibold text-base-content/60"
-                      >
-                        {role.company.slice(0, 2).toUpperCase()}
-                      </div>
-                    )}
-                    <time className="text-sm tabular-nums text-base-content/65">
-                      {role.period}
-                    </time>
-                  </div>
-
-                  <div>
-                    <p className="text-sm font-semibold text-[color:var(--brand-blue-strong)]">
-                      {role.company}
-                    </p>
-                    <h3 className="mt-1 text-xl font-semibold tracking-tight">
-                      {role.title}
-                    </h3>
-                    <p className="mt-2.5 text-base leading-7 text-base-content/70">
-                      {role.summary}
-                    </p>
-
-                    {role.highlights.length > 0 && (
-                      <ul className="mt-4 space-y-1 text-base text-base-content/75">
-                        {role.highlights.map((h) => (
-                          <li key={h} className="flex items-start gap-2.5">
-                            <span
-                              aria-hidden="true"
-                              className="mt-2 inline-block h-1 w-1 shrink-0 rounded-full bg-base-content/30"
-                            />
-                            <span>{h}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-
-                    {role.stack.length > 0 && (
-                      <div className="mt-4 flex flex-wrap gap-1">
-                        {role.stack.map((s) => (
-                          <span
-                            key={s}
-                            className="rounded-md bg-base-200/70 px-2 py-0.5 text-sm font-medium text-base-content/70"
-                          >
-                            {s}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="flex md:justify-end">
-                    {role.href ? (
-                      <a
-                        href={role.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
-                      >
-                        Voir le site ↗
-                      </a>
-                    ) : null}
-                  </div>
-                </article>
+          <ol className="grid gap-3">
+            {principles.map((p, index) => (
+              <li key={p.title} className="apso-card flex gap-5 p-6">
+                <span className="apso-step-index shrink-0" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3 className="text-lg font-semibold tracking-tight">
+                    {p.title}
+                  </h3>
+                  <p className="mt-2 text-base leading-7 text-base-content/65">
+                    {p.text}
+                  </p>
+                </div>
               </li>
             ))}
           </ol>
         </div>
-      </section>
+      </Section>
+
+      {/* ──────────────────── SKILLS ──────────────────── */}
+      <Section id="skills" labelledBy="skills-heading">
+        <SectionHeader
+          id="skills-heading"
+          title="De la base de données au navigateur"
+        />
+
+        <div className="mt-12 grid gap-4 lg:grid-cols-3">
+          {skills.map((group) => (
+            <article key={group.title} className="apso-card flex flex-col p-7">
+              <h3 className="apso-h3 text-2xl">{group.title}</h3>
+              <p className="mt-3 text-base leading-7 text-base-content/65">
+                {group.pitch}
+              </p>
+
+              <ul className="mt-6 divide-y divide-[color:var(--surface-line)] border-t border-[color:var(--surface-line)]">
+                {group.items.map((item) => (
+                  <li
+                    key={item.name}
+                    className="flex items-center justify-between py-2.5 text-base"
+                  >
+                    <span className="font-medium tracking-tight">
+                      {item.name}
+                    </span>
+                    <span className="rounded-md bg-[color:var(--surface-raised)] px-2 py-0.5 text-sm tabular-nums text-base-content/70">
+                      {item.detail}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      {/* ──────────────────── EXPERIENCE ──────────────────── */}
+      <Section id="experience" labelledBy="experience-heading">
+        <SectionHeader
+          id="experience-heading"
+          title="Les postes, projets et équipes qui m’ont formé"
+        />
+
+        <ol className="relative mt-12 space-y-4">
+          {roles.map((role) => (
+            <li key={`${role.period}-${role.company}`}>
+              <article className="apso-card grid gap-5 p-6 sm:p-7 md:grid-cols-[170px_1fr_auto] md:items-start md:gap-8">
+                <div className="flex items-center gap-3 md:flex-col md:items-start md:gap-3">
+                  {role.image ? (
+                    <Image
+                      src={role.image}
+                      alt={`Logo ${role.company}`}
+                      width={48}
+                      height={48}
+                      className="h-12 w-12 shrink-0 rounded-xl bg-white object-cover"
+                    />
+                  ) : (
+                    <div
+                      aria-hidden="true"
+                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[color:var(--surface-raised)] text-sm font-semibold text-base-content/70"
+                    >
+                      {role.company.slice(0, 2).toUpperCase()}
+                    </div>
+                  )}
+                  <time className="text-sm tabular-nums text-base-content/60">
+                    {role.period}
+                  </time>
+                </div>
+
+                <div>
+                  <p className="text-sm font-medium text-[color:var(--brand-blue-strong)]">
+                    {role.company}
+                  </p>
+                  <h3 className="apso-h3 mt-1.5 text-2xl">{role.title}</h3>
+                  <p className="mt-3 text-base leading-7 text-base-content/65">
+                    {role.summary}
+                  </p>
+
+                  {role.highlights.length > 0 && (
+                    <ul className="mt-5 grid gap-2.5">
+                      {role.highlights.map((h) => (
+                        <li
+                          key={h}
+                          className="flex items-start gap-3 leading-7"
+                        >
+                          <span className="apso-check mt-1" aria-hidden="true">
+                            <CheckIcon size={11} weight="bold" />
+                          </span>
+                          <span className="text-base-content/80">{h}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {role.stack.length > 0 && (
+                    <ul className="mt-5 flex flex-wrap gap-1.5">
+                      {role.stack.map((s) => (
+                        <li
+                          key={s}
+                          className="rounded-md bg-[color:var(--surface-raised)] px-2 py-0.5 text-sm font-medium text-base-content/75"
+                        >
+                          {s}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+
+                {role.href ? (
+                  <div className="flex md:justify-end">
+                    <a
+                      href={role.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="interactive text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
+                    >
+                      Voir le site ↗
+                    </a>
+                  </div>
+                ) : null}
+              </article>
+            </li>
+          ))}
+        </ol>
+      </Section>
 
       {/* ──────────────────── CONTACT ──────────────────── */}
       <section
         id="contact"
         aria-labelledby="jobs-contact-heading"
-        className="qclay-section qclay-scroll-reveal cv-auto px-6 py-20 lg:px-10 lg:py-24"
+        className="surface-light mt-10 py-20 lg:py-28"
       >
-        <div className="qclay-reveal-stack mx-auto flex max-w-2xl flex-col items-center text-center">
+        <div className={`${container} flex flex-col items-center text-center`}>
           <h2
             id="jobs-contact-heading"
-            className="text-[clamp(1.875rem,3.5vw,3rem)] font-semibold leading-[1.1] tracking-tight"
+            className="apso-h2 text-[clamp(2.4rem,5vw,3.75rem)]"
           >
             Parlons-en.
           </h2>
 
-          <p className="mt-4 max-w-xl text-base leading-7 text-base-content/65">
+          <p className="mt-6 max-w-xl text-base leading-7 text-base-content/70 md:text-lg md:leading-8">
             Je reste ouvert aux projets intéressants. Que vous recrutiez,
             cadriez un projet ou vouliez simplement parler JavaScript,
             écrivez-moi.
           </p>
 
-          <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:justify-center">
-            <a href="mailto:bruy.benoit@gmail.com" className={btnBlue}>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <ButtonLink href="mailto:bruy.benoit@gmail.com">
               Me contacter
-              <span aria-hidden="true">→</span>
-            </a>
+            </ButtonLink>
             <a
               href="https://www.linkedin.com/in/benoit-bruynbroeck-a21214b4/"
               target="_blank"
               rel="noreferrer"
-              className={btnGhost}
+              className="interactive rounded-[0.625rem] border border-[color:var(--surface-line)] px-[1.125rem] py-2.5 text-[0.9375rem] font-medium text-base-content/80 hover:border-base-content/40 hover:text-base-content"
             >
               LinkedIn
             </a>
@@ -582,7 +535,7 @@ export default function Jobs() {
               href="https://github.com/Fendry02"
               target="_blank"
               rel="noreferrer"
-              className={btnGhost}
+              className="interactive rounded-[0.625rem] border border-[color:var(--surface-line)] px-[1.125rem] py-2.5 text-[0.9375rem] font-medium text-base-content/80 hover:border-base-content/40 hover:text-base-content"
             >
               GitHub
             </a>

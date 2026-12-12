@@ -1,8 +1,16 @@
-import CaseStudyImage from '@/app/components/case-study-image'
-import Link from 'next/link'
+import Image from 'next/image'
 import { notFound } from 'next/navigation'
 
+import {
+  ButtonGroup,
+  ButtonLink,
+  ContactBand,
+  Section,
+  SectionHeader,
+  PageHero,
+} from '@/app/components/apso'
 import JsonLd from '@/app/components/json-ld'
+import ProjectGrid from '@/app/components/project-grid'
 import { caseStudies, getCaseStudyBySlug } from '@/app/lib/case-studies'
 import {
   absoluteUrl,
@@ -40,10 +48,6 @@ export async function generateMetadata({ params }: PageProps) {
     },
   })
 }
-
-const sectionTitle =
-  'font-display text-[clamp(2rem,3vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.025em]'
-const bodyText = 'max-w-[68ch] text-base leading-7 text-base-content/65'
 
 export default async function CaseStudyDetailPage({ params }: PageProps) {
   const { slug } = await params
@@ -83,72 +87,121 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
     ]),
   ])
 
+  // The two projects that follow this one, wrapping around the list.
+  const index = caseStudies.findIndex(({ slug: s }) => s === caseStudy.slug)
+  const otherProjects = [1, 2].map(
+    (offset) => caseStudies[(index + offset) % caseStudies.length],
+  )
+
+  const portrait = caseStudy.portraitImage
+
   return (
-    <main className="bg-base-100 text-base-content">
+    <main className="text-base-content">
       <JsonLd data={pageJsonLd} />
 
-      <section className="qclay-hero pb-16 pt-16 lg:pb-24 lg:pt-24">
-        <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
-          <div>
-            <h1 className="text-[clamp(2.4rem,4.4vw,4rem)] font-semibold leading-[1] tracking-[-0.035em]">
-              {caseStudy.client},{' '}
-              {/* Lowercase the first letter only: product names keep their case. */}
-              {caseStudy.sector.charAt(0).toLocaleLowerCase('fr') +
-                caseStudy.sector.slice(1)}
-            </h1>
-            <p className="mt-4 text-base font-medium text-[color:var(--brand-blue-strong)]">
+      <PageHero
+        breadcrumbs={[
+          { name: 'Accueil', href: '/' },
+          { name: 'Réalisations', href: '/realisations' },
+          { name: caseStudy.client },
+        ]}
+        title={
+          <>
+            {caseStudy.client},{' '}
+            {/* Lowercase the first letter only: product names keep their case. */}
+            {caseStudy.sector.charAt(0).toLocaleLowerCase('fr') +
+              caseStudy.sector.slice(1)}
+          </>
+        }
+        intro={
+          <>
+            <span className="block text-base font-medium text-[color:var(--brand-blue-strong)]">
               {caseStudy.city}
-            </p>
-            <p className={`mt-7 ${bodyText} md:text-lg md:leading-8`}>
-              {caseStudy.scope}
-            </p>
-          </div>
-          <figure className="relative aspect-[16/10] overflow-hidden rounded-xl bg-base-200">
-            <CaseStudyImage
-              caseStudy={caseStudy}
-              priority
-              sizes="(max-width: 1024px) 100vw, 55vw"
-            />
-          </figure>
-        </div>
-      </section>
-
-      <section
-        aria-labelledby="case-study-heading"
-        className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28"
+            </span>
+            <span className="mt-3 block">{caseStudy.scope}</span>
+          </>
+        }
+        actions={
+          <ButtonGroup>
+            <ButtonLink href={caseStudy.href} external>
+              Voir le site en ligne
+            </ButtonLink>
+            {caseStudy.productPage ? (
+              <ButtonLink
+                href={caseStudy.productPage}
+                variant="ghost"
+                icon="right"
+              >
+                Découvrir la page {caseStudy.title}
+              </ButtonLink>
+            ) : null}
+          </ButtonGroup>
+        }
       >
-        <div className="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-[0.38fr_0.62fr] lg:gap-12 lg:px-10">
-          <h2 id="case-study-heading" className={sectionTitle}>
-            Le projet en bref
-          </h2>
-          <dl className="border-t border-base-300">
+        <figure className="apso-card p-2 sm:p-3">
+          <div
+            className={`apso-shot ${
+              portrait
+                ? 'flex aspect-[4/5] items-center justify-center p-6 sm:aspect-[16/9]'
+                : 'aspect-[16/10]'
+            }`}
+          >
+            {portrait ? (
+              <Image
+                src={caseStudy.image}
+                alt={caseStudy.imageAlt}
+                width={portrait.width}
+                height={portrait.height}
+                priority
+                sizes="(min-width: 640px) 300px, 55vw"
+                className="h-full w-auto rounded-[1.1rem] shadow-[0_18px_40px_rgba(15,23,42,0.18)] ring-1 ring-black/5"
+              />
+            ) : (
+              <Image
+                src={caseStudy.image}
+                alt={caseStudy.imageAlt}
+                fill
+                priority
+                sizes="(min-width: 1152px) 1048px, calc(100vw - 4.5rem)"
+                className="object-cover object-top"
+              />
+            )}
+          </div>
+        </figure>
+      </PageHero>
+
+      <Section labelledBy="case-study-heading">
+        <div className="grid gap-10 lg:grid-cols-[0.38fr_0.62fr] lg:gap-16">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <h2 id="case-study-heading" className="apso-h2">
+              Le projet en bref
+            </h2>
+          </div>
+          <dl className="grid gap-4">
             {[
               ['Le blocage', caseStudy.challenge],
               ['La réponse', caseStudy.solution],
               ['Ce que cela change', caseStudy.impact],
             ].map(([label, text]) => (
-              <div
-                key={label}
-                className="grid gap-2 border-b border-base-300 py-6 sm:grid-cols-[11rem_1fr] sm:gap-8"
-              >
-                <dt className="text-sm font-semibold text-base-content">
+              <div key={label} className="apso-card p-6 sm:p-8">
+                <dt className="text-sm font-medium text-[color:var(--brand-blue-strong)]">
                   {label}
                 </dt>
-                <dd className={`${bodyText} md:text-lg md:leading-8`}>
+                <dd className="apso-lead mt-3 max-w-[60ch] text-base-content/80 md:text-lg md:leading-8">
                   {text}
                 </dd>
               </div>
             ))}
-            <div className="grid gap-3 border-b border-base-300 py-6 sm:grid-cols-[11rem_1fr] sm:gap-8">
-              <dt className="text-sm font-semibold text-base-content">
+            <div className="apso-card p-6 sm:p-8">
+              <dt className="text-sm font-medium text-[color:var(--brand-blue-strong)]">
                 Le socle
               </dt>
-              <dd>
+              <dd className="mt-4">
                 <ul className="flex flex-wrap gap-2">
                   {caseStudy.stack.map((item) => (
                     <li
                       key={item}
-                      className="rounded-lg bg-base-200/70 px-3 py-1.5 text-sm font-medium text-base-content/75"
+                      className="apso-chip px-3 py-1.5 text-sm text-base-content/80"
                     >
                       {item}
                     </li>
@@ -157,61 +210,49 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
               </dd>
             </div>
           </dl>
+
           {caseStudy.testimonial ? (
-            <figure className="lg:col-start-2">
-              <blockquote className="font-display text-[clamp(1.375rem,2.2vw,1.75rem)] font-medium leading-snug tracking-[-0.015em] text-base-content">
+            <figure className="apso-card p-7 sm:p-10 lg:col-start-2">
+              <blockquote className="apso-h3 text-[clamp(1.375rem,2.2vw,1.75rem)] leading-snug text-base-content/90">
                 «&nbsp;{caseStudy.testimonial.quote}&nbsp;»
               </blockquote>
-              <figcaption className="mt-4 text-sm font-medium text-base-content/65">
+              <figcaption className="mt-6 border-t border-[color:var(--surface-line)] pt-5 text-sm font-medium text-base-content/65">
                 {caseStudy.testimonial.name}
               </figcaption>
             </figure>
           ) : null}
-          <div className="flex flex-wrap gap-x-6 gap-y-3 lg:col-start-2">
-            <a
-              href={caseStudy.href}
-              target="_blank"
-              rel="noreferrer"
-              className="interactive text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
-            >
-              Voir le site en ligne ↗
-            </a>
-            {caseStudy.productPage ? (
-              <Link
-                href={caseStudy.productPage}
-                className="interactive text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
-              >
-                Découvrir la page {caseStudy.title} →
-              </Link>
-            ) : null}
-          </div>
         </div>
-      </section>
+      </Section>
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto px-6 py-20 text-center lg:px-10 lg:py-24">
-        <div className="qclay-reveal-stack mx-auto max-w-2xl">
-          <h2 className={sectionTitle}>Un besoin comparable&nbsp;?</h2>
-          <p className={`mx-auto mt-5 ${bodyText}`}>
-            Découvrez l’accompagnement qui correspond à ce type de projet, ou
-            partagez directement le contexte du vôtre.
-          </p>
-          <div className="mt-8 flex flex-col justify-center gap-2.5 sm:flex-row">
-            <Link
-              href={caseStudy.relatedService}
-              className="interactive qclay-button inline-flex items-center justify-center gap-2 rounded-lg bg-[color:var(--brand-blue)] px-5 py-3 text-sm font-medium text-white hover:bg-[color:var(--brand-blue-hover)]"
-            >
+      <Section labelledBy="related-service-heading">
+        <div className="apso-card px-6 py-12 text-center sm:px-12 lg:py-16">
+          <SectionHeader
+            id="related-service-heading"
+            title={'Un besoin comparable\u00a0?'}
+            lead="Découvrez l’accompagnement qui correspond à ce type de projet, ou partagez directement le contexte du vôtre."
+            align="center"
+          />
+          <ButtonGroup className="mt-9">
+            <ButtonLink href={caseStudy.relatedService} icon="right">
               Découvrir le service associé
-              <span aria-hidden="true">→</span>
-            </Link>
-            <Link
-              href="/realisations"
-              className="interactive qclay-button inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-medium text-base-content/70 hover:bg-base-200 hover:text-base-content"
-            >
+            </ButtonLink>
+            <ButtonLink href="/realisations" variant="ghost" icon={false}>
               Voir les autres réalisations
-            </Link>
-          </div>
+            </ButtonLink>
+          </ButtonGroup>
         </div>
-      </section>
+      </Section>
+
+      <Section labelledBy="other-projects-heading" className="pt-0!">
+        <h2 id="other-projects-heading" className="apso-h2 max-w-2xl">
+          D’autres projets
+        </h2>
+        <div className="mt-12">
+          <ProjectGrid caseStudies={otherProjects} />
+        </div>
+      </Section>
+
+      <ContactBand />
     </main>
   )
 }

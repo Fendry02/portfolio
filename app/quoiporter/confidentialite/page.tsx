@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { Breadcrumbs } from '@/app/components/apso'
 import { buildPageMetadata, siteConfig } from '@/app/lib/seo'
 
 const pageTitle = 'Confidentialité — QuoiPorter'
@@ -14,30 +15,33 @@ export const metadata = buildPageMetadata({
   index: false,
 })
 
-const heading =
-  'font-display text-xl font-semibold tracking-tight text-base-content'
+const section =
+  'space-y-3 border-t border-[color:var(--surface-line)] pt-10 first:border-t-0 first:pt-0'
+const heading = 'apso-h3 text-2xl'
 const body = 'text-base leading-7 text-base-content/70'
-const link = 'font-medium text-[color:var(--brand-blue-strong)] hover:underline'
+const link =
+  'interactive font-medium text-[color:var(--brand-blue-strong)] hover:underline'
 
 export default function QuoiPorterConfidentialitePage() {
   return (
-    <main className="mx-auto max-w-3xl px-6 py-20 lg:px-10 lg:py-28">
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-base-content/65">
-        QuoiPorter
-      </p>
-      <h1 className="font-display mt-3 text-[clamp(2rem,3.2vw,3rem)] font-semibold leading-[1.1] tracking-tight">
-        Confidentialité
-      </h1>
-      <p className="mt-6 text-lg leading-8 text-base-content/75">
+    <main className="mx-auto max-w-3xl px-6 pb-24 pt-12 text-base-content lg:pb-32 lg:pt-20">
+      <Breadcrumbs
+        items={[
+          { name: 'QuoiPorter', href: '/quoiporter' },
+          { name: 'Confidentialité' },
+        ]}
+      />
+      <h1 className="apso-h1 mt-6">Confidentialité</h1>
+      <p className="apso-lead mt-6 md:text-lg md:leading-8">
         L’app n’a pas de compte, pas de serveur et rien à vendre. Voici quand
         même le détail, écrit pour être lu.
       </p>
-      <p className="mt-4 text-sm text-base-content/65">
+      <p className="mt-4 text-sm text-base-content/60">
         Dernière mise à jour&nbsp;: 15 août 2026
       </p>
 
-      <div className="mt-12 space-y-12">
-        <section className="space-y-3">
+      <div className="apso-card mt-12 space-y-10 p-6 sm:p-10">
+        <section className={section}>
           <h2 className={heading}>Ta position</h2>
           <p className={body}>
             Si tu l’autorises, QuoiPorter lit la position de ton appareil pour
@@ -62,7 +66,7 @@ export default function QuoiPorterConfidentialitePage() {
           </p>
         </section>
 
-        <section className="space-y-3">
+        <section className={section}>
           <h2 className={heading}>Ce qui reste sur ton téléphone</h2>
           <p className={body}>
             Le lieu que tu as choisi et tes préférences de garde-robe sont
@@ -71,7 +75,7 @@ export default function QuoiPorterConfidentialitePage() {
           </p>
         </section>
 
-        <section className="space-y-3">
+        <section className={section}>
           <h2 className={heading}>Ce que l’app ne fait pas</h2>
           <p className={body}>
             Aucune publicité. Aucun pistage, sous aucune forme. Aucun outil de
@@ -82,7 +86,7 @@ export default function QuoiPorterConfidentialitePage() {
           </p>
         </section>
 
-        <section className="space-y-3">
+        <section className={section}>
           <h2 className={heading}>Les enfants</h2>
           <p className={body}>
             L’app ne s’adresse pas spécifiquement aux enfants et ne collecte
@@ -90,7 +94,7 @@ export default function QuoiPorterConfidentialitePage() {
           </p>
         </section>
 
-        <section className="space-y-3">
+        <section className={section}>
           <h2 className={heading}>Tes droits</h2>
           <p className={body}>
             Comme rien n’est conservé en dehors de ton téléphone, il n’y a aucun
@@ -100,7 +104,7 @@ export default function QuoiPorterConfidentialitePage() {
           </p>
         </section>
 
-        <section className="space-y-3">
+        <section className={section}>
           <h2 className={heading}>Nous écrire</h2>
           <p className={body}>
             <a href={`mailto:${siteConfig.email}`} className={link}>
@@ -110,7 +114,7 @@ export default function QuoiPorterConfidentialitePage() {
         </section>
       </div>
 
-      <p className="mt-16 text-sm text-base-content/65">
+      <p className="mt-10 text-sm text-base-content/60">
         <Link href="/quoiporter/support" className={link}>
           Support
         </Link>

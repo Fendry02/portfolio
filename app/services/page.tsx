@@ -1,5 +1,21 @@
 import Link from 'next/link'
+import {
+  ArrowUpRightIcon,
+  DeviceMobileIcon,
+  GlobeHemisphereWestIcon,
+  GraduationCapIcon,
+  MagnifyingGlassIcon,
+  SparkleIcon,
+} from '@phosphor-icons/react/dist/ssr'
+import type { Icon } from '@phosphor-icons/react'
 
+import {
+  ButtonLink,
+  ContactBand,
+  PageHero,
+  Section,
+  SectionHeader,
+} from '@/app/components/apso'
 import JsonLd from '@/app/components/json-ld'
 import {
   absoluteUrl,
@@ -13,7 +29,7 @@ import {
 
 const pageTitle = 'Services web et automatisation à Lyon'
 const pageDescription =
-  'Développeur freelance à Lyon\u00a0: création de site web, application métier sur mesure, automatisation n8n et formation IA. Choisissez selon votre besoin.'
+  'Développeur freelance à Lyon : création de site web, application métier sur mesure, automatisation n8n et formation IA. Choisissez selon votre besoin.'
 
 export const metadata = buildPageMetadata({
   title: pageTitle,
@@ -32,6 +48,14 @@ const situations: Record<string, string> = {
     'Votre équipe veut utiliser l’IA dans son travail. Vous cherchez des ateliers pratiques, des cas d’usage adaptés et une méthode pour vérifier les résultats.',
   [serviceRoutes.itAuditLyon]:
     'Vos logiciels se sont accumulés et personne ne sait plus quelle tâche automatiser en premier. Vous voulez un diagnostic avant d’investir.',
+}
+
+const serviceIcons: Record<string, Icon> = {
+  [serviceRoutes.automationN8nLyon]: SparkleIcon,
+  [serviceRoutes.websiteCreationLyon]: GlobeHemisphereWestIcon,
+  [serviceRoutes.customAppLyon]: DeviceMobileIcon,
+  [serviceRoutes.aiTrainingLyon]: GraduationCapIcon,
+  [serviceRoutes.itAuditLyon]: MagnifyingGlassIcon,
 }
 
 const pageJsonLd = createJsonLdGraph([
@@ -62,36 +86,40 @@ const pageJsonLd = createJsonLdGraph([
 
 export default function ServicesPage() {
   return (
-    <main className="bg-base-100 text-base-content">
+    <main className="text-base-content">
       <JsonLd data={pageJsonLd} />
-      <section className="qclay-hero py-16 lg:py-24">
-        <div className="mx-auto max-w-6xl px-6 lg:px-10">
-          <h1 className="max-w-4xl text-[clamp(2.6rem,6vw,5.25rem)] font-semibold leading-[0.98] tracking-[-0.04em]">
-            Services web et automatisation à Lyon.
-          </h1>
-          <p className="mt-7 max-w-2xl text-base leading-7 text-base-content/70 md:text-lg md:leading-8">
-            Je suis Benoit Bruynbroeck, développeur web freelance à Lyon.
-            J’accompagne les PME, artisans et indépendants pour créer leur
-            présence en ligne, développer un outil métier ou connecter leurs
-            logiciels. Voici les cinq façons de travailler ensemble.
-          </p>
-        </div>
-      </section>
-      <section className="border-y border-base-300 py-16 lg:py-24">
-        <div className="mx-auto max-w-6xl px-6 lg:px-10">
-          <h2 className="font-display text-3xl font-semibold tracking-tight">
-            Quel problème voulez-vous résoudre&nbsp;?
-          </h2>
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-            {serviceOffers.map((offer) => (
+
+      <PageHero
+        breadcrumbs={[{ name: 'Accueil', href: '/' }, { name: 'Services' }]}
+        title="Services web et automatisation à Lyon."
+        intro="Je suis Benoit Bruynbroeck, développeur web freelance à Lyon. J’accompagne les PME, artisans et indépendants pour créer leur présence en ligne, développer un outil métier ou connecter leurs logiciels. Voici les cinq façons de travailler ensemble."
+      />
+
+      <Section labelledBy="services-problem-heading" className="pt-4! lg:pt-8!">
+        <SectionHeader
+          id="services-problem-heading"
+          title={<>Quel problème voulez-vous résoudre&nbsp;?</>}
+        />
+        <div className="mt-12 grid gap-4 md:grid-cols-2">
+          {serviceOffers.map((offer, index) => {
+            const ServiceIcon = serviceIcons[offer.url] ?? SparkleIcon
+            const isLastOdd =
+              index === serviceOffers.length - 1 &&
+              serviceOffers.length % 2 === 1
+            return (
               <article
                 key={offer.url}
-                className="flex flex-col rounded-xl border border-base-300 p-6 sm:p-8"
+                className={`apso-card apso-link-card flex flex-col p-7 sm:p-8 ${
+                  isLastOdd ? 'md:col-span-2' : ''
+                }`}
               >
-                <h3 className="text-2xl font-semibold tracking-tight">
+                <span className="grid size-11 place-items-center rounded-xl bg-[color:var(--brand-blue)] text-white">
+                  <ServiceIcon aria-hidden="true" size={22} />
+                </span>
+                <h3 className="apso-h3 mt-6 text-2xl">
                   <Link
                     href={offer.url}
-                    className="interactive hover:text-[color:var(--brand-blue-strong)]"
+                    className="apso-stretched interactive focus-visible:outline-none"
                   >
                     {offer.name}
                   </Link>
@@ -99,24 +127,36 @@ export default function ServicesPage() {
                 <p className="mt-4 text-base leading-7 text-base-content/70">
                   {situations[offer.url]}
                 </p>
-                <p className="mt-4 text-base leading-7 text-base-content/70">
+                <p className="mt-3 text-base leading-7 text-base-content/55">
                   {offer.description}
                 </p>
                 <Link
                   href={offer.url}
-                  className="interactive mt-auto w-fit pt-6 text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
+                  className="interactive relative z-10 mt-auto inline-flex w-fit items-center gap-1.5 pt-6 text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
                 >
-                  {offer.name} à Lyon →
+                  {offer.name} à Lyon
+                  <ArrowUpRightIcon
+                    aria-hidden="true"
+                    size={14}
+                    weight="bold"
+                  />
                 </Link>
               </article>
-            ))}
-          </div>
+            )
+          })}
         </div>
-      </section>
-      <section className="py-16 lg:py-24">
-        <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-10 lg:grid-cols-2">
-          <div>
-            <h2 className="font-display text-3xl font-semibold tracking-tight">
+      </Section>
+
+      <Section className="pt-0!">
+        <div className="grid gap-4 lg:grid-cols-2">
+          <section
+            aria-labelledby="services-combined-heading"
+            className="apso-card flex flex-col p-7 sm:p-10"
+          >
+            <h2
+              id="services-combined-heading"
+              className="apso-h2 text-[clamp(1.75rem,3vw,2.375rem)]"
+            >
               Un projet qui touche plusieurs services&nbsp;?
             </h2>
             <p className="mt-5 text-base leading-7 text-base-content/70">
@@ -126,15 +166,18 @@ export default function ServicesPage() {
               première étape réalisable. Je travaille depuis Lyon, avec des
               échanges à distance selon le projet.
             </p>
-            <Link
-              href="/#contact"
-              className="interactive mt-6 inline-flex rounded-lg bg-[color:var(--brand-blue)] px-5 py-3 text-sm font-medium text-white"
+            <div className="mt-auto pt-8">
+              <ButtonLink href="/#contact">Discuter de mon projet</ButtonLink>
+            </div>
+          </section>
+          <section
+            aria-labelledby="services-decision-heading"
+            className="apso-card flex flex-col p-7 sm:p-10"
+          >
+            <h2
+              id="services-decision-heading"
+              className="apso-h2 text-[clamp(1.75rem,3vw,2.375rem)]"
             >
-              Discuter de mon projet
-            </Link>
-          </div>
-          <div className="border-t border-base-300 pt-10 lg:border-t-0 lg:pt-0">
-            <h2 className="font-display text-3xl font-semibold tracking-tight">
               Préparer votre décision
             </h2>
             <p className="mt-5 text-base leading-7 text-base-content/70">
@@ -142,20 +185,22 @@ export default function ServicesPage() {
               détaillent les questions à poser avant de choisir une solution ou
               de demander un devis.
             </p>
-            <div className="mt-6 flex flex-wrap gap-6 text-sm font-medium text-[color:var(--brand-blue-strong)]">
+            <div className="mt-auto grid gap-3 pt-8 text-sm font-medium text-[color:var(--brand-blue-strong)]">
               <Link
                 href="/realisations"
-                className="interactive hover:underline"
+                className="interactive w-fit hover:underline"
               >
                 Voir les réalisations web et applications →
               </Link>
-              <Link href="/blog" className="interactive hover:underline">
+              <Link href="/blog" className="interactive w-fit hover:underline">
                 Lire les guides web et n8n →
               </Link>
             </div>
-          </div>
+          </section>
         </div>
-      </section>
+      </Section>
+
+      <ContactBand />
     </main>
   )
 }

@@ -1,13 +1,24 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/ssr'
 
 import electreauCapture from '@/public/works/electreau-capture.webp'
 import petitNidCapture from '@/public/works/petitnid-capture.webp'
 import vikoCapture from '@/public/works/chezviko-capture.webp'
+import {
+  ButtonGroup,
+  ButtonLink,
+  CheckList,
+  ContactBand,
+  FaqSection,
+  PageHero,
+  Section,
+  SectionHeader,
+  StepCards,
+} from '@/app/components/apso'
 import JsonLd from '@/app/components/json-ld'
 import {
   RelatedServiceLinks,
-  ServiceBreadcrumbs,
   ServiceResources,
 } from '@/app/components/service-navigation'
 import {
@@ -102,6 +113,33 @@ const examples = [
   },
 ]
 
+const audiences = [
+  {
+    title: 'Cabinets, professions libérales et indépendants',
+    text: 'Rassurer avant un premier rendez-vous, avec une offre claire, des preuves visibles et un contact simple.',
+  },
+  {
+    title: 'Artisans et entreprises locales',
+    text: 'Être trouvé sur votre zone d’intervention et déclencher des demandes de devis plus qualifiées.',
+  },
+  {
+    title: 'Restaurants, lieux et activités de proximité',
+    text: 'Donner envie dès les premières secondes et rendre les infos pratiques immédiates.',
+  },
+  {
+    title: 'PME qui veulent clarifier une offre ou un service',
+    text: 'Clarifier votre proposition pour appuyer la prospection et faciliter les premiers échanges commerciaux.',
+  },
+]
+
+const caseStudyLinks = [
+  {
+    href: '/realisations/electreau-lyon',
+    label: 'Étude de cas Electreau Lyon',
+  },
+  { href: '/realisations/chez-viko', label: 'Étude de cas Chez Viko' },
+]
+
 export const metadata = buildPageMetadata({
   title: pageTitle,
   description: pageDescription,
@@ -127,44 +165,29 @@ const pageJsonLd = createJsonLdGraph([
   ]),
 ])
 
-const sectionTitle =
-  'text-[clamp(2rem,3vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.025em]'
-const bodyText = 'max-w-[68ch] text-base leading-7 text-base-content/65'
-const btnBlue =
-  'interactive qclay-button inline-flex items-center justify-center gap-2 rounded-lg bg-[color:var(--brand-blue)] px-5 py-3 text-sm font-medium text-white hover:bg-[color:var(--brand-blue-hover)]'
-const btnGhost =
-  'interactive qclay-button inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-medium text-base-content/70 hover:bg-base-200 hover:text-base-content'
-
 export default function WebsiteCreationLyonPage() {
   return (
-    <main className="bg-base-100 text-base-content">
+    <main className="text-base-content">
       <JsonLd data={pageJsonLd} />
-      <ServiceBreadcrumbs title={pageTitle} />
 
-      <section className="qclay-hero relative overflow-hidden">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 pb-16 pt-8 sm:gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:px-10 lg:pb-28 lg:pt-16">
-          <div className="qclay-reveal-stack qclay-reveal-stack--hero flex flex-col justify-center">
-            <h1 className="text-[clamp(2.25rem,6vw,4.25rem)] font-semibold leading-[1.05] tracking-tight">
-              Création de site web à Lyon.
-            </h1>
-            <p className={`mt-6 ${bodyText} md:text-lg md:leading-8`}>
-              Je suis Benoit Bruynbroeck, développeur web freelance à Lyon. Je
-              conçois des sites professionnels pour les indépendants, artisans,
-              cabinets et PME qui veulent une présence en ligne claire, rapide
-              et orientée prise de contact.
-            </p>
-            <div className="mt-8 flex flex-col gap-2.5 sm:flex-row">
-              <Link href="/#contact" className={btnBlue}>
-                Discuter de mon projet
-                <span aria-hidden="true">→</span>
-              </Link>
-              <Link href="/services" className={btnGhost}>
-                Voir les offres
-              </Link>
-            </div>
-          </div>
-
-          <div className="qclay-reveal-stack grid gap-3 sm:grid-cols-2">
+      <PageHero
+        breadcrumbs={[
+          { name: 'Accueil', href: '/' },
+          { name: 'Services', href: '/services' },
+          { name: pageTitle },
+        ]}
+        title="Création de site web à Lyon."
+        intro="Je suis Benoit Bruynbroeck, développeur web freelance à Lyon. Je conçois des sites professionnels pour les indépendants, artisans, cabinets et PME qui veulent une présence en ligne claire, rapide et orientée prise de contact."
+        actions={
+          <ButtonGroup>
+            <ButtonLink href="/#contact">Discuter de mon projet</ButtonLink>
+            <ButtonLink href="/services" variant="ghost" icon="right">
+              Voir les offres
+            </ButtonLink>
+          </ButtonGroup>
+        }
+        aside={
+          <div className="grid gap-3 sm:grid-cols-2">
             {examples.map((example, index) => (
               <a
                 key={example.name}
@@ -172,11 +195,11 @@ export default function WebsiteCreationLyonPage() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`Visiter le site ${example.name}`}
-                className={`interactive qclay-card qclay-tilt group cursor-pointer overflow-hidden rounded-xl border border-base-300 bg-base-100 focus:outline-none focus:ring-2 focus:ring-[color:var(--brand-blue)] ${
+                className={`apso-card apso-project apso-link-card interactive group flex flex-col p-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--brand-blue-strong)] ${
                   index === 0 ? 'sm:col-span-2' : ''
                 }`}
               >
-                <div className="relative aspect-[16/9] overflow-hidden bg-base-200">
+                <div className="apso-shot aspect-[16/9]">
                   <Image
                     src={example.image}
                     alt={`${example.name} - exemple de projet web`}
@@ -186,80 +209,56 @@ export default function WebsiteCreationLyonPage() {
                         ? '(max-width: 1024px) 100vw, 560px'
                         : '(max-width: 1024px) 50vw, 280px'
                     }
-                    className="object-cover object-top transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.02]"
+                    className="object-cover object-top"
                     priority={index === 0}
                   />
                 </div>
-                <div className="p-4">
+                <div className="flex flex-1 flex-col px-2 pb-2 pt-4">
                   <p className="text-sm font-medium text-[color:var(--brand-blue-strong)]">
                     {example.type}
                   </p>
                   <h2 className="mt-1 text-lg font-semibold tracking-tight">
                     {example.name}
                   </h2>
-                  <p className="mt-2 text-base leading-7 text-base-content/70">
+                  <p className="mt-2 text-sm leading-6 text-base-content/65">
                     {example.text}
                   </p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[color:var(--brand-blue-strong)]">
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-medium text-[color:var(--brand-blue-strong)]">
                     Visiter le site
-                    <span aria-hidden="true">→</span>
+                    <ArrowUpRightIcon
+                      aria-hidden="true"
+                      size={14}
+                      weight="bold"
+                    />
                   </span>
                 </div>
               </a>
             ))}
           </div>
-        </div>
-      </section>
+        }
+      />
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
-        <div className="mx-auto max-w-6xl px-6 lg:px-10">
-          <h2 className={`max-w-2xl ${sectionTitle}`}>
-            Des sites livrés à Lyon.
+      <Section labelledBy="website-problem-heading">
+        <div className="grid gap-10 lg:grid-cols-[0.42fr_0.58fr] lg:gap-16">
+          <h2 id="website-problem-heading" className="apso-h2">
+            Un site doit donner envie d’appeler
           </h2>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Link
-              href="/realisations/electreau-lyon"
-              className="interactive text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
-            >
-              Étude de cas Electreau Lyon →
-            </Link>
-            <Link
-              href="/realisations/chez-viko"
-              className="interactive text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
-            >
-              Étude de cas Chez Viko →
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <RelatedServiceLinks servicePath={pagePath} />
-      <ServiceResources servicePath={pagePath} />
-
-      <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
-        <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-12 lg:grid-cols-[0.38fr_0.62fr]">
-          <div>
-            <h2 className={sectionTitle}>
-              Un site doit donner envie d’appeler.
-            </h2>
-          </div>
-
           <div className="space-y-6">
-            <p className={bodyText}>
+            <p className="apso-lead">
               Beaucoup de sites vitrines donnent une impression correcte, mais
               ne répondent pas aux questions qui bloquent une prise de
               contact&nbsp;: est-ce que cette personne comprend mon besoin,
               est-ce que son offre est claire, est-ce que je peux lui faire
               confiance, et quelle est la prochaine étape&nbsp;?
             </p>
-            <p className={bodyText}>
+            <p className="apso-lead">
               Mon travail consiste à relier le fond et la technique. Le contenu
               doit parler à vos clients, la navigation doit être évidente, et le
               socle technique doit aider le référencement au lieu de le
               freiner&nbsp;: pages rapides, structure propre, balises
               cohérentes, responsive et données structurées.
             </p>
-            <p className={bodyText}>
+            <p className="apso-lead">
               Pour une activité lyonnaise, le référencement local commence par
               une page qui explique précisément ce que vous proposez, à qui vous
               vous adressez et pourquoi vous êtes un choix crédible. Le site
@@ -268,125 +267,87 @@ export default function WebsiteCreationLyonPage() {
             </p>
           </div>
         </div>
-      </section>
+      </Section>
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto bg-base-200/50 py-20 lg:py-28">
-        <div className="mx-auto max-w-6xl px-6 lg:px-10">
-          <div className="max-w-2xl">
-            <h2 className={`${sectionTitle}`}>Ce qui est inclus.</h2>
-          </div>
-
-          <ul className="qclay-reveal-grid mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {deliverables.map((item) => (
-              <li
-                key={item}
-                className="rounded-xl bg-base-200/70 p-5 text-base font-medium leading-7 text-base-content/80"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
+      <Section labelledBy="website-deliverables-heading">
+        <div className="apso-card px-6 py-12 sm:px-12 lg:py-16">
+          <SectionHeader
+            id="website-deliverables-heading"
+            title="Ce qui est inclus"
+            align="center"
+          />
+          <CheckList
+            items={deliverables}
+            columns={2}
+            className="mx-auto mt-10 max-w-3xl"
+          />
         </div>
-      </section>
+      </Section>
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
-        <div className="mx-auto max-w-6xl px-6 lg:px-10">
-          <div className="max-w-2xl">
-            <h2 className={sectionTitle}>Du cadrage à la mise en ligne.</h2>
-          </div>
+      <Section labelledBy="website-steps-heading">
+        <SectionHeader
+          id="website-steps-heading"
+          title="Du cadrage à la mise en ligne"
+        />
+        <div className="mt-12">
+          <StepCards steps={processSteps} />
+        </div>
+      </Section>
 
-          <ol className="qclay-reveal-grid mt-10 grid gap-4 sm:grid-cols-2">
-            {processSteps.map((step) => (
-              <li key={step.title} className="rounded-xl bg-base-200/70 p-5">
+      <Section labelledBy="website-audience-heading">
+        <div className="grid gap-10 lg:grid-cols-[0.42fr_0.58fr] lg:gap-16">
+          <h2 id="website-audience-heading" className="apso-h2">
+            Pour qui c’est fait
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {audiences.map((audience) => (
+              <article key={audience.title} className="apso-card p-6">
                 <h3 className="text-lg font-semibold tracking-tight">
-                  {step.title}
+                  {audience.title}
                 </h3>
-                <p className="mt-2 text-base leading-7 text-base-content/70">
-                  {step.text}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
-        <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-12 lg:grid-cols-[0.38fr_0.62fr]">
-          <div>
-            <h2 className={sectionTitle}>Pour qui c’est fait.</h2>
-          </div>
-
-          <div className="qclay-reveal-grid grid gap-4 sm:grid-cols-2">
-            {[
-              {
-                title: 'Cabinets, professions libérales et indépendants',
-                text: 'Rassurer avant un premier rendez-vous, avec une offre claire, des preuves visibles et un contact simple.',
-              },
-              {
-                title: 'Artisans et entreprises locales',
-                text: 'Être trouvé sur votre zone d’intervention et déclencher des demandes de devis plus qualifiées.',
-              },
-              {
-                title: 'Restaurants, lieux et activités de proximité',
-                text: 'Donner envie dès les premières secondes et rendre les infos pratiques immédiates.',
-              },
-              {
-                title: 'PME qui veulent clarifier une offre ou un service',
-                text: 'Clarifier votre proposition pour appuyer la prospection et faciliter les premiers échanges commerciaux.',
-              },
-            ].map((item) => (
-              <div key={item.title} className="rounded-xl bg-base-200/70 p-5">
-                <p className="text-base font-semibold tracking-tight">
-                  {item.title}
-                </p>
-                <p className="mt-2 text-base leading-7 text-base-content/70">
-                  {item.text}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="qclay-section qclay-scroll-reveal cv-auto py-20 lg:py-28">
-        <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-12 lg:grid-cols-[0.38fr_0.62fr]">
-          <div>
-            <h2 className={sectionTitle}>
-              Les points à clarifier avant de lancer un site.
-            </h2>
-          </div>
-
-          <div className="qclay-reveal-grid divide-y divide-base-300 border-y border-base-300">
-            {faqItems.map((item) => (
-              <article key={item.question} className="py-6">
-                <h3 className="text-lg font-semibold tracking-tight">
-                  {item.question}
-                </h3>
-                <p className="mt-3 max-w-[68ch] text-base leading-7 text-base-content/70">
-                  {item.answer}
+                <p className="mt-2 leading-7 text-base-content/65">
+                  {audience.text}
                 </p>
               </article>
             ))}
           </div>
         </div>
-      </section>
+      </Section>
 
-      <section className="qclay-section qclay-scroll-reveal cv-auto px-6 py-20 text-center lg:px-10 lg:py-24">
-        <div className="qclay-reveal-stack mx-auto max-w-2xl">
-          <h2 className={sectionTitle}>Parlons de votre site.</h2>
-          <p className={`mx-auto mt-5 ${bodyText}`}>
-            Envoyez-moi quelques lignes sur votre activité, vos clients et ce
-            que le site doit changer pour vous. Je vous réponds sous 24 h
-            ouvrées avec une première lecture concrète.
-          </p>
-          <div className="mt-8 flex flex-col justify-center gap-2.5 sm:flex-row">
-            <Link href="/#contact" className={btnBlue}>
-              Discuter de mon projet
-              <span aria-hidden="true">→</span>
-            </Link>
-          </div>
+      <Section labelledBy="website-cases-heading">
+        <div className="apso-card flex flex-col justify-between gap-8 p-7 sm:p-10 lg:flex-row lg:items-center">
+          <h2 id="website-cases-heading" className="apso-h2 max-w-xl">
+            Des sites livrés à Lyon
+          </h2>
+          <ul className="grid gap-3 sm:grid-cols-2 lg:min-w-[28rem]">
+            {caseStudyLinks.map((caseStudy) => (
+              <li key={caseStudy.href}>
+                <Link
+                  href={caseStudy.href}
+                  className="apso-chip interactive flex items-center justify-between gap-3 text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
+                >
+                  {caseStudy.label}
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-      </section>
+      </Section>
+
+      <RelatedServiceLinks servicePath={pagePath} />
+      <ServiceResources servicePath={pagePath} />
+
+      <FaqSection
+        items={faqItems}
+        title="Les points à clarifier avant de lancer un site"
+        id="website-faq-heading"
+      />
+
+      <ContactBand
+        title="Parlons de votre site."
+        text="Envoyez-moi quelques lignes sur votre activité, vos clients et ce que le site doit changer pour vous. Je vous réponds sous 24 h ouvrées avec une première lecture concrète."
+      />
     </main>
   )
 }

@@ -29,7 +29,10 @@ function revealHeadings() {
     .filter(
       (heading) =>
         !heading.closest('[data-qclay-scroll-story], .prose') &&
-        !heading.querySelector('.qclay-words'),
+        !heading.querySelector('.qclay-words') &&
+        // Splitting into lines moves a link's text out of the <a>, leaving
+        // an empty link: card titles that carry the link are left alone.
+        !heading.querySelector('a'),
     )
     .forEach((heading) => {
       const next = heading.nextElementSibling
