@@ -122,8 +122,7 @@ const serviceResources: Partial<
     },
     {
       href: '/blog/prix-automatisation-n8n',
-      title:
-        'Prix de n8n\u00a0: abonnement, hébergement et coût d’une automatisation',
+      title: 'Prix de n8n\u00a0: abonnement, serveur et coût d’automatisation',
       description:
         'Les tarifs des offres n8n, puis le cadrage, les intégrations, l’hébergement et la maintenance.',
     },

@@ -40,7 +40,7 @@ const testimonials: Testimonial[] = [
     company: 'Electreau Lyon',
     logo: electreauLogo,
     logoAlt: 'Logo Electreau Lyon',
-    siteHref: 'https://www.electreau-lyon.fr/',
+    siteHref: 'https://electreau-lyon.fr/',
     siteLabel: 'electreau-lyon.fr',
   },
   {

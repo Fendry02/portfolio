@@ -332,7 +332,7 @@ const newGuides = [
   },
   {
     slug: 'prix-automatisation-n8n',
-    title: 'Prix de n8n : abonnement, hébergement et coût d’une automatisation',
+    title: 'Prix de n8n : abonnement, serveur et coût d’automatisation',
     descriptionIncludes: 'Combien coûte n8n',
     h1Includes: 'Prix de n8n',
     contentIncludes: [

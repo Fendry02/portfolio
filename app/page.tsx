@@ -145,7 +145,7 @@ const trustLogos: TrustEntry[] = [
     name: 'Electreau Lyon',
     src: electreau,
     contain: true,
-    href: 'https://www.electreau-lyon.fr/',
+    href: 'https://electreau-lyon.fr/',
     proof: 'Site local pensé pour les demandes qualifiées',
   },
   {

@@ -71,7 +71,7 @@ export const caseStudies = [
     image: '/works/electreau-capture.webp',
     imageAlt:
       "Capture du site Electreau Lyon présentant les services d'un artisan local",
-    href: 'https://www.electreau-lyon.fr/',
+    href: 'https://electreau-lyon.fr/',
     relatedService: '/services/creation-site-web-lyon',
     publishedAt: '2026-08-11',
   },

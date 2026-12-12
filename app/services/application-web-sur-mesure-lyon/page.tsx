@@ -8,7 +8,7 @@ import { buildPageMetadata, serviceRoutes } from '@/app/lib/seo'
 const pagePath = serviceRoutes.customAppLyon
 const pageTitle = 'Application web et mobile sur mesure à Lyon'
 const pageDescription =
-  'Application web et mobile sur mesure à Lyon pour simplifier un processus métier, réunir vos données et donner à vos équipes un outil adapté, au bureau comme sur le terrain.'
+  'Application web et mobile sur mesure à Lyon pour simplifier un processus métier, réunir vos données et équiper vos équipes, au bureau comme sur le terrain.'
 
 export const metadata = buildPageMetadata({
   title: pageTitle,

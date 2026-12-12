@@ -91,7 +91,7 @@ const examples = [
     type: 'Présence web locale',
     text: 'Un site pensé pour présenter une activité locale avec des informations claires et faciles à parcourir.',
     image: electreauCapture,
-    href: 'https://www.electreau-lyon.fr/',
+    href: 'https://electreau-lyon.fr/',
   },
   {
     name: 'Petit Nid',
