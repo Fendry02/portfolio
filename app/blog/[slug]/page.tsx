@@ -130,7 +130,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           </p>
           <Link
             href={post.servicePath}
-            className="interactive qclay-button mt-6 inline-flex items-center gap-2 rounded-lg bg-[color:var(--brand-blue)] px-5 py-3 text-sm font-medium text-white hover:bg-[color:var(--brand-blue-strong)]"
+            className="interactive qclay-button mt-6 inline-flex items-center gap-2 rounded-lg bg-[color:var(--brand-blue)] px-5 py-3 text-sm font-medium text-white hover:bg-[color:var(--brand-blue-hover)]"
           >
             <span>
               {

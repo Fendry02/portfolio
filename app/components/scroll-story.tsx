@@ -49,7 +49,7 @@ export default function ScrollStory() {
             </p>
             <a
               href="#contact"
-              className="interactive mt-8 inline-flex items-center gap-2 rounded-lg bg-[color:var(--brand-blue)] px-5 py-3 text-sm font-medium text-white hover:bg-[color:var(--brand-blue-strong)]"
+              className="interactive mt-8 inline-flex items-center gap-2 rounded-lg bg-[color:var(--brand-blue)] px-5 py-3 text-sm font-medium text-white hover:bg-[color:var(--brand-blue-hover)]"
             >
               Discuter de mon projet
               <span aria-hidden="true">→</span>

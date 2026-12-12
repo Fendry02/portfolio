@@ -1,0 +1,396 @@
+/* ─── Dark studio theme: floating nav, spotlight hero, rounded cards ─── */
+
+.apso-h1,
+.apso-h2,
+.apso-h3 {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+  color: var(--color-base-content);
+}
+
+.apso-h1 {
+  font-size: clamp(2.6rem, 6.2vw, 4.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+
+.apso-h2 {
+  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.apso-h3 {
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.apso-lead {
+  color: color-mix(in oklch, var(--color-base-content) 68%, transparent);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+/* ─── Header ─── */
+
+.apso-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 0.75rem 1rem 0;
+}
+
+.apso-header-shell {
+  border: 1px solid var(--surface-line);
+  border-radius: 1.125rem;
+  background: color-mix(in oklch, var(--surface-page) 72%, transparent);
+  padding: 0.3125rem;
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+.apso-nav-box {
+  border: 1px solid var(--surface-line);
+  border-radius: 0.875rem;
+  background: var(--surface-card);
+}
+
+.apso-nav-link {
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  color: color-mix(in oklch, var(--color-base-content) 72%, transparent);
+  font-size: 0.9375rem;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease;
+}
+
+.apso-nav-link:hover {
+  color: var(--color-base-content);
+  background: oklch(100% 0 0 / 0.05);
+}
+
+.apso-nav-link[aria-current='page'] {
+  color: var(--brand-blue-strong);
+}
+
+/* ─── Buttons ─── */
+
+.apso-btn-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--surface-line);
+  border-radius: 0.875rem;
+  background: var(--surface-card);
+  padding: 0.5rem;
+}
+
+.apso-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  border-radius: 0.625rem;
+  padding: 0.375rem 0.375rem 0.375rem 1.125rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: white;
+  background: var(--brand-blue);
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.apso-btn:hover {
+  background: var(--brand-blue-hover);
+}
+
+.apso-btn:active {
+  transform: scale(0.98);
+}
+
+.apso-btn-icon {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 0.4375rem;
+  background: oklch(0% 0 0 / 0.22);
+  transition: transform 180ms ease;
+}
+
+.apso-btn:hover .apso-btn-icon {
+  transform: translate(2px, -2px);
+}
+
+.apso-btn--ghost {
+  color: var(--color-base-content);
+  background: var(--surface-raised);
+}
+
+.apso-btn--ghost:hover {
+  background: oklch(30% 0.01 265);
+}
+
+.apso-btn--ghost .apso-btn-icon {
+  background: oklch(100% 0 0 / 0.08);
+}
+
+.apso-btn--ghost:hover .apso-btn-icon {
+  transform: translateY(2px);
+}
+
+.apso-btn--light {
+  color: oklch(19% 0.01 265);
+  background: white;
+  padding: 0.625rem 1.125rem;
+}
+
+.apso-btn--light:hover {
+  background: oklch(92% 0.01 265);
+}
+
+/* ─── Hero spotlight ─── */
+
+.apso-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.apso-hero::before {
+  position: absolute;
+  z-index: -1;
+  top: -6rem;
+  left: 50%;
+  width: min(64rem, 140vw);
+  height: 40rem;
+  content: '';
+  transform: translateX(-50%);
+  background:
+    radial-gradient(
+      ellipse 38% 46% at 50% 18%,
+      color-mix(in oklch, var(--brand-blue-glow) 70%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 60% 70% at 50% 0%,
+      color-mix(in oklch, var(--brand-blue) 32%, transparent),
+      transparent 72%
+    );
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+/* The lamp: a thin bright bar the light seems to fall from. */
+.apso-hero-lamp {
+  position: absolute;
+  z-index: -1;
+  top: 5.5rem;
+  left: 50%;
+  width: min(15rem, 50vw);
+  height: 0.5rem;
+  border-radius: 999px;
+  transform: translateX(-50%);
+  background: color-mix(in oklch, var(--brand-blue-glow) 55%, white);
+  box-shadow:
+    0 0 24px 6px color-mix(in oklch, var(--brand-blue-glow) 70%, transparent),
+    0 0 90px 30px color-mix(in oklch, var(--brand-blue) 40%, transparent);
+}
+
+.apso-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--surface-line);
+  border-radius: 999px;
+  background: var(--surface-card);
+  padding: 0.375rem 0.875rem 0.375rem 0.4375rem;
+  font-size: 0.875rem;
+  color: color-mix(in oklch, var(--color-base-content) 82%, transparent);
+}
+
+.apso-check {
+  display: grid;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 999px;
+  color: white;
+  background: var(--brand-blue);
+}
+
+/* ─── Cards ─── */
+
+.apso-card {
+  border: 1px solid var(--surface-line);
+  border-radius: 1.25rem;
+  background: var(--surface-card);
+}
+
+.apso-chip {
+  border-radius: 0.75rem;
+  background: var(--surface-raised);
+  padding: 0.75rem 1rem;
+}
+
+.apso-shot {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.875rem;
+  background: oklch(94% 0.006 255);
+}
+
+.apso-shot img {
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.apso-project:hover .apso-shot img {
+  transform: scale(1.025);
+}
+
+/* ─── Logo strip ─── */
+
+.apso-marquee {
+  display: flex;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+.apso-marquee-track {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.75rem;
+  padding-right: 0.75rem;
+  animation: apso-marquee 42s linear infinite;
+}
+
+.apso-marquee:hover .apso-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes apso-marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apso-marquee {
+    mask-image: none;
+  }
+
+  .apso-marquee-track {
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: none;
+  }
+
+  .apso-marquee-track[aria-hidden='true'] {
+    display: none;
+  }
+}
+
+/* ─── FAQ ─── */
+
+.apso-faq {
+  border: 1px solid var(--surface-line);
+  border-radius: 0.875rem;
+  background: var(--surface-card);
+}
+
+.apso-faq summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  font-weight: 500;
+  list-style: none;
+}
+
+.apso-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.apso-faq-icon {
+  position: relative;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border-radius: 0.4375rem;
+  background: var(--brand-blue);
+}
+
+.apso-faq-icon::before,
+.apso-faq-icon::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.75rem;
+  height: 1.5px;
+  content: '';
+  border-radius: 2px;
+  background: white;
+  transform: translate(-50%, -50%);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.apso-faq-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.apso-faq[open] .apso-faq-icon::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.apso-faq-answer {
+  padding: 0 1.25rem 1.25rem 4.25rem;
+  color: color-mix(in oklch, var(--color-base-content) 70%, transparent);
+  line-height: 1.7;
+}
+
+/* ─── Footer ─── */
+
+.apso-footer-link {
+  display: block;
+  border: 1px solid var(--surface-line);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: color-mix(in oklch, var(--color-base-content) 78%, transparent);
+  transition:
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+.apso-footer-link:hover {
+  color: var(--color-base-content);
+  border-color: color-mix(in oklch, var(--brand-blue-strong) 60%, transparent);
+}
+
+.apso-social {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 0.5rem;
+  background: var(--surface-raised);
+  transition: background-color 160ms ease;
+}
+
+.apso-social:hover {
+  background: var(--brand-blue);
+}
+
+.apso-social img {
+  filter: invert(1);
+}

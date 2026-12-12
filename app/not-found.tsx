@@ -34,7 +34,7 @@ export default function NotFound() {
       <div className="mt-9 flex flex-col gap-2.5 sm:flex-row">
         <Link
           href="/"
-          className="interactive qclay-button inline-flex items-center justify-center gap-2 rounded-lg bg-[color:var(--brand-blue)] px-5 py-3 text-sm font-medium text-white hover:bg-[color:var(--brand-blue-strong)]"
+          className="interactive qclay-button inline-flex items-center justify-center gap-2 rounded-lg bg-[color:var(--brand-blue)] px-5 py-3 text-sm font-medium text-white hover:bg-[color:var(--brand-blue-hover)]"
         >
           Retour à l’accueil
         </Link>

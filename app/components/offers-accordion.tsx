@@ -150,7 +150,7 @@ export default function OffersAccordion({ offers }: { offers: Offer[] }) {
                   <div className="mt-7 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
                     <a
                       href="#contact"
-                      className="interactive qclay-button inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-[color:var(--brand-blue)] px-5 py-3 text-sm font-medium text-white hover:bg-[color:var(--brand-blue-strong)]"
+                      className="interactive qclay-button inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-[color:var(--brand-blue)] px-5 py-3 text-sm font-medium text-white hover:bg-[color:var(--brand-blue-hover)]"
                     >
                       Discuter de mon projet
                       <ArrowRight aria-hidden="true" size={16} weight="bold" />

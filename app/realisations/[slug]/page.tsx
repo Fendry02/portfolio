@@ -198,7 +198,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
           <div className="mt-8 flex flex-col justify-center gap-2.5 sm:flex-row">
             <Link
               href={caseStudy.relatedService}
-              className="interactive qclay-button inline-flex items-center justify-center gap-2 rounded-lg bg-[color:var(--brand-blue)] px-5 py-3 text-sm font-medium text-white hover:bg-[color:var(--brand-blue-strong)]"
+              className="interactive qclay-button inline-flex items-center justify-center gap-2 rounded-lg bg-[color:var(--brand-blue)] px-5 py-3 text-sm font-medium text-white hover:bg-[color:var(--brand-blue-hover)]"
             >
               Découvrir le service associé
               <span aria-hidden="true">→</span>

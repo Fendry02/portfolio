@@ -219,10 +219,14 @@
   background:
     radial-gradient(
       circle at var(--spot-x, 78%) var(--spot-y, 16%),
-      oklch(54.6% 0.245 262.881 / 0.1),
-      transparent 26rem
+      oklch(54.6% 0.245 262.881 / 0.22),
+      transparent 30rem
     ),
-    linear-gradient(120deg, oklch(96.8% 0.007 247.896 / 0.6), transparent 48%);
+    radial-gradient(
+      ellipse 50% 60% at 20% 0%,
+      oklch(54.6% 0.245 262.881 / 0.12),
+      transparent 70%
+    );
 }
 
 .qclay-hero::after {
@@ -2308,7 +2312,7 @@ fieldset[aria-invalid='true'] .qclay-choice-pill {
   padding: 0.5rem 0.875rem;
   border: 1px solid oklch(20.8% 0.042 265.755 / 0.1);
   border-radius: 0.75rem;
-  background: oklch(100% 0 0 / 0.7);
+  background: var(--surface-raised);
   font-size: 0.875rem;
   color: color-mix(in oklch, var(--color-base-content) 72%, transparent);
   cursor: pointer;

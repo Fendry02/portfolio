@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 import BrandLogo from './brand-logo'
 
@@ -30,19 +30,6 @@ const navItems: NavItem[] = [
 export default function Header() {
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
-  const [isScrolled, setIsScrolled] = useState(false)
-
-  useEffect(() => {
-    const updateHeaderState = () => {
-      setIsScrolled(window.scrollY > 8)
-    }
-
-    updateHeaderState()
-    window.addEventListener('scroll', updateHeaderState, { passive: true })
-
-    return () => window.removeEventListener('scroll', updateHeaderState)
-  }, [])
-
   const activeKey =
     pathname === '/'
       ? 'home'
@@ -57,29 +44,36 @@ export default function Header() {
               : undefined
 
   return (
-    <header className={`qclay-site-header ${isScrolled ? 'is-scrolled' : ''}`}>
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 lg:px-10">
-        <BrandLogo />
+    <header className="apso-header">
+      <div className="apso-header-shell mx-auto flex max-w-6xl items-stretch gap-1.5">
+        <div className="apso-nav-box flex items-center px-3">
+          <BrandLogo size="sm" />
+        </div>
 
         <nav
           aria-label="Navigation principale"
-          className="hidden items-center gap-1 lg:flex"
+          className="apso-nav-box hidden flex-1 items-center gap-1 px-2 py-1.5 lg:flex"
         >
-          {navItems.map((item) => (
-            <Link
-              key={item.key}
-              href={item.href}
-              aria-current={activeKey === item.key ? 'page' : undefined}
-              className={
-                item.primary
-                  ? 'interactive ml-1 inline-flex items-center gap-2 rounded-lg bg-[color:var(--brand-blue)] px-4 py-2 text-sm font-medium text-white hover:bg-[color:var(--brand-blue-strong)]'
-                  : 'interactive rounded-lg px-3 py-2 text-sm font-medium text-base-content/70 hover:bg-base-200 hover:text-base-content aria-[current=page]:bg-base-200 aria-[current=page]:text-base-content'
-              }
-            >
-              {item.label}
-            </Link>
-          ))}
+          {navItems
+            .filter((item) => !item.primary)
+            .map((item) => (
+              <Link
+                key={item.key}
+                href={item.href}
+                aria-current={activeKey === item.key ? 'page' : undefined}
+                className="apso-nav-link interactive"
+              >
+                {item.label}
+              </Link>
+            ))}
         </nav>
+
+        <Link
+          href="/#contact"
+          className="apso-btn apso-btn--light interactive ml-auto hidden items-center rounded-[0.875rem] px-5 sm:inline-flex"
+        >
+          Discuter de mon projet
+        </Link>
 
         <button
           type="button"
@@ -87,7 +81,7 @@ export default function Header() {
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
           onClick={() => setMenuOpen((isOpen) => !isOpen)}
-          className="interactive inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-base-300 bg-base-100/80 lg:hidden"
+          className="apso-nav-box interactive inline-flex w-12 max-sm:ml-auto cursor-pointer items-center justify-center lg:hidden"
         >
           <span className="sr-only">
             {menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
@@ -123,14 +117,14 @@ export default function Header() {
         id="mobile-navigation"
         aria-label="Navigation mobile"
         aria-hidden={!menuOpen}
-        className={`qclay-mobile-nav grid overflow-hidden px-6 transition-[grid-template-rows,opacity,transform] ease-[var(--ease-qclay)] motion-reduce:transition-none lg:hidden ${
+        className={`mx-auto mt-2 grid max-w-6xl overflow-hidden transition-[grid-template-rows,opacity,transform] ease-[var(--ease-qclay)] motion-reduce:transition-none lg:hidden ${
           menuOpen
             ? 'grid-rows-[1fr] translate-y-0 opacity-100 duration-300'
             : 'pointer-events-none grid-rows-[0fr] -translate-y-2 opacity-0 duration-200'
         }`}
       >
         <div className="min-h-0 overflow-hidden">
-          <div className="grid gap-1 pb-4 pt-3">
+          <div className="apso-nav-box grid gap-1 p-2">
             {navItems.map((item) => (
               <Link
                 key={item.key}
@@ -140,8 +134,8 @@ export default function Header() {
                 aria-current={activeKey === item.key ? 'page' : undefined}
                 className={
                   item.primary
-                    ? 'interactive mt-2 inline-flex items-center justify-center rounded-lg bg-[color:var(--brand-blue)] px-4 py-3 text-sm font-medium text-white hover:bg-[color:var(--brand-blue-strong)]'
-                    : 'interactive rounded-lg px-3 py-3 text-sm font-medium text-base-content/70 hover:bg-base-200 hover:text-base-content aria-[current=page]:bg-base-200 aria-[current=page]:text-base-content'
+                    ? 'apso-btn interactive mt-1 justify-center py-3'
+                    : 'apso-nav-link interactive py-3'
                 }
               >
                 {item.label}

@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './animations.css';
+@import './apso.css' layer(components);
 
 @plugin '@tailwindcss/typography';
 
@@ -8,48 +9,78 @@
 }
 
 :root {
+  /* Brand blue. On the dark theme the "strong" shade is the text-safe one
+     (≥4.5:1 on the near-black surfaces); buttons use --brand-blue and darken
+     to --brand-blue-hover. */
   --brand-blue: oklch(54.6% 0.245 262.881);
-  --brand-blue-strong: oklch(48.8% 0.243 264.376);
-  --brand-blue-soft: oklch(93.6% 0.033 262);
-  --brand-mint: oklch(62% 0.145 164);
-  --brand-violet: oklch(57% 0.19 296);
-  --brand-amber: oklch(70% 0.16 77);
-  --brand-rose: oklch(62% 0.18 20);
-  /* Text-safe "ink" variants: ≥4.5:1 on the accent-tinted surfaces where the
-     bright brand hues (used for icons, fills and large display text) fail. */
-  --brand-mint-ink: oklch(48% 0.12 164);
-  --brand-violet-ink: oklch(50% 0.19 296);
-  --brand-amber-ink: oklch(50% 0.12 70);
+  --brand-blue-hover: oklch(48.8% 0.243 264.376);
+  --brand-blue-strong: oklch(72% 0.15 256);
+  --brand-blue-glow: oklch(64% 0.2 258);
+  --brand-blue-soft: oklch(30% 0.09 262);
+  --brand-mint: oklch(72% 0.14 164);
+  --brand-violet: oklch(70% 0.15 296);
+  --brand-amber: oklch(78% 0.14 77);
+  --brand-rose: oklch(70% 0.16 20);
+  --brand-mint-ink: oklch(78% 0.12 164);
+  --brand-violet-ink: oklch(78% 0.12 296);
+  --brand-amber-ink: oklch(82% 0.12 77);
+
+  /* Surfaces of the dark theme, from the page to raised cards. */
+  --surface-page: oklch(16.5% 0.004 265);
+  --surface-card: oklch(21% 0.006 265);
+  --surface-raised: oklch(25.5% 0.008 265);
+  --surface-line: oklch(100% 0 0 / 0.08);
 }
 
 html[data-theme='corporate'] {
-  color-scheme: light;
-  --color-base-100: oklch(99.2% 0.004 260);
-  --color-base-200: oklch(96.6% 0.01 252);
-  --color-base-300: oklch(92.9% 0.013 255.508);
-  --color-base-content: oklch(20.8% 0.042 265.755);
-  --color-primary: oklch(20.8% 0.042 265.755);
-  --color-primary-content: oklch(98.4% 0.003 247.858);
-  --color-secondary: oklch(48.8% 0.243 264.376);
-  --color-secondary-content: oklch(98.4% 0.003 247.858);
-  --color-accent: oklch(54.6% 0.245 262.881);
+  color-scheme: dark;
+  --color-base-100: var(--surface-page);
+  --color-base-200: var(--surface-card);
+  --color-base-300: oklch(30% 0.008 265);
+  --color-base-content: oklch(96.5% 0.003 265);
+  --color-primary: oklch(96.5% 0.003 265);
+  --color-primary-content: oklch(16.5% 0.004 265);
+  --color-secondary: var(--brand-blue-strong);
+  --color-secondary-content: oklch(16.5% 0.004 265);
+  --color-accent: var(--brand-blue);
   --color-accent-content: oklch(98.4% 0.003 247.858);
-  --color-neutral: oklch(12.9% 0.042 264.695);
-  --color-neutral-content: oklch(98.4% 0.003 247.858);
-  --color-info: oklch(62.3% 0.214 259.815);
-  --color-info-content: oklch(98.4% 0.003 247.858);
-  --color-success: oklch(52.7% 0.154 150.069);
-  --color-success-content: oklch(98.4% 0.003 247.858);
-  --color-warning: oklch(68.1% 0.162 75.834);
-  --color-warning-content: oklch(20.8% 0.042 265.755);
-  --color-error: oklch(57.7% 0.245 27.325);
-  --color-error-content: oklch(98.4% 0.003 247.858);
-  --radius-selector: 0.375rem;
-  --radius-field: 0.375rem;
-  --radius-box: 0.5rem;
+  --color-neutral: oklch(12% 0.004 265);
+  --color-neutral-content: oklch(96.5% 0.003 265);
+  --color-info: oklch(70% 0.15 256);
+  --color-info-content: oklch(16.5% 0.004 265);
+  --color-success: oklch(72% 0.16 150);
+  --color-success-content: oklch(16.5% 0.004 265);
+  --color-warning: oklch(78% 0.15 76);
+  --color-warning-content: oklch(16.5% 0.004 265);
+  --color-error: oklch(68% 0.2 25);
+  --color-error-content: oklch(16.5% 0.004 265);
+  --radius-selector: 0.5rem;
+  --radius-field: 0.625rem;
+  --radius-box: 0.875rem;
   --border: 1px;
   --depth: 0;
   --noise: 0;
+}
+
+html[data-theme='corporate'] body {
+  background-color: var(--surface-page);
+}
+
+/* A light band inside the dark site (the contact block): every daisyUI token
+   and brand ink switches back to its light-surface value. */
+.surface-light {
+  color-scheme: light;
+  --color-base-100: oklch(100% 0 0);
+  --color-base-200: oklch(96.8% 0.006 255);
+  --color-base-300: oklch(91% 0.01 255);
+  --color-base-content: oklch(19% 0.01 265);
+  --color-primary: oklch(19% 0.01 265);
+  --color-primary-content: oklch(98.4% 0.003 247.858);
+  --brand-blue-strong: oklch(48.8% 0.243 264.376);
+  --brand-blue-hover: oklch(42.4% 0.199 265.638);
+  --surface-line: oklch(19% 0.01 265 / 0.1);
+  background-color: var(--color-base-100);
+  color: var(--color-base-content);
 }
 
 html {

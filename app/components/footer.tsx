@@ -49,43 +49,19 @@ const legalLinks = [
   { label: 'Confidentialité', href: '/confidentialite' },
 ]
 
-const linkClass =
-  'interactive text-sm text-base-content/60 hover:text-base-content'
-const columnTitle = 'text-sm font-semibold text-base-content/80'
-
 export default function Footer() {
   return (
-    <footer className="qclay-site-footer border-t border-base-300">
-      <div className="mx-auto max-w-6xl px-6 py-14 lg:px-10">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
-          <div className="max-w-sm sm:col-span-2 lg:col-span-1">
-            <BrandLogo size="sm" />
-            <p className="mt-4 text-sm leading-6 text-base-content/60">
-              Développeur web freelance à Lyon&nbsp;: sites, applications et
-              solutions IA sur mesure, pour les entreprises et les particuliers.
-            </p>
-            <a
-              href={`mailto:${siteConfig.email}`}
-              className="interactive mt-4 inline-block text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
-            >
-              {siteConfig.email}
-            </a>
-            <a
-              href={siteConfig.googleBusinessProfileUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="interactive mt-2 block text-sm text-base-content/60 hover:text-base-content hover:underline"
-            >
-              Voir la fiche Google et les avis ↗
-            </a>
-          </div>
-
+    <footer className="px-4 pb-4">
+      <div className="apso-card mx-auto max-w-6xl px-6 py-12 lg:px-12 lg:py-16">
+        <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr]">
           <nav aria-label="Navigation de pied de page">
-            <p className={columnTitle}>Navigation</p>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="grid gap-2 sm:grid-cols-2">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className={linkClass}>
+                  <Link
+                    href={link.href}
+                    className="apso-footer-link interactive"
+                  >
                     {link.label}
                   </Link>
                 </li>
@@ -93,32 +69,61 @@ export default function Footer() {
             </ul>
           </nav>
 
-          <nav aria-label="Informations légales">
-            <p className={columnTitle}>Légal</p>
-            <ul className="mt-4 space-y-2.5">
-              {legalLinks.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className={linkClass}>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <div className="grid content-start gap-8 sm:grid-cols-2">
+            <div>
+              <BrandLogo size="sm" />
+              <p className="mt-4 text-sm leading-6 text-base-content/65">
+                Développeur web freelance à Lyon&nbsp;: sites, applications et
+                solutions IA sur mesure, pour les entreprises et les
+                particuliers.
+              </p>
+            </div>
+            <div>
+              <p className="apso-h3 text-2xl">Lyon</p>
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="interactive mt-3 block text-sm text-base-content/70 hover:text-base-content"
+              >
+                {siteConfig.email}
+              </a>
+              <a
+                href={siteConfig.googleBusinessProfileUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="interactive mt-1.5 block text-sm text-base-content/70 hover:text-base-content"
+              >
+                Fiche Google et avis ↗
+              </a>
+              <p className="mt-1.5 text-sm text-base-content/50">
+                Sur place à Lyon, à distance partout en France
+              </p>
+            </div>
+          </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-5 border-t border-base-300 pt-6 sm:flex-row sm:items-center">
-          <p className="text-sm text-base-content/60">
-            © {currentYear} {siteConfig.name}. Conçu et développé par mes soins.
-          </p>
-          <div className="-mr-2.5 flex items-center gap-1 max-sm:-ml-2.5">
+        <div className="mt-14 flex flex-col items-start justify-between gap-5 border-t border-[color:var(--surface-line)] pt-6 sm:flex-row sm:items-center">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-base-content/50">
+            <p>
+              © {currentYear} {siteConfig.name}
+            </p>
+            {legalLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="interactive hover:text-base-content"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+          <div className="flex items-center gap-2">
             {socials.map((s) => (
               <a
                 key={s.href}
                 href={s.href}
                 target="_blank"
                 rel="noreferrer"
-                className="interactive grid size-9 place-items-center opacity-50 hover:opacity-100"
+                className="apso-social interactive"
                 aria-label={s.alt}
               >
                 <Image
