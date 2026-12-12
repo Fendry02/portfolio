@@ -72,6 +72,7 @@ export const serviceRoutes = {
   automationN8nLyon: '/services/automatisation-n8n-lyon',
   customAppLyon: '/services/application-web-sur-mesure-lyon',
   aiTrainingLyon: '/services/formation-ia-lyon',
+  itAuditLyon: '/services/audit-informatique-lyon',
 } as const
 
 export const serviceOffers = [
@@ -98,6 +99,12 @@ export const serviceOffers = [
     description:
       'Formations pratiques, en équipe ou en individuel, pour utiliser l’intelligence artificielle au quotidien.',
     url: serviceRoutes.aiTrainingLyon,
+  },
+  {
+    name: 'Audit informatique des outils et processus',
+    description:
+      'Diagnostic des logiciels, des échanges de données et des tâches répétées pour décider quoi simplifier, connecter ou automatiser.',
+    url: serviceRoutes.itAuditLyon,
   },
 ] as const
 
@@ -150,6 +157,12 @@ export const routeRegistry = [
   {
     path: serviceRoutes.aiTrainingLyon,
     lastModified: lastModified('2026-10-02'),
+    changeFrequency: 'monthly',
+    priority: 0.9,
+  },
+  {
+    path: serviceRoutes.itAuditLyon,
+    lastModified: lastModified('2026-12-12'),
     changeFrequency: 'monthly',
     priority: 0.9,
   },

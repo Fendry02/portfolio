@@ -30,6 +30,8 @@ const situations: Record<string, string> = {
     'Votre équipe recopie des informations entre plusieurs outils, relance manuellement les demandes ou prépare toujours les mêmes rapports.',
   [serviceRoutes.aiTrainingLyon]:
     'Votre équipe veut utiliser l’IA dans son travail. Vous cherchez des ateliers pratiques, des cas d’usage adaptés et une méthode pour vérifier les résultats.',
+  [serviceRoutes.itAuditLyon]:
+    'Vos logiciels se sont accumulés et personne ne sait plus quelle tâche automatiser en premier. Vous voulez un diagnostic avant d’investir.',
 }
 
 const pageJsonLd = createJsonLdGraph([
@@ -71,7 +73,7 @@ export default function ServicesPage() {
             Je suis Benoit Bruynbroeck, développeur web freelance à Lyon.
             J’accompagne les PME, artisans et indépendants pour créer leur
             présence en ligne, développer un outil métier ou connecter leurs
-            logiciels. Voici les quatre façons de travailler ensemble.
+            logiciels. Voici les cinq façons de travailler ensemble.
           </p>
         </div>
       </section>

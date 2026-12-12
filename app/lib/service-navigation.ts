@@ -57,6 +57,20 @@ const relatedServices: Record<ServicePath, readonly ServiceNavigationLink[]> = {
         'Définir un cadre concret pour utiliser l’IA dans les tâches où elle apporte une valeur vérifiable.',
     },
   ],
+  '/services/audit-informatique-lyon': [
+    {
+      href: '/services/automatisation-n8n-lyon',
+      title: 'Construire les automatisations retenues',
+      description:
+        'Transformer le périmètre validé pendant l’audit en workflows n8n testés, documentés et supervisés.',
+    },
+    {
+      href: '/services/application-web-sur-mesure-lyon',
+      title: 'Créer l’outil qui manque à votre processus',
+      description:
+        'Concevoir une application métier lorsque le diagnostic montre qu’un fichier partagé ou un logiciel générique ne suffit plus.',
+    },
+  ],
   '/services/formation-ia-lyon': [
     {
       href: '/services/automatisation-n8n-lyon',
@@ -76,6 +90,15 @@ const relatedServices: Record<ServicePath, readonly ServiceNavigationLink[]> = {
 const serviceResources: Partial<
   Record<ServicePath, readonly ServiceResourceLink[]>
 > = {
+  '/services/audit-informatique-lyon': [
+    {
+      href: '/blog/audit-informatique-lyon-processus-automatisation',
+      title:
+        'Audit informatique à Lyon\u00a0: quels processus automatiser\u00a0?',
+      description:
+        'Les exemples, volumes et accès à rassembler pour préparer le diagnostic.',
+    },
+  ],
   '/services/creation-site-web-lyon': [
     {
       href: '/blog/prix-site-vitrine-lyon',
@@ -98,17 +121,11 @@ const serviceResources: Partial<
         'Une méthode pour concevoir un workflow lisible, vérifiable et maintenable.',
     },
     {
-      href: '/blog/audit-informatique-lyon-processus-automatisation',
-      title:
-        'Audit informatique à Lyon\u00a0: quels processus automatiser\u00a0?',
-      description:
-        'Préparer les exemples, les outils et les règles à examiner avant de construire un workflow.',
-    },
-    {
       href: '/blog/prix-automatisation-n8n',
-      title: 'Prix d’une automatisation n8n\u00a0: comprendre le devis',
+      title:
+        'Prix de n8n\u00a0: abonnement, hébergement et coût d’une automatisation',
       description:
-        'Distinguer le cadrage, les intégrations et les tests de l’hébergement et de la maintenance.',
+        'Les tarifs des offres n8n, puis le cadrage, les intégrations, l’hébergement et la maintenance.',
     },
     {
       href: '/blog/n8n-ou-make-pme',
@@ -118,7 +135,7 @@ const serviceResources: Partial<
     },
     {
       href: '/blog/heberger-n8n-cloud-ou-serveur',
-      title: 'Héberger n8n\u00a0: n8n Cloud ou votre propre serveur\u00a0?',
+      title: 'Héberger n8n\u00a0: n8n Cloud, VPS OVH ou serveur interne\u00a0?',
       description:
         'Mesurer ce que l’auto-hébergement demande en sauvegardes, mises à jour et conformité RGPD.',
     },

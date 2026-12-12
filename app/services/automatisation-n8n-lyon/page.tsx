@@ -296,12 +296,20 @@ export default function AutomationN8nLyonPage() {
               exploitation&nbsp;: hébergement, abonnements, surveillance et
               maintenance.
             </p>
-            <Link
-              href="/blog/audit-informatique-lyon-processus-automatisation"
-              className="interactive inline-flex text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
-            >
-              Préparer un audit de vos outils et processus →
-            </Link>
+            <div className="flex flex-wrap gap-x-6 gap-y-3">
+              <Link
+                href="/services/audit-informatique-lyon"
+                className="interactive inline-flex text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
+              >
+                Voir l’offre d’audit informatique à Lyon →
+              </Link>
+              <Link
+                href="/blog/audit-informatique-lyon-processus-automatisation"
+                className="interactive inline-flex text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
+              >
+                Préparer un audit de vos outils et processus →
+              </Link>
+            </div>
           </div>
         </div>
       </section>

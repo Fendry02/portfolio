@@ -12,6 +12,7 @@ const postFrontmatterSchema = z.object({
   servicePath: z.enum([
     '/services/automatisation-n8n-lyon',
     '/services/creation-site-web-lyon',
+    '/services/audit-informatique-lyon',
   ]),
   cluster: z.enum(['automation', 'website']),
 })

@@ -298,7 +298,15 @@ export default async function Home() {
               J’accompagne les entreprises et les particuliers, à Lyon et à
               distance&nbsp;: solutions IA, site vitrine, application métier et
               formation. Chaque projet commence par votre besoin et un périmètre
-              clair.
+              clair. Vous ne savez pas encore quoi automatiser&nbsp;? Commencez
+              par un{' '}
+              <Link
+                href="/services/audit-informatique-lyon"
+                className="interactive font-medium text-[color:var(--brand-blue-strong)] hover:underline"
+              >
+                audit informatique de vos outils et processus
+              </Link>
+              .
             </p>
           </div>
 

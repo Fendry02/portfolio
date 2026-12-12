@@ -231,6 +231,7 @@ test('the route registry dates every static indexable route exactly once', () =>
     serviceRoutes.automationN8nLyon,
     serviceRoutes.customAppLyon,
     serviceRoutes.aiTrainingLyon,
+    serviceRoutes.itAuditLyon,
     '/realisations',
     '/realisations/petit-nid',
     '/realisations/electreau-lyon',

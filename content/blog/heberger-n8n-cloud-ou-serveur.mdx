@@ -1,8 +1,8 @@
 ---
-title: 'Héberger n8n : n8n Cloud ou votre propre serveur ?'
-description: 'n8n Cloud, serveur loué ou serveur interne : ce que chaque hébergement implique pour la maintenance, les sauvegardes et le RGPD de votre entreprise.'
+title: 'Héberger n8n : n8n Cloud, VPS OVH ou serveur interne ?'
+description: 'n8n Cloud, VPS chez OVHcloud ou serveur interne : prix, installation, sauvegardes et RGPD. Ce que chaque hébergement de n8n implique pour votre entreprise.'
 datePublished: '2026-10-26'
-dateModified: '2026-10-26'
+dateModified: '2026-12-12'
 servicePath: '/services/automatisation-n8n-lyon'
 cluster: 'automation'
 ---
@@ -11,7 +11,7 @@ Un workflow n8n manipule des contacts, des factures et parfois des documents int
 
 ## Trois façons d’héberger n8n
 
-**n8n Cloud.** L’éditeur héberge et met à jour l’instance pour vous. D’après la [page tarifs de n8n](https://n8n.io/pricing/), les données des offres Cloud sont stockées dans l’Union européenne, sur des serveurs à Francfort. Vous payez selon le nombre d’exécutions mensuelles et vous n’avez aucun serveur à surveiller.
+**n8n Cloud.** L’éditeur héberge et met à jour l’instance pour vous. D’après la [page tarifs de n8n](https://n8n.io/pricing/), les données des offres Cloud sont stockées dans l’Union européenne, sur des serveurs à Francfort. Vous payez selon le nombre d’exécutions mensuelles, à partir de 20&nbsp;€ par mois en facturation annuelle en décembre 2026, et vous n’avez aucun serveur à surveiller. Le guide sur le [prix de n8n](/blog/prix-automatisation-n8n) compare les offres.
 
 **Un serveur loué.** La version Community de n8n est gratuite et s’installe sur une machine virtuelle chez un hébergeur, par exemple OVHcloud ou Scaleway pour rester en France. Le serveur coûte quelques euros à quelques dizaines d’euros par mois selon la puissance. Le temps d’exploitation, lui, n’apparaît sur aucune facture d’hébergement.
 
@@ -28,7 +28,19 @@ Une instance qu’on peut confier à une PME comprend au minimum&nbsp;:
 - des sauvegardes testées de la base et de la clé `N8N_ENCRYPTION_KEY`, qui chiffre les identifiants enregistrés ([documentation de la clé](https://docs.n8n.io/hosting/configuration/configuration-examples/encryption-key/))&nbsp;: sans elle, une sauvegarde restaurée ne permet plus de se connecter aux outils&nbsp;;
 - un calendrier de mises à jour et une alerte si l’instance ou un workflow tombe en panne.
 
-Sans ces points, on obtient une installation qui fonctionne jusqu’au premier incident. Le risque typique&nbsp;: un serveur monté pour un essai qui devient indispensable sans que personne ait prévu de le sauvegarder ni de le suivre.
+Sans ces points, on obtient une installation qui fonctionne jusqu’au premier incident. Les mêmes exigences valent pour les workflows eux-mêmes&nbsp;: voir la méthode pour [automatiser avec n8n sans créer une boîte noire](/blog/automatiser-processus-n8n-sans-boite-noire). Le risque typique&nbsp;: un serveur monté pour un essai qui devient indispensable sans que personne ait prévu de le sauvegarder ni de le suivre.
+
+## Installer n8n sur un VPS OVHcloud&nbsp;: les étapes
+
+L’auto-hébergement le plus courant reste un VPS, chez OVHcloud ou un autre hébergeur. Le parcours est le même partout&nbsp;:
+
+1. **Choisir le serveur.** Un VPS sous Linux, dans un centre de données européen. Partez d’une offre d’entrée de gamme pour quelques workflows et augmentez la mémoire si les exécutions s’alourdissent, par exemple avec des fichiers volumineux ou des appels à l’IA.
+2. **Installer Docker et Docker Compose**, puis lancer n8n avec une base PostgreSQL dans le même fichier de configuration.
+3. **Pointer un sous-domaine** vers le serveur, par exemple `n8n.votre-entreprise.fr`, et placer n8n derrière un proxy qui gère le certificat HTTPS. Les webhooks de vos outils en ligne ont besoin de cette adresse publique.
+4. **Sauvegarder hors du serveur** la base de données et la clé de chiffrement, puis tester une restauration.
+5. **Planifier les mises à jour** et brancher une alerte en cas d’arrêt de l’instance ou d’échec d’un workflow.
+
+Les trois premières étapes se font en quelques heures. Les deux dernières décident si l’instance tiendra plusieurs années.
 
 ## Le RGPD ne se règle pas avec l’adresse du serveur
 

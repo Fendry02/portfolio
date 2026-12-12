@@ -37,6 +37,7 @@ const navLinks = [
   { label: 'Site web vitrine', href: serviceRoutes.websiteCreationLyon },
   { label: 'Application web et mobile', href: serviceRoutes.customAppLyon },
   { label: 'Formation IA', href: serviceRoutes.aiTrainingLyon },
+  { label: 'Audit informatique', href: serviceRoutes.itAuditLyon },
   { label: 'Réalisations', href: '/realisations' },
   { label: 'Guides', href: '/blog' },
   { label: 'Parcours', href: '/jobs' },

@@ -46,6 +46,7 @@ const pages = [
       '/services/automatisation-n8n-lyon',
       '/services/application-web-sur-mesure-lyon',
       '/services/formation-ia-lyon',
+      '/services/audit-informatique-lyon',
       '/realisations',
       '/blog',
     ],
@@ -103,6 +104,7 @@ const pages = [
       '/blog/prix-automatisation-n8n',
       '/blog/n8n-ou-make-pme',
       '/blog/heberger-n8n-cloud-ou-serveur',
+      '/services/audit-informatique-lyon',
       '/services',
     ],
     requiredJsonLdTypes: [
@@ -146,6 +148,29 @@ const pages = [
     requiredInternalLinks: [
       '/services/automatisation-n8n-lyon',
       '/services/application-web-sur-mesure-lyon',
+    ],
+    requiredJsonLdTypes: [
+      'Person',
+      'WebSite',
+      'ProfessionalService',
+      'WebPage',
+      'Service',
+      'FAQPage',
+      'BreadcrumbList',
+    ],
+  },
+  {
+    path: '/services/audit-informatique-lyon',
+    title: 'Audit informatique à Lyon : outils et processus',
+    canonical: `${siteUrl}/services/audit-informatique-lyon`,
+    descriptionIncludes: 'Audit informatique à Lyon',
+    h1Includes: 'Audit informatique à Lyon',
+    contentIncludes: ['cybersécurité', 'processus'],
+    requiredInternalLinks: [
+      '/services/automatisation-n8n-lyon',
+      '/services/application-web-sur-mesure-lyon',
+      '/blog/audit-informatique-lyon-processus-automatisation',
+      '/services',
     ],
     requiredJsonLdTypes: [
       'Person',
@@ -300,16 +325,18 @@ const newGuides = [
       'Quels livrables demander ?',
     ],
     requiredInternalLinks: [
+      '/services/audit-informatique-lyon',
       '/services/automatisation-n8n-lyon',
       '/blog/prix-automatisation-n8n',
     ],
   },
   {
     slug: 'prix-automatisation-n8n',
-    title: 'Prix d’une automatisation n8n : comprendre le devis',
-    descriptionIncludes: 'automatisation n8n',
-    h1Includes: 'Prix d’une automatisation n8n',
+    title: 'Prix de n8n : abonnement, hébergement et coût d’une automatisation',
+    descriptionIncludes: 'Combien coûte n8n',
+    h1Includes: 'Prix de n8n',
     contentIncludes: [
+      'Combien coûte l’abonnement n8n ?',
       'Séparer la réalisation des frais récurrents',
       'Ce qu’un devis doit préciser',
     ],
@@ -350,11 +377,12 @@ const newGuides = [
   },
   {
     slug: 'heberger-n8n-cloud-ou-serveur',
-    title: 'Héberger n8n : n8n Cloud ou votre propre serveur ?',
+    title: 'Héberger n8n : n8n Cloud, VPS OVH ou serveur interne ?',
     descriptionIncludes: 'n8n Cloud',
     h1Includes: 'Héberger n8n',
     contentIncludes: [
       'Ce que l’auto-hébergement demande vraiment',
+      'Installer n8n sur un VPS OVHcloud : les étapes',
       'Le RGPD ne se règle pas avec l’adresse du serveur',
     ],
     requiredInternalLinks: [
@@ -693,6 +721,10 @@ async function auditSitemap() {
   report(
     locs.includes(publicUrl('/services/formation-ia-lyon')),
     'sitemap includes /services/formation-ia-lyon',
+  )
+  report(
+    locs.includes(publicUrl('/services/audit-informatique-lyon')),
+    'sitemap includes /services/audit-informatique-lyon',
   )
   report(
     locs.includes(publicUrl('/realisations')),
