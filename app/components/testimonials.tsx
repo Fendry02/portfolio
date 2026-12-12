@@ -24,6 +24,7 @@ const testimonials: Testimonial[] = [
     quote:
       'Je suis super contente d’avoir rencontré Benoit, qui m’a aidée au-delà de la simple demande et m’a accompagnée sur la stratégie de lancement d’entreprise.',
     name: 'Sandra',
+    role: 'Fondatrice',
     company: 'Mara Lingerie',
     logo: maraLogo,
     logoAlt: 'Logo Mara Lingerie',
