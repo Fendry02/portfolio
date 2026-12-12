@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -311,6 +312,29 @@ function LogoTiles({ hidden = false }: { hidden?: boolean }) {
   )
 }
 
+// The hero title arrives word by word. The gaps shrink as it goes (an
+// ease-out on the delays), so it reads as one wave that settles rather than
+// a metronome. "Lyon :" stays one word so the colon never wraps alone.
+const heroTitleWords = [
+  'Développeur',
+  'web',
+  'freelance',
+  'à',
+  'Lyon\u00a0:',
+  'sites,',
+  'applications',
+  'et',
+  'IA',
+  'sur',
+  'mesure',
+]
+const heroTitleSpread = 320
+
+function heroWordDelay(index: number) {
+  const t = index / (heroTitleWords.length - 1)
+  return Math.round(heroTitleSpread * (1 - (1 - t) ** 2))
+}
+
 export default async function Home() {
   const latestPosts = (await getBlogPosts()).slice(0, 3)
 
@@ -327,15 +351,28 @@ export default async function Home() {
         <span className="apso-hero-lamp" aria-hidden="true" />
         <div className={`${container} flex flex-col items-center text-center`}>
           <h1 id="hero-heading" className="apso-h1 max-w-4xl">
-            Développeur web freelance à Lyon&nbsp;: sites, applications et IA
-            sur mesure
+            {heroTitleWords.map((word, index) => (
+              <span key={word}>
+                {index > 0 && ' '}
+                <span
+                  className="apso-word"
+                  style={
+                    {
+                      '--word-delay': `${heroWordDelay(index)}ms`,
+                    } as CSSProperties
+                  }
+                >
+                  {word}
+                </span>
+              </span>
+            ))}
           </h1>
-          <p className="apso-lead apso-rise mt-6 max-w-2xl [--rise-delay:70ms]">
+          <p className="apso-lead apso-rise mt-6 max-w-2xl [--rise-delay:260ms]">
             Je suis Benoit Bruynbroeck. Je conçois des sites rapides, des
             applications métier et des automatisations IA qui font gagner du
             temps, du cadrage à la mise en ligne.
           </p>
-          <ul className="apso-rise mt-7 flex flex-wrap justify-center gap-2 [--rise-delay:120ms]">
+          <ul className="apso-rise mt-7 flex flex-wrap justify-center gap-2 [--rise-delay:340ms]">
             {['10+ ans d’expérience', '100 % sur mesure', 'Basé à Lyon'].map(
               (label) => (
                 <li key={label} className="apso-pill">
@@ -347,7 +384,7 @@ export default async function Home() {
               ),
             )}
           </ul>
-          <div className="apso-btn-group apso-rise mt-9 [--rise-delay:160ms]">
+          <div className="apso-btn-group apso-rise mt-9 [--rise-delay:400ms]">
             <a href="#contact" className="apso-btn interactive">
               Parlons de votre projet
               <span className="apso-btn-icon" aria-hidden="true">
@@ -368,7 +405,7 @@ export default async function Home() {
 
         <div
           id="video"
-          className={`${container} apso-rise mt-16 [--rise-delay:220ms] lg:mt-20`}
+          className={`${container} apso-rise mt-16 [--rise-delay:480ms] lg:mt-20`}
           aria-label="Mon travail en 30 secondes"
           role="region"
         >

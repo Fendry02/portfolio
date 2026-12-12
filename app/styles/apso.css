@@ -789,9 +789,25 @@
 }
 
 /* ─── Hero entrance ───
-   Once per page, so it may be a touch slower than UI feedback. The h1 is
-   never hidden (it is the largest paint, search engines and LCP read it);
-   what follows rises in behind it with short, uneven delays. */
+   Once per page, so it may be a touch slower than UI feedback. The h1 leads,
+   word by word: each word comes out of a blur as it rises, so the line reads
+   as coming into focus. The text stays in the HTML for search engines, and
+   LCP counts it from its first visible frame. What follows rises in behind,
+   starting while the last words are still settling. */
+@keyframes apso-word-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(0.28em);
+  }
+}
+
+.apso-word {
+  display: inline-block;
+  animation: apso-word-in 700ms var(--apso-ease-out) both;
+  animation-delay: var(--word-delay, 0ms);
+}
+
 @keyframes apso-rise {
   from {
     opacity: 0;
@@ -811,7 +827,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .apso-rise {
+  .apso-rise,
+  .apso-word {
     animation: apso-fade 200ms ease both;
   }
 }
