@@ -1,4 +1,6 @@
-import FormationVisual from '@/app/components/offer-visuals/FormationVisual'
+import type { CSSProperties } from 'react'
+
+import OfferDemo from '@/app/components/offer-demos'
 import ServicePage from '@/app/components/service-page'
 import { buildPageMetadata, serviceRoutes } from '@/app/lib/seo'
 
@@ -93,7 +95,14 @@ export default function AiTrainingLyonPage() {
             'Oui. Le support de synthèse permet de reprendre les méthodes travaillées, puis une suite peut être définie autour de cas d’usage plus ciblés ou d’automatisations identifiées pendant la formation.',
         },
       ]}
-      visual={<FormationVisual />}
+      visual={
+        <div
+          className="w-full max-w-md [&>figure]:mt-0"
+          style={{ '--accent': 'var(--brand-amber)' } as CSSProperties}
+        >
+          <OfferDemo kind="training" active />
+        </div>
+      }
       relatedCaseStudies={[]}
     />
   )

@@ -48,8 +48,8 @@ const skills = [
     title: 'Frontend',
     pitch: 'Des interfaces rapides, accessibles et agréables au quotidien.',
     items: [
-      { name: 'Vue.js', detail: '2+ ans' },
-      { name: 'React / Next.js', detail: '2+ ans' },
+      { name: 'Vue.js', detail: '6+ ans' },
+      { name: 'React / Next.js', detail: '5+ ans' },
       { name: 'TypeScript', detail: '5+ ans' },
       { name: 'Tailwind CSS', detail: '2+ ans' },
       { name: 'Figma', detail: '3+ ans' },

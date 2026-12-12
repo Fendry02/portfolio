@@ -40,7 +40,7 @@ test('buildPageMetadata keeps page title concise and brands social titles', () =
     'application/rss+xml': [
       {
         url: '/blog/rss.xml',
-        title: 'Articles de Benoit Bruynbroeck',
+        title: 'Guides de Benoit Bruynbroeck',
       },
     ],
   })

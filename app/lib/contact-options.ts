@@ -3,7 +3,7 @@
 export const PROJECT_TYPES = [
   'Solutions IA',
   'Site vitrine',
-  'Application web & mobile',
+  'Application web et mobile',
   'Formation IA',
   'Autre',
 ] as const

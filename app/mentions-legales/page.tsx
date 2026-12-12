@@ -43,7 +43,7 @@ export default function MentionsLegalesPage() {
             <br />
             Adresse&nbsp;: {legalAddress}
             <br />
-            Email&nbsp;:{' '}
+            E-mail&nbsp;:{' '}
             <a
               href={`mailto:${siteConfig.email}`}
               className="font-medium text-[color:var(--brand-blue-strong)] hover:underline"

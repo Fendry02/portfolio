@@ -11,9 +11,9 @@ import {
 } from '@/app/lib/seo'
 
 const pagePath = '/blog'
-const pageTitle = 'Conseils n8n et création de site web'
+const pageTitle = 'Guides n8n et création de site web'
 const pageDescription =
-  'Conseils concrets sur l’automatisation n8n et la création de site web\u00a0: des méthodes pour clarifier un processus, une offre et les prochaines actions.'
+  'Guides concrets sur l’automatisation n8n et la création de site web\u00a0: des méthodes pour clarifier un processus, une offre et les prochaines actions.'
 
 export const metadata = buildPageMetadata({
   title: pageTitle,
@@ -43,7 +43,7 @@ export default async function BlogIndexPage() {
     },
     {
       '@type': 'ItemList',
-      name: 'Articles sur l’automatisation et la création de site web',
+      name: 'Guides sur l’automatisation et la création de site web',
       itemListElement: posts.map((post, index) => ({
         '@type': 'ListItem',
         position: index + 1,
@@ -53,7 +53,7 @@ export default async function BlogIndexPage() {
     },
     createBreadcrumbJsonLd([
       { name: 'Accueil', path: '/' },
-      { name: 'Blog', path: pagePath },
+      { name: 'Guides', path: pagePath },
     ]),
   ])
 
@@ -64,7 +64,7 @@ export default async function BlogIndexPage() {
       <section className="qclay-hero pb-16 pt-16 lg:pb-24 lg:pt-24">
         <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <h1 className="max-w-4xl text-[clamp(2.4rem,5.4vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.035em]">
-            Conseils n8n et création de site web.
+            Guides n8n et création de site web.
           </h1>
           <p className="mt-7 max-w-2xl text-base leading-7 text-base-content/70 md:text-lg md:leading-8">
             Des méthodes concrètes pour décider plus simplement&nbsp;: rendre un
@@ -76,7 +76,7 @@ export default async function BlogIndexPage() {
 
       <section className="qclay-section qclay-scroll-reveal cv-auto py-16 lg:py-24">
         <div className="mx-auto max-w-6xl px-6 lg:px-10">
-          <h2 className={sectionTitle}>Les derniers articles</h2>
+          <h2 className={sectionTitle}>Les derniers guides</h2>
           <div className="qclay-reveal-grid mt-10 grid gap-5 md:grid-cols-2">
             {posts.map((post) => (
               <article
@@ -108,10 +108,10 @@ export default async function BlogIndexPage() {
                   </time>
                   <Link
                     href={`/blog/${post.slug}`}
-                    aria-label={`Lire l’article\u00a0: ${post.title}`}
+                    aria-label={`Lire le guide\u00a0: ${post.title}`}
                     className="interactive shrink-0 text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
                   >
-                    Lire l’article →
+                    Lire le guide →
                   </Link>
                 </div>
               </article>

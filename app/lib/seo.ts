@@ -76,22 +76,22 @@ export const serviceRoutes = {
 
 export const serviceOffers = [
   {
-    name: 'Création de site web vitrine',
+    name: 'Solutions IA et automatisation n8n',
+    description:
+      'Assistants IA et workflows n8n pour relier vos outils et automatiser les tâches répétitives, en entreprise comme chez les particuliers.',
+    url: serviceRoutes.automationN8nLyon,
+  },
+  {
+    name: 'Site web vitrine',
     description:
       'Création de sites web vitrines rapides, responsives et optimisés SEO pour générer des prospects qualifiés.',
     url: serviceRoutes.websiteCreationLyon,
   },
   {
-    name: 'Développement d’application web et mobile',
+    name: 'Application web et mobile',
     description:
       'Conception et développement d’applications web et mobiles sur mesure pour répondre à un besoin métier spécifique.',
     url: serviceRoutes.customAppLyon,
-  },
-  {
-    name: 'Solutions IA et automatisation n8n',
-    description:
-      'Assistants IA et workflows n8n pour relier vos outils et automatiser les tâches répétitives, en entreprise comme chez les particuliers.',
-    url: serviceRoutes.automationN8nLyon,
   },
   {
     name: 'Formation IA',
@@ -277,7 +277,7 @@ export function buildPageMetadata({
         'application/rss+xml': [
           {
             url: '/blog/rss.xml',
-            title: 'Articles de Benoit Bruynbroeck',
+            title: 'Guides de Benoit Bruynbroeck',
           },
         ],
       },

@@ -22,7 +22,7 @@ export default async function BlogPostOpengraphImage({
 
   return renderOgCard({
     eyebrow: 'Guide · Lyon',
-    title: post?.title ?? 'Blog',
+    title: post?.title ?? 'Guides',
     subtitle: post?.description ?? '',
     footer: 'Benoit Bruynbroeck · bbenoit.fr/blog',
   })

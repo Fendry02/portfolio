@@ -19,7 +19,7 @@ const initialState: ContactState = { status: 'idle' }
 const projectTypeIcons: Record<(typeof PROJECT_TYPES)[number], Icon> = {
   'Solutions IA': Sparkle,
   'Site vitrine': GlobeHemisphereWest,
-  'Application web & mobile': DeviceMobile,
+  'Application web et mobile': DeviceMobile,
   'Formation IA': GraduationCap,
   Autre: ChatCircleDots,
 }
@@ -102,7 +102,7 @@ export default function ContactForm() {
 
       <div>
         <label htmlFor="email" className={labelBase}>
-          Email
+          E-mail
         </label>
         <input
           id="email"

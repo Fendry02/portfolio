@@ -81,7 +81,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     },
     createBreadcrumbJsonLd([
       { name: 'Accueil', path: '/' },
-      { name: 'Blog', path: '/blog' },
+      { name: 'Guides', path: '/blog' },
       { name: post.title, path: pagePath },
     ]),
   ])
@@ -96,7 +96,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             href="/blog"
             className="interactive text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
           >
-            ← Tous les articles
+            ← Tous les guides
           </Link>
           <h1 className="mt-8 text-[clamp(2.1rem,4.4vw,3.75rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
             {post.title}

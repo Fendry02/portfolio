@@ -61,7 +61,7 @@ export async function submitContact(
     return {
       status: 'error',
       message:
-        "L'envoi est momentanément indisponible. Écrivez-moi directement par email.",
+        'L’envoi est momentanément indisponible. Écrivez-moi directement par e-mail.',
     }
   }
 
@@ -87,7 +87,7 @@ export async function submitContact(
       console.error('[contact] Brevo error', response.status, detail)
       return {
         status: 'error',
-        message: "L'envoi a échoué. Réessayez ou écrivez-moi par email.",
+        message: 'L’envoi a échoué. Réessayez ou écrivez-moi par e-mail.',
       }
     }
 
@@ -96,7 +96,7 @@ export async function submitContact(
     console.error('[contact] unexpected error', err)
     return {
       status: 'error',
-      message: "L'envoi a échoué. Réessayez ou écrivez-moi par email.",
+      message: 'L’envoi a échoué. Réessayez ou écrivez-moi par e-mail.',
     }
   }
 }

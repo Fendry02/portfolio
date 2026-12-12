@@ -58,7 +58,7 @@ export const caseStudies = [
       'Electreau Lyon, site vitrine d’un électricien lyonnais\u00a0: services, avis, zones d’intervention et contact réunis dans un parcours court, pensé pour mobile.',
     title: 'Electreau Lyon',
     client: 'Electreau Lyon',
-    scope: "Site vitrine d'électricien",
+    scope: 'Site vitrine d’électricien',
     sector: 'Artisan électricien',
     city: 'Lyon',
     challenge:

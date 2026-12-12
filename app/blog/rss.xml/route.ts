@@ -36,7 +36,7 @@ export async function GET() {
     <rss version="2.0">
       <channel>
         <title>${escapeXml(siteConfig.name)} — Blog</title>
-        <description>Conseils n8n et création de site web de ${escapeXml(siteConfig.name)}.</description>
+        <description>Guides n8n et création de site web de ${escapeXml(siteConfig.name)}.</description>
         <link>${absoluteUrl('/blog')}</link>
         <lastBuildDate>${lastBuildDate}</lastBuildDate>${items}
       </channel>

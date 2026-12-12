@@ -24,9 +24,9 @@ import {
 } from '@/app/lib/seo'
 
 const pagePath = serviceRoutes.automationN8nLyon
-const pageTitle = 'Automatisation n8n à Lyon'
+const pageTitle = 'Solutions IA et automatisation n8n à Lyon'
 const pageDescription =
-  'Automatisation n8n à Lyon\u00a0: connectez CRM, formulaires et outils métier. Audit des processus, workflows sur mesure, supervision et devis adapté à votre PME.'
+  'Solutions IA et automatisation n8n à Lyon\u00a0: assistants IA et workflows reliés à votre CRM, vos formulaires et vos outils métier. Audit, mise en place et supervision.'
 
 const useCases = [
   {
@@ -39,7 +39,7 @@ const useCases = [
   },
   {
     title: 'Support et communication',
-    text: 'Trier les messages entrants, préparer des réponses, créer des tickets et suivre les demandes sans perdre le contexte.',
+    text: 'Un assistant IA trie les messages entrants et prépare des réponses à valider. Les tickets sont créés et les demandes suivies sans perdre le contexte.',
   },
   {
     title: 'Données et reporting',
@@ -49,7 +49,7 @@ const useCases = [
 
 const deliverables = [
   'Cartographie du processus et des gains attendus',
-  'Workflow n8n documenté et versionné',
+  'Assistants IA et workflows n8n documentés et versionnés',
   'Connexions API, webhooks et outils métier',
   'Gestion des erreurs, reprises et alertes',
   'Intégration IA seulement quand elle est pertinente',
@@ -100,7 +100,7 @@ const faqItems = [
   {
     question: 'Quelles tâches peut-on automatiser avec n8n\u00a0?',
     answer:
-      'n8n est adapté aux processus qui font circuler des données entre plusieurs outils\u00a0: formulaires, CRM, emails, bases de données, facturation, support, reporting ou API métier. Je commence par vérifier que le volume et la fréquence justifient réellement l’automatisation.',
+      'n8n est adapté aux processus qui font circuler des données entre plusieurs outils\u00a0: formulaires, CRM, e-mails, bases de données, facturation, support, reporting ou API métier. Je commence par vérifier que le volume et la fréquence justifient réellement l’automatisation.',
   },
   {
     question: 'Faut-il remplacer les outils déjà en place\u00a0?',
@@ -142,7 +142,7 @@ const pageJsonLd = createJsonLdGraph([
   createBreadcrumbJsonLd([
     { name: 'Accueil', path: '/' },
     { name: 'Services', path: '/services' },
-    { name: 'Automatisation n8n à Lyon', path: pagePath },
+    { name: pageTitle, path: pagePath },
   ]),
 ])
 
@@ -164,14 +164,14 @@ export default function AutomationN8nLyonPage() {
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-16 pt-8 lg:grid-cols-[1.04fr_0.96fr] lg:gap-20 lg:px-10 lg:pb-28 lg:pt-16">
           <div className="qclay-reveal-stack qclay-reveal-stack--hero flex flex-col justify-center">
             <h1 className="text-[clamp(2.25rem,6vw,4.25rem)] font-semibold leading-[1.05] tracking-tight">
-              Automatisation n8n à Lyon.
+              Solutions IA et automatisation n8n à Lyon.
             </h1>
             <p className={`mt-6 ${bodyText} md:text-lg md:leading-8`}>
-              Je suis Benoit Bruynbroeck, développeur web freelance à Lyon
-              spécialisé dans les intégrations. Je conçois des workflows n8n sur
-              mesure pour connecter vos outils, fiabiliser les échanges de
-              données et automatiser les tâches répétitives, sans perdre le
-              contrôle de vos processus.
+              Je suis Benoit Bruynbroeck, développeur web freelance à Lyon. Je
+              me sers de l’IA tous les jours en production. Je conçois des
+              assistants IA et des workflows n8n sur mesure pour connecter vos
+              outils, fiabiliser les échanges de données et automatiser les
+              tâches répétitives, sans perdre le contrôle de vos processus.
             </p>
             <div className="mt-8 flex flex-col gap-2.5 sm:flex-row">
               <Link href="/#contact" className={btnBlue}>
@@ -186,7 +186,7 @@ export default function AutomationN8nLyonPage() {
 
           <div
             role="img"
-            aria-label="Exemple de workflow n8n reliant un formulaire et des emails à une base de données et des actions automatisées"
+            aria-label="Exemple de workflow n8n reliant un formulaire et des e-mails à une base de données et des actions automatisées"
             className="qclay-reveal-stack rounded-xl border border-base-300 bg-base-100 p-5 shadow-[0_20px_60px_oklch(20.8%_0.042_265.755/0.08)] sm:p-7"
           >
             <div className="flex items-center justify-between border-b border-base-300 pb-4">
@@ -220,7 +220,7 @@ export default function AutomationN8nLyonPage() {
                     strokeWidth={1.5}
                     className="shrink-0 text-[color:var(--brand-blue-strong)]"
                   />
-                  Emails
+                  E-mails
                 </div>
               </div>
 
@@ -264,14 +264,14 @@ export default function AutomationN8nLyonPage() {
       <section className="qclay-section qclay-scroll-reveal cv-auto py-16 lg:py-20">
         <div className="mx-auto flex max-w-6xl px-6 lg:px-10 flex-col justify-between gap-5 sm:flex-row sm:items-center">
           <p className="max-w-2xl text-base leading-7 text-base-content/65">
-            Découvrez les projets où la clarté du parcours et des informations a
-            été déterminante.
+            Chaque flux part d’un processus réel. Voyez d’abord à quoi ressemble
+            un flux type, du formulaire au CRM.
           </p>
           <Link
-            href="/realisations"
+            href="#exemple"
             className="interactive shrink-0 text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
           >
-            Voir les réalisations →
+            Voir l’exemple →
           </Link>
         </div>
       </section>
@@ -306,7 +306,10 @@ export default function AutomationN8nLyonPage() {
         </div>
       </section>
 
-      <section className="qclay-section py-20 lg:py-28">
+      <section
+        id="exemple"
+        className="qclay-section scroll-mt-24 py-20 lg:py-28"
+      >
         <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <h2 className={`max-w-3xl ${sectionTitle}`}>
             Exemple&nbsp;: du formulaire au CRM.

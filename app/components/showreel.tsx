@@ -180,7 +180,9 @@ export default function Showreel() {
 
         {/* End screen: the video's final CTA, made clickable */}
         <div className="qclay-showreel-end" inert={!isEnded}>
-          <p className="qclay-showreel-end-kicker">Réponse sous 24h ouvrées</p>
+          <p className="qclay-showreel-end-kicker">
+            Réponse sous 24&nbsp;h ouvrées
+          </p>
           <p className="qclay-showreel-end-title">Un projet en tête&nbsp;?</p>
           <div className="qclay-showreel-end-actions">
             <a

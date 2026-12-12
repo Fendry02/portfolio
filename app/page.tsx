@@ -5,7 +5,7 @@ import citizenplane from '@/public/works/citizenplane.webp'
 import businessDecision from '@/public/works/business-decision-mark.webp'
 import openclassrooms from '@/public/works/openclassrooms.webp'
 import electreau from '@/public/works/electreau.png'
-import petitnid from '@/public/works/petitnid.png'
+import maraLogo from '@/public/works/mara-logo.webp'
 import viko from '@/public/works/viko.jpg'
 import OffersAccordion from './components/offers-accordion'
 import ContactForm from './components/contact-form'
@@ -49,7 +49,7 @@ const offers: Offer[] = [
     icon: 'ai',
     href: serviceRoutes.automationN8nLyon,
     linkLabel: 'Découvrir les solutions IA et n8n',
-    title: 'Solutions IA et automatisation',
+    title: 'Solutions IA et automatisation n8n',
     desc: 'Des assistants et des workflows n8n qui prennent en charge vos tâches répétitives.',
     detail:
       'Je me sers de l’IA tous les jours en production. Je regarde vos tâches, puis je construis des assistants et des automatisations reliés à vos outils, pour une entreprise comme pour un particulier.',
@@ -149,16 +149,16 @@ const trustLogos: TrustEntry[] = [
     proof: 'Site local pensé pour les demandes qualifiées',
   },
   {
-    name: 'Petit Nid',
-    src: petitnid,
-    href: 'https://petitnid.app',
-    proof: 'Application iOS et Android, site produit',
-  },
-  {
     name: 'Chez Viko',
     src: viko,
     href: 'https://chezviko.fr',
     proof: 'Vitrine restaurant, infos pratiques immédiates',
+  },
+  {
+    name: 'Mara Lingerie',
+    src: maraLogo,
+    href: 'https://mara-lingerie.fr',
+    proof: 'Boutique Shopify bilingue et stratégie de lancement',
   },
 ]
 
@@ -244,8 +244,8 @@ export default async function Home() {
             Ils m’ont fait confiance.
           </h2>
           <p className={`mt-6 max-w-2xl ${leadText}`}>
-            Des startups, des grands comptes et des artisans lyonnais avec qui
-            j’ai travaillé.
+            Des startups, des grands comptes, des artisans lyonnais et des
+            marques qui se lancent, avec qui j’ai travaillé.
           </p>
           <div className="qclay-logo-row mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {trustLogos.map((entry) => (
@@ -379,7 +379,7 @@ export default async function Home() {
             <ContactForm />
 
             <p className="qclay-contact-links mt-6 text-center text-base">
-              Vous préférez l’email&nbsp;?{' '}
+              Vous préférez l’e-mail&nbsp;?{' '}
               <a
                 href="mailto:bruy.benoit@gmail.com"
                 className="font-medium text-[color:var(--brand-blue-strong)] hover:underline"

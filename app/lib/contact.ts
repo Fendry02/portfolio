@@ -49,7 +49,7 @@ export function buildHtml(input: ContactInput): string {
   return [
     '<h2>Nouveau message depuis bbenoit.fr</h2>',
     `<p><strong>Nom\u00a0:</strong> ${escapeHtml(name)}</p>`,
-    `<p><strong>Email\u00a0:</strong> ${escapeHtml(email)}</p>`,
+    `<p><strong>E-mail\u00a0:</strong> ${escapeHtml(email)}</p>`,
     `<p><strong>Type de projet\u00a0:</strong> ${escapeHtml(projectType)}</p>`,
     '<p><strong>Message\u00a0:</strong></p>',
     `<p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>`,

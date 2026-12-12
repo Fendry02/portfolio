@@ -30,11 +30,14 @@ const socials = [
 const navLinks = [
   { label: 'Accueil', href: '/' },
   { label: 'Tous les services', href: '/services' },
-  { label: 'Création de site web', href: serviceRoutes.websiteCreationLyon },
-  { label: 'Application web sur mesure', href: serviceRoutes.customAppLyon },
-  { label: 'Automatisation n8n', href: serviceRoutes.automationN8nLyon },
+  {
+    label: 'Solutions IA et automatisation n8n',
+    href: serviceRoutes.automationN8nLyon,
+  },
+  { label: 'Site web vitrine', href: serviceRoutes.websiteCreationLyon },
+  { label: 'Application web et mobile', href: serviceRoutes.customAppLyon },
   { label: 'Formation IA', href: serviceRoutes.aiTrainingLyon },
-  { label: 'Portfolio', href: '/realisations' },
+  { label: 'Réalisations', href: '/realisations' },
   { label: 'Guides', href: '/blog' },
   { label: 'Parcours', href: '/jobs' },
   { label: 'Contact', href: '/#contact' },

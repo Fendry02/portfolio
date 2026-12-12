@@ -185,7 +185,9 @@ export default function ServicePage({
           <div className="mx-auto max-w-6xl px-6 lg:px-10">
             <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
               <h2 className={`max-w-2xl ${sectionTitle}`}>
-                Un projet mené avec cette approche.
+                {relatedCaseStudies.length > 1
+                  ? 'Des projets menés avec cette approche.'
+                  : 'Un projet mené avec cette approche.'}
               </h2>
               <Link
                 href="/realisations"

@@ -53,8 +53,8 @@ export default function ConfidentialitePage() {
         <section className="space-y-3">
           <h2 className={heading}>Données collectées et finalité</h2>
           <p className={body}>
-            Le formulaire de contact collecte votre nom, votre adresse email, le
-            type de projet et le contenu de votre message. Ces données sont
+            Le formulaire de contact collecte votre nom, votre adresse e-mail,
+            le type de projet et le contenu de votre message. Ces données sont
             utilisées uniquement pour traiter votre demande et vous répondre.
             Aucune donnée n’est vendue ni utilisée à des fins publicitaires.
           </p>
@@ -72,7 +72,7 @@ export default function ConfidentialitePage() {
           <h2 className={heading}>Destinataires et sous-traitants</h2>
           <p className={body}>
             Vos messages sont reçus directement par {siteConfig.name}.
-            L’acheminement des emails est assuré par Brevo, et l’hébergement du
+            L’acheminement des e-mails est assuré par Brevo, et l’hébergement du
             site par Vercel. Ces prestataires n’utilisent vos données que pour
             fournir leur service.
           </p>

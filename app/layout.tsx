@@ -133,7 +133,7 @@ export const metadata: Metadata = {
       'application/rss+xml': [
         {
           url: '/blog/rss.xml',
-          title: 'Articles de Benoit Bruynbroeck',
+          title: 'Guides de Benoit Bruynbroeck',
         },
       ],
     },
