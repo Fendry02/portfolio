@@ -98,7 +98,7 @@ export default function ServicePage({
             </div>
           </div>
 
-          <div className="qclay-reveal-stack qclay-service-visual flex min-h-72 items-center justify-center rounded-2xl bg-base-200/60 p-8 text-[color:var(--brand-blue-strong)] sm:min-h-80 lg:min-h-96">
+          <div className="qclay-reveal-stack flex min-h-72 items-center justify-center rounded-2xl bg-base-200/60 p-8 text-[color:var(--brand-blue-strong)] sm:min-h-80 lg:min-h-96">
             {visual}
           </div>
         </div>
