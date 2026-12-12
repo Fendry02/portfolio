@@ -91,10 +91,10 @@ const pages = [
   },
   {
     path: '/services/automatisation-n8n-lyon',
-    title: 'Automatisation n8n à Lyon | Benoit Bruynbroeck',
+    title: 'Solutions IA et automatisation n8n à Lyon',
     canonical: `${siteUrl}/services/automatisation-n8n-lyon`,
-    descriptionIncludes: 'Automatisation n8n à Lyon',
-    h1Includes: 'Automatisation n8n à Lyon',
+    descriptionIncludes: 'automatisation n8n à Lyon',
+    h1Includes: 'automatisation n8n à Lyon',
     contentIncludes: ['développeur web freelance', 'Benoit Bruynbroeck'],
     requiredInternalLinks: [
       '/services/application-web-sur-mesure-lyon',
@@ -119,10 +119,10 @@ const pages = [
   },
   {
     path: '/services/application-web-sur-mesure-lyon',
-    title: 'Application web sur mesure à Lyon | Benoit Bruynbroeck',
+    title: 'Application web et mobile sur mesure à Lyon',
     canonical: `${siteUrl}/services/application-web-sur-mesure-lyon`,
-    descriptionIncludes: 'Application web sur mesure à Lyon',
-    h1Includes: 'Application web sur mesure à Lyon',
+    descriptionIncludes: 'Application web et mobile sur mesure à Lyon',
+    h1Includes: 'Application web et mobile sur mesure à Lyon',
     contentIncludes: ['processus métier', 'Petit Nid'],
     requiredInternalLinks: [
       '/services/automatisation-n8n-lyon',
@@ -248,10 +248,10 @@ const pages = [
   },
   {
     path: '/blog',
-    title: 'Conseils n8n et création de site web | Benoit Bruynbroeck',
+    title: 'Guides n8n et création de site web | Benoit Bruynbroeck',
     canonical: `${siteUrl}/blog`,
     descriptionIncludes: 'automatisation n8n',
-    h1Includes: 'Conseils n8n',
+    h1Includes: 'Guides n8n',
     contentIncludes: [
       'Automatiser un processus avec n8n sans créer une boîte noire',
       'Créer un site web à Lyon qui aide vraiment à prendre contact',
