@@ -1,22 +1,36 @@
 import Image, { type StaticImageData } from 'next/image'
 
 import electreauLogo from '@/public/works/electreau.png'
+import maraLogo from '@/public/works/mara-logo.webp'
 import vikoLogo from '@/public/works/viko.jpg'
 
 type Testimonial = {
   quote: string
   name: string
-  role: string
+  role?: string
   company: string
   logo: StaticImageData
   logoAlt: string
   siteHref: string
   siteLabel: string
+  /** Spans the full row above the others. */
+  featured?: boolean
 }
 
 const accent = 'var(--brand-blue)'
 
 const testimonials: Testimonial[] = [
+  {
+    quote:
+      'Je suis super contente d’avoir rencontré Benoit, qui m’a aidée au-delà de la simple demande et m’a accompagnée sur la stratégie de lancement d’entreprise.',
+    name: 'Sandra',
+    company: 'Mara Lingerie',
+    logo: maraLogo,
+    logoAlt: 'Logo Mara Lingerie',
+    siteHref: 'https://mara-lingerie.fr',
+    siteLabel: 'mara-lingerie.fr',
+    featured: true,
+  },
   {
     quote:
       'Le site nous donne une image plus professionnelle et facilite les premiers échanges avec les clients.',
@@ -56,8 +70,8 @@ export default function Testimonials() {
             Ce qu’en disent mes clients.
           </h2>
           <p className="mt-6 max-w-2xl text-base leading-7 text-base-content/70 md:text-lg md:leading-8">
-            Des retours de dirigeants de PME locales que j’ai accompagnés sur
-            leur présence en ligne.
+            Des retours de clients que j’ai accompagnés, sur leur site comme sur
+            le lancement de leur activité.
           </p>
         </div>
 
@@ -68,7 +82,9 @@ export default function Testimonials() {
           {testimonials.map((testimonial) => (
             <figure
               key={`${testimonial.name}-${testimonial.company}`}
-              className="qclay-voice relative flex h-full flex-col p-7 sm:p-9"
+              className={`qclay-voice relative flex h-full flex-col p-7 sm:p-9 ${
+                testimonial.featured ? 'md:col-span-2' : ''
+              }`}
             >
               <span
                 aria-hidden="true"
@@ -93,7 +109,9 @@ export default function Testimonials() {
                     {testimonial.name}
                   </span>
                   <span className="block text-base-content/65">
-                    {testimonial.role}, {testimonial.company}
+                    {testimonial.role
+                      ? `${testimonial.role}, ${testimonial.company}`
+                      : testimonial.company}
                   </span>
                 </span>
                 <a

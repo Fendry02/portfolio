@@ -157,6 +157,16 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
               </dd>
             </div>
           </dl>
+          {caseStudy.testimonial ? (
+            <figure className="lg:col-start-2">
+              <blockquote className="font-display text-[clamp(1.375rem,2.2vw,1.75rem)] font-medium leading-snug tracking-[-0.015em] text-base-content">
+                «&nbsp;{caseStudy.testimonial.quote}&nbsp;»
+              </blockquote>
+              <figcaption className="mt-4 text-sm font-medium text-base-content/65">
+                {caseStudy.testimonial.name}
+              </figcaption>
+            </figure>
+          ) : null}
           <div className="flex flex-wrap gap-x-6 gap-y-3 lg:col-start-2">
             <a
               href={caseStudy.href}

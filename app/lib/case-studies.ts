@@ -24,6 +24,8 @@ export type CaseStudy = {
   productPage?: '/quoiporter'
   relatedService: RelatedService
   publishedAt: string
+  /** The client's own words, quoted as given. */
+  testimonial?: { quote: string; name: string }
 }
 
 export const caseStudies = [
@@ -156,16 +158,26 @@ export const caseStudies = [
     challenge:
       'Lancer une marque de lingerie grande taille en ligne et donner envie avant même la première collection.',
     solution:
-      'Une boutique Shopify bilingue, à l’identité chaude et soignée, avec une page d’attente qui recueille les e-mails pour l’invitation au lancement.',
+      'Une boutique Shopify bilingue, à l’identité chaude et soignée, avec une page d’attente qui recueille les e-mails pour l’invitation au lancement. J’ai aussi accompagné Sandra sur sa stratégie de lancement.',
     impact:
       'La boutique est prête à ouvrir, et les premières clientes peuvent déjà s’inscrire pour être prévenues.',
-    stack: ['Shopify', 'Français / anglais', 'Page de pré-lancement'],
+    stack: [
+      'Shopify',
+      'Français / anglais',
+      'Page de pré-lancement',
+      'Stratégie de lancement',
+    ],
     image: '/works/mara-capture.webp',
     imageAlt:
       'Capture de la page de pré-lancement de Mara Lingerie, lingerie grande taille née à Marrakech',
     href: 'https://mara-lingerie.fr',
     relatedService: '/services/creation-site-web-lyon',
     publishedAt: '2026-12-12',
+    testimonial: {
+      quote:
+        'Je suis super contente d’avoir rencontré Benoit, qui m’a aidée au-delà de la simple demande et m’a accompagnée sur la stratégie de lancement d’entreprise.',
+      name: 'Sandra, Mara Lingerie',
+    },
   },
 ] as const satisfies readonly CaseStudy[]
 
