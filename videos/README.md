@@ -24,9 +24,13 @@ npx hyperframes render --fps 60 --quality delivery -o renders/video.mp4
 ## Mettre à jour le site
 
 ```bash
-ffmpeg -y -i renders/video.mp4 -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p \
-  -c:a aac -b:a 192k -movflags +faststart ../../public/video/bbenoit-showreel.mp4
+ffmpeg -y -i renders/video.mp4 -c:v libx264 -preset veryslow -crf 25 -tune animation \
+  -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart ../../public/video/bbenoit-showreel.mp4
 ffmpeg -y -ss 3.52 -i renders/video.mp4 -frames:v 1 -q:v 2 ../../public/video/showreel-poster.jpg
 ```
 
 Pour la version verticale : `bbenoit-showreel-4x5.mp4` et `showreel-poster-4x5.jpg`.
+
+CRF 25 garde un VMAF d'environ 95 face au rendu (différence invisible) pour
+~40 % de poids en moins que CRF 22. L'AV1 n'apporte presque rien sur ces
+vidéos : inutile d'ajouter une seconde source.
