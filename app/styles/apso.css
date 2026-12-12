@@ -355,21 +355,11 @@
   );
 }
 
-/* What the light falls on. The title sits a step darker than the page's
-   white, as if in a dim room; a light layer above the content then
-   brightens whatever is under the beam. Color-dodge divides by the light,
-   so it acts like light on a surface: bright things (the title, the pills,
-   the buttons) light up a lot, the near-black page barely moves. A split
-   hero keeps its title off to the side, out of the beam, so it is left
-   unlit at full white. */
-.apso-hero:not(.apso-hero--split) .apso-h1 {
-  color: color-mix(
-    in oklch,
-    var(--color-base-content) 74%,
-    var(--surface-page)
-  );
-}
-
+/* What the light falls on. The title stays at full white; a light layer
+   above the content brightens whatever is under the beam. Color-dodge
+   divides by the light, so it acts like light on a surface: bright things
+   (the pills, the buttons) light up a lot, the near-black page barely
+   moves. */
 .apso-hero::after {
   position: absolute;
   z-index: 1;
