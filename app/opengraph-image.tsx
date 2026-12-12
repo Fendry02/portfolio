@@ -51,7 +51,7 @@ export default function OpengraphImage() {
             letterSpacing: -2,
           }}
         >
-          Sites web, applications et automatisations n8n.
+          Sites web, applications et solutions IA.
         </div>
         <div
           style={{

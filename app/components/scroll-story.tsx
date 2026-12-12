@@ -42,9 +42,9 @@ export default function ScrollStory() {
               <RevealWords segments={headline} baseDelayMs={80} stepMs={34} />
             </h1>
             <p className="mt-7 max-w-xl text-base leading-7 text-base-content/72 md:text-lg md:leading-8">
-              Je suis Benoit Bruynbroeck. Je crée des sites vitrines,
-              applications métier et automatisations n8n pour les PME et
-              indépendants. Depuis Lyon, je vous accompagne du cadrage à la mise
+              Je suis Benoit Bruynbroeck. Je crée des sites, des applications et
+              des solutions d’IA sur mesure pour les entreprises et les
+              particuliers. Depuis Lyon, je vous accompagne du cadrage à la mise
               en ligne.
             </p>
             <a
@@ -70,7 +70,15 @@ export default function ScrollStory() {
               chemin le plus simple vers l’action.
             </p>
           </div>
-          <div className="qclay-story-services grid gap-3 sm:grid-cols-3">
+          <div className="qclay-story-services grid gap-x-6 gap-y-3 sm:grid-cols-2">
+            <div>
+              <strong>IA</strong>
+              <span>Des assistants qui travaillent pour vous.</span>
+            </div>
+            <div>
+              <strong>Automatisation</strong>
+              <span>Du temps rendu à votre équipe.</span>
+            </div>
             <div>
               <strong>Site</strong>
               <span>Une présence qui inspire confiance.</span>
@@ -78,10 +86,6 @@ export default function ScrollStory() {
             <div>
               <strong>App</strong>
               <span>Un outil qui suit votre métier.</span>
-            </div>
-            <div>
-              <strong>Automatisation</strong>
-              <span>Du temps rendu à votre équipe.</span>
             </div>
           </div>
         </div>
@@ -115,8 +119,9 @@ export default function ScrollStory() {
               ans à livrer des produits utiles.
             </h2>
             <p className="mt-7 max-w-lg text-base leading-7 text-base-content/72 md:text-lg md:leading-8">
-              Avec un objectif clair&nbsp;: des clients, du chiffre ou du temps
-              gagné. Puis je vous laisse la main sur une solution durable.
+              Je maîtrise l’IA et je m’en sers tous les jours en production. Je
+              sais où elle fait gagner du temps, et où elle n’a rien à faire.
+              Ensuite, je vous laisse la main.
             </p>
           </div>
         </div>

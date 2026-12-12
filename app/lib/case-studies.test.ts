@@ -6,7 +6,14 @@ import { caseStudies, getCaseStudyBySlug } from './case-studies.ts'
 test('case studies expose unique, complete routes for proof pages', () => {
   assert.deepEqual(
     caseStudies.map((caseStudy) => caseStudy.slug),
-    ['petit-nid', 'electreau-lyon', 'chez-viko', 'quoiporter'],
+    [
+      'petit-nid',
+      'electreau-lyon',
+      'chez-viko',
+      'quoiporter',
+      'arttent',
+      'mara-lingerie',
+    ],
   )
   assert.equal(
     new Set(caseStudies.map((caseStudy) => caseStudy.slug)).size,

@@ -32,89 +32,83 @@ type Offer = {
   accent: string
   /** Text-safe shade of the accent (≥4.5:1 on the tinted open row). */
   ink: string
-  icon: 'website' | 'app' | 'automation' | 'training'
+  icon: 'ai' | 'website' | 'app' | 'training'
+  /** The service page this offer details, for visitors and crawlers. */
+  href: string
+  linkLabel: string
   title: string
   desc: string
   detail: string
   bullets: string[]
-  examples: string[]
 }
 
 const offers: Offer[] = [
   {
+    accent: 'var(--brand-violet)',
+    ink: 'var(--brand-violet-ink)',
+    icon: 'ai',
+    href: serviceRoutes.automationN8nLyon,
+    linkLabel: 'Découvrir les solutions IA et n8n',
+    title: 'Solutions IA et automatisation',
+    desc: 'Des assistants et des workflows n8n qui prennent en charge vos tâches répétitives.',
+    detail:
+      'Je me sers de l’IA tous les jours en production. Je regarde vos tâches, puis je construis des assistants et des automatisations reliés à vos outils, pour une entreprise comme pour un particulier.',
+    bullets: [
+      'Audit des usages et gains attendus',
+      'Assistants IA sur vos propres données',
+      'Workflows n8n et intégrations API',
+      'Suivi, documentation et maintenance',
+    ],
+  },
+  {
     accent: 'var(--brand-blue)',
     ink: 'var(--brand-blue-strong)',
     icon: 'website',
+    href: serviceRoutes.websiteCreationLyon,
+    linkLabel: 'Découvrir la création de site web',
     title: 'Site web vitrine',
-    desc: 'Une présence en ligne claire et rapide qui inspire confiance et déclenche la prise de contact.',
+    desc: 'Une présence en ligne claire, qui inspire confiance et fait venir les demandes.',
     detail:
-      'Un site clair et rapide, pensé pour convertir vos visiteurs en prospects. Je m’occupe de tout, du design à la mise en ligne, pour une présence professionnelle qui vous ressemble.',
+      'Un site rapide et lisible, pensé pour qu’on vous contacte. Je m’occupe de tout, du design à la mise en ligne, référencement compris.',
     bullets: [
-      'Design responsive sur mesure',
-      'Optimisation SEO & performance',
-      'Formulaire de contact & analytics',
-      'Hébergement & mise en ligne',
-    ],
-    examples: [
-      'Le site d’un cabinet (kiné, avocat, architecte) avec prise de rendez-vous',
-      'La vitrine d’un artisan ou restaurant avec galerie, menu et formulaire de contact',
+      'Design sur mesure, adapté au mobile',
+      'Référencement et performance',
+      'Formulaire de contact et statistiques',
+      'Hébergement et mise en ligne',
     ],
   },
   {
     accent: 'var(--brand-mint)',
     ink: 'var(--brand-mint-ink)',
     icon: 'app',
+    href: serviceRoutes.customAppLyon,
+    linkLabel: 'Découvrir l’offre application',
     title: 'Application web et mobile',
-    desc: 'Un outil sur mesure, web et mobile, conçu pour répondre à un besoin métier spécifique et s’intégrer à votre activité.',
+    desc: 'Un outil sur mesure, sur le web et sur mobile, pour un besoin métier précis.',
     detail:
-      'Une application taillée pour votre métier, accessible sur le web comme sur mobile, qui s’intègre à vos outils existants et évolue avec votre activité.',
+      'Un outil fait pour votre métier, relié à vos logiciels, qui marche aussi bien au bureau que sur le terrain. L’IA y entre quand elle sert vraiment.',
     bullets: [
-      'Cadrage du besoin & des parcours',
-      'Espace utilisateur & back-office',
-      'Intégrations & API tierces',
+      'Cadrage du besoin et des parcours',
+      'Espace utilisateur et back-office',
+      'Intégrations, API et fonctions IA',
       'Déploiement web et mobile',
-    ],
-    examples: [
-      'Un outil de gestion de plannings pour une équipe terrain',
-      'Une application de mise en devis rapide pour un menuisier',
-    ],
-  },
-  {
-    accent: 'var(--brand-violet)',
-    ink: 'var(--brand-violet-ink)',
-    icon: 'automation',
-    title: 'Automatisation n8n et IA',
-    desc: 'Je connecte vos outils avec n8n et automatise les tâches répétitives qui freinent votre activité.',
-    detail:
-      'J’analyse vos processus, puis je conçois des workflows n8n fiables pour faire circuler les données, déclencher les bonnes actions et intégrer l’IA quand elle apporte une valeur réelle.',
-    bullets: [
-      'Audit des processus & gains attendus',
-      'Workflows n8n & intégrations API',
-      'Gestion des erreurs & supervision',
-      'Documentation & maintenance',
-    ],
-    examples: [
-      'Synchroniser un formulaire, le CRM et les relances commerciales',
-      'Trier les demandes entrantes et alerter automatiquement la bonne équipe',
     ],
   },
   {
     accent: 'var(--brand-amber)',
     ink: 'var(--brand-amber-ink)',
     icon: 'training',
+    href: serviceRoutes.aiTrainingLyon,
+    linkLabel: 'Découvrir la formation IA',
     title: 'Formation IA',
-    desc: 'Je forme vos équipes à utiliser l’IA au quotidien, concrètement et sans jargon.',
+    desc: 'Je vous forme, vous ou votre équipe, à utiliser l’IA au quotidien.',
     detail:
-      'Des sessions pratiques pour rendre vos équipes autonomes avec l’IA, adaptées à votre secteur et à vos cas d’usage réels, du débutant au plus avancé.',
+      'Des séances pratiques, en équipe ou en individuel, pour savoir quoi demander à l’IA, comment vérifier ses réponses et quand s’en passer.',
     bullets: [
-      'Ateliers adaptés à vos métiers',
-      'Cas d’usage concrets & prompts',
-      'Bonnes pratiques & limites',
-      'Support & suivi post-formation',
-    ],
-    examples: [
-      'Former une équipe marketing à rédiger plus vite avec l’IA',
-      'Atelier «\u00a0prompts\u00a0» pour automatiser les réponses du support client',
+      'Ateliers en équipe ou en individuel',
+      'Vos cas d’usage réels',
+      'Bonnes pratiques et limites',
+      'Suivi après la formation',
     ],
   },
 ]
@@ -158,7 +152,7 @@ const trustLogos: TrustEntry[] = [
     name: 'Petit Nid',
     src: petitnid,
     href: 'https://petitnid.app',
-    proof: 'Produit mobile et expérience d’inscription',
+    proof: 'Application iOS et Android, site produit',
   },
   {
     name: 'Chez Viko',
@@ -229,8 +223,8 @@ export default async function Home() {
               </h2>
             </div>
             <p className="max-w-sm text-base leading-7 text-base-content/65 md:pb-2">
-              Sites, applications, automatisations n8n et formation IA&nbsp;:
-              l’essentiel de ce que je construis, en une vidéo.
+              Solutions IA, sites, applications et formation&nbsp;: l’essentiel
+              de ce que je construis, en une vidéo.
             </p>
           </div>
 
@@ -301,91 +295,20 @@ export default async function Home() {
               Quatre services, un seul interlocuteur.
             </h2>
             <p className={`mt-6 max-w-2xl ${leadText}`}>
-              J’accompagne les PME et indépendants à Lyon&nbsp;: création de
-              site vitrine, application métier, automatisation n8n et formation
-              IA. Chaque service commence par votre besoin et un périmètre
+              J’accompagne les entreprises et les particuliers, à Lyon et à
+              distance&nbsp;: solutions IA, site vitrine, application métier et
+              formation. Chaque projet commence par votre besoin et un périmètre
               clair.
             </p>
           </div>
 
           <OffersAccordion offers={offers} />
 
-          <div className="qclay-flow-routes mt-12 grid md:grid-cols-2">
-            <article className="qclay-flow-route p-6 sm:p-8">
-              <h3 className="font-display text-lg font-semibold tracking-tight">
-                Création de site web à Lyon
-              </h3>
-              <p className="mt-1.5 text-base leading-7 text-base-content/65">
-                Ma façon de cadrer, développer et référencer un site
-                professionnel local.
-              </p>
-              <Link
-                href={serviceRoutes.websiteCreationLyon}
-                className="interactive mt-4 inline-block text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
-              >
-                Découvrir la création de site web à Lyon
-                {'\u00a0'}
-                <span aria-hidden="true">→</span>
-              </Link>
-            </article>
-
-            <article className="qclay-flow-route p-6 sm:p-8">
-              <h3 className="font-display text-lg font-semibold tracking-tight">
-                Automatisation n8n à Lyon
-              </h3>
-              <p className="mt-1.5 text-base leading-7 text-base-content/65">
-                Des workflows fiables pour connecter vos outils et supprimer les
-                tâches répétitives.
-              </p>
-              <Link
-                href={serviceRoutes.automationN8nLyon}
-                className="interactive mt-4 inline-block text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
-              >
-                Découvrir l’automatisation n8n à Lyon
-                {'\u00a0'}
-                <span aria-hidden="true">→</span>
-              </Link>
-            </article>
-            <article className="qclay-flow-route p-6 sm:p-8">
-              <h3 className="font-display text-lg font-semibold tracking-tight">
-                Application web sur mesure à Lyon
-              </h3>
-              <p className="mt-1.5 text-base leading-7 text-base-content/65">
-                Un outil métier adapté à vos utilisateurs, vos données et vos
-                logiciels existants.
-              </p>
-              <Link
-                href={serviceRoutes.customAppLyon}
-                className="interactive mt-4 inline-block text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
-              >
-                Découvrir le développement d’application à Lyon
-                {'\u00a0'}
-                <span aria-hidden="true">→</span>
-              </Link>
-            </article>
-            <article className="qclay-flow-route p-6 sm:p-8">
-              <h3 className="font-display text-lg font-semibold tracking-tight">
-                Formation IA à Lyon
-              </h3>
-              <p className="mt-1.5 text-base leading-7 text-base-content/65">
-                Des ateliers pratiques pour utiliser l’IA dans les tâches
-                quotidiennes et vérifier ses résultats.
-              </p>
-              <Link
-                href={serviceRoutes.aiTrainingLyon}
-                className="interactive mt-4 inline-block text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
-              >
-                Découvrir la formation IA pour votre équipe
-                {'\u00a0'}
-                <span aria-hidden="true">→</span>
-              </Link>
-            </article>
-          </div>
           <Link
             href="/services"
-            className="interactive mt-6 inline-flex text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
+            className="interactive mt-10 inline-flex text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
           >
-            Comparer les services web et automatisation →
+            Comparer tous les services →
           </Link>
         </div>
       </section>

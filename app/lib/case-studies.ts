@@ -30,7 +30,7 @@ export const caseStudies = [
   {
     slug: 'petit-nid',
     metaDescription:
-      'Petit Nid, application mobile de suivi bébé\u00a0: une page produit mobile-first qui explique l’app en quelques secondes et guide les parents vers l’inscription.',
+      'Petit Nid, application mobile de suivi bébé\u00a0: une page produit mobile-first qui explique l’app en quelques secondes et guide les parents vers le téléchargement.',
     title: 'Petit Nid',
     client: 'Petit Nid',
     scope: 'Projet fondateur, application mobile de suivi bébé',
@@ -39,13 +39,13 @@ export const caseStudies = [
     challenge:
       'Expliquer un produit sensible en quelques secondes, sans noyer de jeunes parents dans une logique de tableau de bord.',
     solution:
-      'Une page produit rassurante, mobile-first, qui met le bénéfice avant les fonctionnalités et guide vers l’inscription.',
+      'Une page produit rassurante, mobile-first, qui met le bénéfice avant les fonctionnalités et guide vers le téléchargement sur iOS et Android.',
     impact:
       'Une proposition lisible dès la première visite, un parcours clair et une base prête à évoluer.',
     stack: ['Next.js', 'React', 'TypeScript'],
     image: '/works/petitnid-capture.webp',
     imageAlt:
-      'Capture du site Petit Nid présentant une application mobile de suivi bébé',
+      'Capture du site Petit Nid\u00a0: «\u00a0C’est quand la prochaine sieste de bébé\u00a0?\u00a0», avec les liens App Store et Google Play',
     href: 'https://petitnid.app',
     relatedService: '/services/application-web-sur-mesure-lyon',
     publishedAt: '2026-08-11',
@@ -119,6 +119,53 @@ export const caseStudies = [
     productPage: '/quoiporter',
     relatedService: '/services/application-web-sur-mesure-lyon',
     publishedAt: '2026-08-26',
+  },
+  {
+    slug: 'arttent',
+    metaDescription:
+      'ArtTent, application iPhone qui transforme l’iPhone Duo posé en tente en cadre d’art\u00a0: chefs-d’œuvre ou photos, cadre doré, heure et météo.',
+    title: 'ArtTent',
+    client: 'ArtTent',
+    scope: 'Application iPhone qui transforme l’iPhone Duo en cadre d’art',
+    sector: 'Cadre d’art pour iPhone',
+    city: 'Disponible sur l’App Store',
+    challenge:
+      'Faire d’un iPhone posé en tente un vrai cadre d’exposition, beau de loin, sans noyer l’app sous les réglages.',
+    solution:
+      'Une app iPhone qui expose des chefs-d’œuvre ou vos photos dans un cadre doré, noyer ou noir, avec l’heure, la météo et une rotation en fondu.',
+    impact:
+      'Une exposition prête en quelques secondes, hors ligne, en français et en anglais, gratuite avec des expositions thématiques en achat unique.',
+    stack: ['SwiftUI', 'StoreKit', 'iPhone Duo', 'MET Norway'],
+    image: '/works/arttent-capture.webp',
+    imageAlt:
+      'Capture d’ArtTent affichant La Grande Vague de Kanagawa dans un cadre doré, avec l’heure et la météo',
+    href: 'https://apps.apple.com/fr/app/arttent-cadre-dart/id6832294724',
+    relatedService: '/services/application-web-sur-mesure-lyon',
+    publishedAt: '2026-12-12',
+  },
+  {
+    slug: 'mara-lingerie',
+    metaDescription:
+      'Mara Lingerie, marque de lingerie grande taille née à Marrakech\u00a0: une boutique Shopify en français et en anglais, ouverte d’abord en pré-lancement.',
+    title: 'Mara Lingerie',
+    client: 'Mara Lingerie',
+    scope:
+      'Boutique Shopify de lingerie grande taille, en français et en anglais',
+    sector: 'Boutique Shopify',
+    city: 'Lancement prochainement',
+    challenge:
+      'Lancer une marque de lingerie grande taille en ligne et donner envie avant même la première collection.',
+    solution:
+      'Une boutique Shopify bilingue, à l’identité chaude et soignée, avec une page d’attente qui recueille les e-mails pour l’invitation au lancement.',
+    impact:
+      'La boutique est prête à ouvrir, et les premières clientes peuvent déjà s’inscrire pour être prévenues.',
+    stack: ['Shopify', 'Français / anglais', 'Page de pré-lancement'],
+    image: '/works/mara-capture.webp',
+    imageAlt:
+      'Capture de la page de pré-lancement de Mara Lingerie, lingerie grande taille née à Marrakech',
+    href: 'https://mara-lingerie.fr',
+    relatedService: '/services/creation-site-web-lyon',
+    publishedAt: '2026-12-12',
   },
 ] as const satisfies readonly CaseStudy[]
 

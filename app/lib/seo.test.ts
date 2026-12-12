@@ -236,6 +236,8 @@ test('the route registry dates every static indexable route exactly once', () =>
     '/realisations/electreau-lyon',
     '/realisations/chez-viko',
     '/realisations/quoiporter',
+    '/realisations/arttent',
+    '/realisations/mara-lingerie',
     '/blog',
     '/quoiporter',
   ])

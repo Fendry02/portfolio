@@ -559,70 +559,333 @@
   );
 }
 
-/* ─── Vertical offers, themed per offer ──────────────────────────────── */
-.qclay-offer {
+/* ─── Offers: accordion on mobile, list + detail from lg ─────────────── */
+.qclay-svc-item {
+  border-color: oklch(20.8% 0.042 265.755 / 0.12);
+  background: var(--color-base-100);
   transition:
-    background-color var(--duration-base) var(--ease-out),
     border-color var(--duration-base) var(--ease-out),
     box-shadow var(--duration-base) var(--ease-out);
 }
 
-.qclay-offer-trigger {
+.qclay-svc-item.is-open {
+  border-color: color-mix(in oklch, var(--accent) 35%, transparent);
+  box-shadow: 0 20px 48px -28px oklch(20.8% 0.042 265.755 / 0.28);
+}
+
+.qclay-svc-trigger {
   touch-action: manipulation;
-  transition: background-color var(--duration-fast) var(--ease-out);
-}
-
-.qclay-offer-trigger:focus-visible {
-  outline: 2px solid color-mix(in oklch, var(--accent) 42%, transparent);
-  outline-offset: -4px;
-}
-
-.qclay-offer-trigger:active {
-  background-color: color-mix(in oklch, var(--accent) 9%, transparent);
-}
-
-.qclay-offer-icon,
-.qclay-offer-chevron {
   transition:
-    transform var(--duration-base) var(--ease-spring),
-    background-color var(--duration-base) var(--ease-spring);
+    background-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    transform var(--duration-press) var(--ease-out);
 }
 
-.qclay-offer-trigger:active .qclay-offer-icon {
-  transform: scale(0.96);
+.qclay-svc-trigger:focus-visible {
+  outline: 2px solid color-mix(in oklch, var(--accent) 60%, transparent);
+  outline-offset: 2px;
 }
 
-.qclay-offer.is-open .qclay-offer-chevron {
-  background-color: color-mix(in oklch, var(--accent) 11%, transparent);
+.qclay-svc-trigger:active {
+  transform: scale(0.99);
 }
 
-.qclay-offer-panel {
-  transform-origin: top;
+.qclay-svc-icon {
+  color: var(--accent);
+  background: color-mix(in oklch, var(--accent) 13%, transparent);
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out);
 }
 
-.qclay-offer.is-open {
-  background-color: color-mix(
-    in oklch,
-    var(--accent) 7%,
-    var(--color-base-100)
-  );
-  box-shadow:
-    inset 0 0 0 1px color-mix(in oklch, var(--accent) 18%, transparent),
-    0 18px 44px oklch(20.8% 0.042 265.755 / 0.05);
+.qclay-svc-item.is-open .qclay-svc-icon {
+  color: oklch(100% 0 0);
+  background: var(--accent);
 }
 
-/* On touch, a tap would leave a closed offer stuck in its hover tint. */
+.qclay-svc-title {
+  color: var(--color-base-content);
+  transition: color var(--duration-base) var(--ease-out);
+}
+
+.qclay-svc-item.is-open .qclay-svc-title {
+  color: var(--ink);
+}
+
+.qclay-svc-caret {
+  transition: transform var(--duration-slow) var(--ease-qclay);
+}
+
+.qclay-svc-item.is-open .qclay-svc-caret {
+  transform: rotate(180deg);
+}
+
+.qclay-svc-check {
+  color: var(--accent);
+  background: color-mix(in oklch, var(--accent) 14%, transparent);
+}
+
+/* Mobile: the panel folds open under its trigger. */
+.qclay-svc-panel {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--duration-slow) var(--ease-qclay),
+    opacity var(--duration-base) var(--ease-out),
+    visibility 0s linear var(--duration-slow);
+}
+
+.qclay-svc-item.is-open .qclay-svc-panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+  transition:
+    grid-template-rows var(--duration-slow) var(--ease-qclay),
+    opacity var(--duration-slow) var(--ease-out) 60ms,
+    visibility 0s;
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .qclay-offer:hover {
-    background-color: color-mix(
-      in oklch,
-      var(--accent) 7%,
-      var(--color-base-100)
-    );
-    box-shadow:
-      inset 0 0 0 1px color-mix(in oklch, var(--accent) 18%, transparent),
-      0 18px 44px oklch(20.8% 0.042 265.755 / 0.05);
+  .qclay-svc-item:not(.is-open) .qclay-svc-trigger:hover {
+    background: color-mix(in oklch, var(--accent) 6%, transparent);
   }
+}
+
+@media (min-width: 1024px) {
+  .qclay-svc-trigger {
+    border: 1px solid transparent;
+  }
+
+  .qclay-svc-item.is-open .qclay-svc-trigger {
+    border-color: color-mix(in oklch, var(--accent) 30%, transparent);
+    background: color-mix(in oklch, var(--accent) 7%, var(--color-base-100));
+  }
+
+  .qclay-svc-arrow {
+    color: var(--accent);
+    opacity: 0;
+    transform: translate3d(-6px, 0, 0);
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      transform var(--duration-slow) var(--ease-qclay);
+  }
+
+  .qclay-svc-item.is-open .qclay-svc-arrow {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Every panel sits in the same cell: the cell takes the tallest one, so
+     switching offers crossfades without moving anything below. */
+  .qclay-svc-panel,
+  .qclay-svc-item.is-open .qclay-svc-panel {
+    grid-template-rows: 1fr;
+  }
+
+  .qclay-svc-panel {
+    transform: translate3d(0, 10px, 0);
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      transform var(--duration-slow) var(--ease-qclay),
+      visibility 0s linear var(--duration-base);
+  }
+
+  .qclay-svc-item.is-open .qclay-svc-panel {
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity var(--duration-slow) var(--ease-out) 80ms,
+      transform 420ms var(--ease-qclay) 80ms,
+      visibility 0s;
+  }
+
+  .qclay-svc-sheet {
+    border-color: oklch(20.8% 0.042 265.755 / 0.1);
+    box-shadow: 0 30px 70px -40px oklch(20.8% 0.042 265.755 / 0.35);
+  }
+}
+
+/* ─── Offer demos: each offer shows a task being done, step by step ──── */
+.qclay-demo {
+  --demo-tint: color-mix(in oklch, var(--accent) 55%, oklch(100% 0 0));
+  background:
+    radial-gradient(
+      120% 90% at 100% 0%,
+      color-mix(in oklch, var(--accent) 45%, transparent),
+      transparent 62%
+    ),
+    oklch(21% 0.035 270);
+}
+
+.qclay-demo-track {
+  height: 2px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: oklch(100% 0 0 / 0.14);
+}
+
+.qclay-demo-track > span {
+  display: block;
+  height: 100%;
+  background: var(--demo-tint);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* Visible from the start, just quieter: the demo completes, it never pops in
+   from nothing. */
+.qclay-demo-step {
+  color: oklch(100% 0 0 / 0.5);
+}
+
+.qclay-demo-dot {
+  color: transparent;
+  box-shadow: inset 0 0 0 1.5px oklch(100% 0 0 / 0.35);
+}
+
+.qclay-demo-label {
+  color: var(--demo-tint);
+}
+
+.qclay-demo-block {
+  background: oklch(100% 0 0 / 0.12);
+  transform-origin: left;
+}
+
+.qclay-demo-chip {
+  color: oklch(100% 0 0 / 0.5);
+  box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.2);
+}
+
+.qclay-demo-toast {
+  opacity: 0;
+  transform: translate3d(0, 8px, 0) scale(0.96);
+}
+
+@keyframes qclay-demo-track {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes qclay-demo-done {
+  to {
+    color: oklch(100% 0 0);
+  }
+}
+
+@keyframes qclay-demo-dot-done {
+  0% {
+    transform: scale(0.7);
+  }
+  60% {
+    transform: scale(1.12);
+  }
+  100% {
+    color: oklch(21% 0.035 270);
+    background: var(--demo-tint);
+    box-shadow: inset 0 0 0 1.5px transparent;
+    transform: scale(1);
+  }
+}
+
+@keyframes qclay-demo-block-fill {
+  from {
+    transform: scaleX(0.35);
+  }
+  to {
+    background: oklch(100% 0 0 / 0.45);
+    transform: scaleX(1);
+  }
+}
+
+@keyframes qclay-demo-cta-fill {
+  from {
+    transform: scaleX(0.35);
+  }
+  to {
+    background: var(--demo-tint);
+    transform: scaleX(1);
+  }
+}
+
+@keyframes qclay-demo-chip-done {
+  to {
+    color: oklch(21% 0.035 270);
+    background: var(--demo-tint);
+    box-shadow: inset 0 0 0 1px transparent;
+  }
+}
+
+@keyframes qclay-demo-toast-in {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes qclay-demo-strike {
+  to {
+    color: oklch(100% 0 0 / 0.4);
+    text-decoration-color: oklch(100% 0 0 / 0.5);
+  }
+}
+
+.qclay-demo.is-playing .qclay-demo-track > span {
+  animation: qclay-demo-track 2600ms cubic-bezier(0.45, 0, 0.25, 1) 300ms both;
+}
+
+.qclay-demo.is-playing .qclay-demo-step,
+.qclay-demo.is-playing .qclay-demo-dot,
+.qclay-demo.is-playing .qclay-demo-block,
+.qclay-demo.is-playing .qclay-demo-chip,
+.qclay-demo.is-playing .qclay-demo-toast {
+  animation-delay: calc(400ms + var(--i, 0) * 600ms);
+  animation-fill-mode: both;
+}
+
+.qclay-demo.is-playing .qclay-demo-step {
+  animation-name: qclay-demo-done;
+  animation-duration: var(--duration-slow);
+  animation-timing-function: var(--ease-out);
+}
+
+.qclay-demo.is-playing .qclay-demo-dot {
+  animation-name: qclay-demo-dot-done;
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-spring);
+}
+
+.qclay-demo.is-playing .qclay-demo-block {
+  animation-name: qclay-demo-block-fill;
+  animation-duration: 520ms;
+  animation-timing-function: var(--ease-qclay);
+}
+
+.qclay-demo.is-playing .qclay-demo-block--cta {
+  animation-name: qclay-demo-cta-fill;
+}
+
+.qclay-demo.is-playing .qclay-demo-chip {
+  animation-name: qclay-demo-chip-done;
+  animation-duration: var(--duration-slow);
+  animation-timing-function: var(--ease-out);
+}
+
+.qclay-demo.is-playing .qclay-demo-toast {
+  animation-name: qclay-demo-toast-in;
+  animation-duration: 460ms;
+  animation-timing-function: var(--ease-spring);
+}
+
+.qclay-demo-before {
+  text-decoration: line-through;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1.5px;
+}
+
+.qclay-demo.is-playing .qclay-demo-before {
+  animation: qclay-demo-strike 400ms var(--ease-out) 300ms both;
 }
 
 /* ─── Offer visuals: build when the panel opens ──────────────────────── */
@@ -646,11 +909,6 @@
   opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
-}
-
-.qclay-offer.is-open .qov-shape {
-  animation: qov-build 520ms var(--ease-qclay) both;
-  animation-delay: calc(140ms + var(--qov-i, 0) * 90ms);
 }
 
 /* Service page hero: no accordion opens here, so build the shapes on load. */
@@ -769,7 +1027,9 @@
 .qclay-hero-story {
   position: relative;
   z-index: 1;
-  height: 300vh;
+  /* Three steps over ~2 screens: enough to read each, short enough not to
+     feel like the page is holding the scroll back. */
+  height: 210vh;
   background: var(--color-base-100);
 }
 
@@ -931,7 +1191,7 @@
 }
 
 .qclay-story-services > div {
-  min-height: 12rem;
+  min-height: 8.5rem;
   padding: 1.25rem 0.1rem 0;
   border-top: 1px solid oklch(20.8% 0.042 265.755 / 0.2);
 }
@@ -943,7 +1203,7 @@
 
 .qclay-story-services strong {
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-size: clamp(1.6rem, 2.2vw, 2.25rem);
   font-weight: 600;
   letter-spacing: -0.04em;
 }
@@ -968,7 +1228,7 @@
 
 @media (max-width: 767px) {
   .qclay-hero-story {
-    height: 270vh;
+    height: 200vh;
   }
 
   .qclay-hero-story-stage {
@@ -1173,128 +1433,6 @@
       transparent 30rem
     ),
     var(--color-base-100);
-}
-
-.qclay-flow-offers .qclay-offer {
-  /* The tint bleeds past the text column so the copy stays aligned with the
-     section heading while never touching the tinted edge. */
-  --offer-bleed: 1rem;
-  overflow: visible;
-  margin-inline: calc(var(--offer-bleed) * -1);
-  padding-inline: var(--offer-bleed);
-  border: 0;
-  border-radius: 1.25rem;
-  background: transparent;
-  box-shadow: none;
-}
-
-/* Hairlines span the text column only, and step aside around a tinted row. */
-.qclay-flow-offers .qclay-offer::before,
-.qclay-flow-offers .qclay-offer:last-child::after {
-  position: absolute;
-  right: var(--offer-bleed);
-  left: var(--offer-bleed);
-  height: 1px;
-  content: '';
-  background: oklch(20.8% 0.042 265.755 / 0.16);
-  transition: opacity var(--duration-base) var(--ease-out);
-}
-
-.qclay-flow-offers .qclay-offer::before {
-  top: 0;
-}
-
-.qclay-flow-offers .qclay-offer:last-child::after {
-  bottom: 0;
-}
-
-.qclay-flow-offers .qclay-offer.is-open::before,
-.qclay-flow-offers .qclay-offer.is-open:last-child::after,
-.qclay-flow-offers .qclay-offer.is-open + .qclay-offer::before {
-  opacity: 0;
-}
-
-.qclay-flow-offers .qclay-offer.is-open {
-  background: color-mix(in oklch, var(--accent) 8%, transparent);
-  box-shadow: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .qclay-flow-offers .qclay-offer:hover {
-    background: color-mix(in oklch, var(--accent) 6%, transparent);
-    box-shadow: none;
-  }
-
-  .qclay-flow-offers .qclay-offer.is-open:hover {
-    background: color-mix(in oklch, var(--accent) 8%, transparent);
-  }
-
-  .qclay-flow-offers .qclay-offer:hover::before,
-  .qclay-flow-offers .qclay-offer:hover:last-child::after,
-  .qclay-flow-offers .qclay-offer:hover + .qclay-offer::before {
-    opacity: 0;
-  }
-}
-
-.qclay-flow-offers .qclay-offer-trigger {
-  padding: 2rem 0;
-}
-
-/* The whole row is the press surface; the ring wraps the row, not the text. */
-.qclay-flow-offers .qclay-offer-trigger:active {
-  background-color: transparent;
-}
-
-.qclay-flow-offers .qclay-offer-trigger:focus-visible {
-  outline: none;
-}
-
-.qclay-flow-offers .qclay-offer:has(.qclay-offer-trigger:focus-visible) {
-  outline: 2px solid color-mix(in oklch, var(--accent) 55%, transparent);
-  outline-offset: 2px;
-}
-
-.qclay-flow-offers .qclay-offer-icon {
-  border-radius: 42% 58% 53% 47% / 48% 44% 56% 52%;
-}
-
-/* Panel copy starts on the title's edge: icon width + trigger gap. */
-.qclay-flow-offers .qclay-offer-panel > div > div {
-  padding-right: 0;
-  padding-bottom: 2rem;
-  padding-left: 4.75rem;
-}
-
-.qclay-flow-routes {
-  border-top: 1px solid oklch(20.8% 0.042 265.755 / 0.16);
-}
-
-.qclay-flow-route {
-  position: relative;
-  overflow: hidden;
-  border-bottom: 1px solid oklch(20.8% 0.042 265.755 / 0.16);
-  background: color-mix(in oklch, var(--color-base-100) 72%, transparent);
-}
-
-.qclay-flow-route::before {
-  position: absolute;
-  right: -4rem;
-  bottom: -6rem;
-  width: 12rem;
-  aspect-ratio: 1;
-  content: '';
-  border-radius: 55% 45% 42% 58% / 45% 56% 44% 55%;
-  background: oklch(54.6% 0.245 262.881 / 0.1);
-}
-
-.qclay-flow-route > * {
-  position: relative;
-}
-
-@media (min-width: 768px) {
-  .qclay-flow-route:nth-child(odd) {
-    border-right: 1px solid oklch(20.8% 0.042 265.755 / 0.16);
-  }
 }
 
 .qclay-flow-projects {
@@ -1606,19 +1744,61 @@ body:has(.qclay-home) .qclay-site-footer img {
   filter: brightness(0) invert(1);
 }
 
-@media (max-width: 639px) {
-  .qclay-flow-offers .qclay-offer {
-    --offer-bleed: 0.75rem;
-  }
+/* ─── Contact form: project type as selectable pills ─────────────────── */
+.qclay-choice {
+  cursor: pointer;
+}
 
-  .qclay-flow-offers .qclay-offer-trigger {
-    padding: 1.5rem 0;
-  }
+.qclay-choice-pill {
+  border-color: oklch(20.8% 0.042 265.755 / 0.16);
+  background: var(--color-base-100);
+  color: oklch(20.8% 0.042 265.755 / 0.8);
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out),
+    transform var(--duration-press) var(--ease-out);
+}
 
-  .qclay-flow-offers .qclay-offer-panel > div > div {
-    padding-left: 0;
-    padding-bottom: 1.5rem;
+.qclay-choice-icon {
+  color: var(--brand-blue);
+}
+
+.qclay-choice-check {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .qclay-choice:hover .qclay-choice-pill {
+    border-color: color-mix(in oklch, var(--brand-blue) 45%, transparent);
   }
+}
+
+.qclay-choice:active .qclay-choice-pill {
+  transform: scale(0.97);
+}
+
+.peer:checked + .qclay-choice-pill {
+  border-color: var(--brand-blue);
+  background: var(--brand-blue);
+  color: oklch(100% 0 0);
+}
+
+.peer:checked + .qclay-choice-pill .qclay-choice-icon {
+  color: oklch(100% 0 0);
+}
+
+.peer:checked + .qclay-choice-pill .qclay-choice-check {
+  display: block;
+}
+
+.peer:focus-visible + .qclay-choice-pill {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+}
+
+fieldset[aria-invalid='true'] .qclay-choice-pill {
+  border-color: oklch(70% 0.17 25);
 }
 
 /* ─── Contact form feedback ──────────────────────────────────────────── */
@@ -1653,6 +1833,39 @@ body:has(.qclay-home) .qclay-site-footer img {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Offer demos show their finished state instead of playing. */
+  .qclay-demo-step {
+    color: oklch(100% 0 0);
+  }
+
+  .qclay-demo-dot,
+  .qclay-demo-chip {
+    color: oklch(21% 0.035 270);
+    background: var(--demo-tint);
+    box-shadow: none;
+  }
+
+  .qclay-demo-block {
+    background: oklch(100% 0 0 / 0.45);
+  }
+
+  .qclay-demo-block--cta {
+    background: var(--demo-tint);
+  }
+
+  .qclay-demo-toast {
+    opacity: 1;
+    transform: none;
+  }
+
+  .qclay-demo-track > span {
+    transform: scaleX(1);
+  }
+
+  .qclay-demo-before {
+    text-decoration-color: oklch(100% 0 0 / 0.5);
+  }
+
   .animate-fade-in-up,
   .brand-logo,
   .status-dot,
@@ -1670,7 +1883,13 @@ body:has(.qclay-home) .qclay-site-footer img {
   .qclay-ai-card::after,
   .qclay-ai-step,
   .qclay-motion-ready .qclay-scroll-reveal.is-visible .qclay-ai-step,
-  .qclay-offer.is-open .qov-shape,
+  .qclay-demo.is-playing .qclay-demo-track > span,
+  .qclay-demo.is-playing .qclay-demo-step,
+  .qclay-demo.is-playing .qclay-demo-dot,
+  .qclay-demo.is-playing .qclay-demo-block,
+  .qclay-demo.is-playing .qclay-demo-chip,
+  .qclay-demo.is-playing .qclay-demo-toast,
+  .qclay-demo.is-playing .qclay-demo-before,
   .qclay-service-visual .qov-shape,
   .qclay-spinner,
   .qclay-feedback-in {
@@ -1687,10 +1906,14 @@ body:has(.qclay-home) .qclay-site-footer img {
   .qclay-site-header,
   .qclay-site-header::after,
   .qclay-mobile-nav,
-  .qclay-offer-trigger,
-  .qclay-offer-icon,
-  .qclay-offer-chevron,
-  .qclay-offer-panel {
+  .qclay-choice-pill,
+  .qclay-svc-item,
+  .qclay-svc-trigger,
+  .qclay-svc-icon,
+  .qclay-svc-caret,
+  .qclay-svc-arrow,
+  .qclay-svc-panel,
+  .qclay-svc-item.is-open .qclay-svc-panel {
     transition: none;
   }
   .qclay-site-header.is-hidden,
@@ -1775,7 +1998,7 @@ body:has(.qclay-home) .qclay-site-footer img {
   }
 
   .qclay-mobile-nav,
-  .qclay-offer {
+  .qclay-svc-item {
     border-color: var(--color-base-content);
   }
 }

@@ -1,11 +1,28 @@
 'use client'
 
+import {
+  Check,
+  ChatCircleDots,
+  DeviceMobile,
+  GlobeHemisphereWest,
+  GraduationCap,
+  Sparkle,
+  type Icon,
+} from '@phosphor-icons/react'
 import { useActionState, useEffect, useRef } from 'react'
 
 import { submitContact, type ContactState } from '@/app/actions/contact'
 import { PROJECT_TYPES } from '@/app/lib/contact'
 
 const initialState: ContactState = { status: 'idle' }
+
+const projectTypeIcons: Record<(typeof PROJECT_TYPES)[number], Icon> = {
+  'Solutions IA': Sparkle,
+  'Site vitrine': GlobeHemisphereWest,
+  'Application web & mobile': DeviceMobile,
+  'Formation IA': GraduationCap,
+  Autre: ChatCircleDots,
+}
 
 const fieldBase =
   'w-full rounded-lg border bg-base-100 px-4 py-3 text-base text-base-content transition focus:border-[color:var(--brand-blue)] focus:outline-none focus:ring-2 focus:ring-[color:var(--brand-blue)]'
@@ -104,36 +121,48 @@ export default function ContactForm() {
         )}
       </div>
 
-      <div>
-        <label htmlFor="projectType" className={labelBase}>
-          Type de projet
-        </label>
-        <select
-          id="projectType"
-          name="projectType"
-          required
-          defaultValue=""
-          aria-invalid={Boolean(errors.projectType)}
-          aria-describedby={
-            errors.projectType ? 'projectType-error' : undefined
-          }
-          className={fieldClass(Boolean(errors.projectType))}
-        >
-          <option value="" disabled>
-            Choisissez…
-          </option>
-          {PROJECT_TYPES.map((type) => (
-            <option key={type} value={type}>
-              {type}
-            </option>
-          ))}
-        </select>
+      <fieldset
+        aria-invalid={Boolean(errors.projectType)}
+        aria-describedby={errors.projectType ? 'projectType-error' : undefined}
+      >
+        <legend className={labelBase}>Type de projet</legend>
+        <div className="flex flex-wrap gap-2">
+          {PROJECT_TYPES.map((type) => {
+            const Icon = projectTypeIcons[type]
+            return (
+              <label key={type} className="qclay-choice">
+                <input
+                  type="radio"
+                  name="projectType"
+                  value={type}
+                  required
+                  className="peer sr-only"
+                />
+                <span className="qclay-choice-pill inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium">
+                  <Icon
+                    aria-hidden="true"
+                    size={16}
+                    weight="regular"
+                    className="qclay-choice-icon"
+                  />
+                  {type}
+                  <Check
+                    aria-hidden="true"
+                    size={14}
+                    weight="bold"
+                    className="qclay-choice-check"
+                  />
+                </span>
+              </label>
+            )
+          })}
+        </div>
         {errors.projectType && (
-          <p id="projectType-error" className="mt-1 text-sm text-red-600">
+          <p id="projectType-error" className="mt-1.5 text-sm text-red-600">
             {errors.projectType}
           </p>
         )}
-      </div>
+      </fieldset>
 
       <div>
         <label htmlFor="message" className={labelBase}>

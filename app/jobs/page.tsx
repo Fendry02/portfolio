@@ -166,7 +166,7 @@ const aiPractices = [
   },
   {
     title: 'Des fonctionnalités IA en production',
-    text: 'Pratique des SDK OpenAI et Anthropic : prompt engineering, function calling, pipelines RAG et agents, pour de vrais utilisateurs, pas seulement des démos.',
+    text: 'Pratique des SDK OpenAI et Anthropic : prompt engineering, function calling, pipelines RAG et agents, utilisés par de vrais clients, en production.',
   },
   {
     title: 'Plus de qualité, pas moins',

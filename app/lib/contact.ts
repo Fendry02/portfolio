@@ -1,9 +1,9 @@
 import { z } from 'zod'
 
 export const PROJECT_TYPES = [
+  'Solutions IA',
   'Site vitrine',
   'Application web & mobile',
-  'Automatisation n8n & IA',
   'Formation IA',
   'Autre',
 ] as const

@@ -710,6 +710,14 @@ async function auditSitemap() {
     locs.includes(publicUrl('/realisations/chez-viko')),
     'sitemap includes /realisations/chez-viko',
   )
+  report(
+    locs.includes(publicUrl('/realisations/arttent')),
+    'sitemap includes /realisations/arttent',
+  )
+  report(
+    locs.includes(publicUrl('/realisations/mara-lingerie')),
+    'sitemap includes /realisations/mara-lingerie',
+  )
   report(locs.includes(publicUrl('/blog')), 'sitemap includes /blog')
   report(
     locs.includes(

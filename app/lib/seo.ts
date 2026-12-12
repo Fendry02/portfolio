@@ -35,7 +35,7 @@ export const siteConfig = {
   defaultTitle: 'Développeur web freelance à Lyon | Benoit Bruynbroeck',
   titleTemplate: '%s | Benoit Bruynbroeck',
   description:
-    'Benoit Bruynbroeck, développeur web freelance à Lyon, crée des sites, applications métier et automatisations n8n sur mesure pour PME et indépendants.',
+    'Benoit Bruynbroeck, développeur web freelance à Lyon, crée des sites, applications et solutions IA sur mesure pour les entreprises et les particuliers.',
   twitterHandle: '@benoit_bruynbroeck',
   sameAs: [
     'https://www.linkedin.com/in/benoit-bruynbroeck-a21214b4/',
@@ -88,15 +88,15 @@ export const serviceOffers = [
     url: serviceRoutes.customAppLyon,
   },
   {
-    name: 'Automatisation n8n et IA',
+    name: 'Solutions IA et automatisation n8n',
     description:
-      'Audit des processus et conception de workflows n8n fiables pour connecter les outils, automatiser les tâches répétitives et intégrer l’IA quand elle apporte une valeur concrète.',
+      'Assistants IA et workflows n8n pour relier vos outils et automatiser les tâches répétitives, en entreprise comme chez les particuliers.',
     url: serviceRoutes.automationN8nLyon,
   },
   {
     name: 'Formation IA',
     description:
-      'Formations pratiques pour aider les équipes à utiliser l’intelligence artificielle dans leurs workflows quotidiens.',
+      'Formations pratiques, en équipe ou en individuel, pour utiliser l’intelligence artificielle au quotidien.',
     url: serviceRoutes.aiTrainingLyon,
   },
 ] as const
@@ -155,7 +155,7 @@ export const routeRegistry = [
   },
   {
     path: '/realisations',
-    lastModified: lastModified('2026-08-11'),
+    lastModified: lastModified('2026-12-12'),
     changeFrequency: 'monthly',
     priority: 0.8,
   },
@@ -180,6 +180,18 @@ export const routeRegistry = [
   {
     path: '/realisations/quoiporter',
     lastModified: lastModified('2026-08-26'),
+    changeFrequency: 'monthly',
+    priority: 0.75,
+  },
+  {
+    path: '/realisations/arttent',
+    lastModified: lastModified('2026-12-12'),
+    changeFrequency: 'monthly',
+    priority: 0.75,
+  },
+  {
+    path: '/realisations/mara-lingerie',
+    lastModified: lastModified('2026-12-12'),
     changeFrequency: 'monthly',
     priority: 0.75,
   },

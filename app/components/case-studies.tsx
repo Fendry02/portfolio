@@ -68,7 +68,7 @@ export default function CaseStudies() {
       <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <div className="max-w-3xl">
           <h2 id="realisations-heading" className={titleClass}>
-            Quatre projets, vus de près.
+            Six projets, vus de près.
           </h2>
           <p className="mt-6 max-w-2xl text-base leading-7 text-base-content/70 md:text-lg md:leading-8">
             Chaque projet part d’un blocage concret&nbsp;: inspirer confiance,

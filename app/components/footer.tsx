@@ -57,9 +57,8 @@ export default function Footer() {
           <div className="max-w-sm sm:col-span-2 lg:col-span-1">
             <BrandLogo size="sm" />
             <p className="mt-4 text-sm leading-6 text-base-content/60">
-              Développeur web freelance à Lyon pour vos sites, applications et
-              automatisations n8n sur mesure, du cadrage à la mise en
-              production.
+              Développeur web freelance à Lyon&nbsp;: sites, applications et
+              solutions IA sur mesure, pour les entreprises et les particuliers.
             </p>
             <a
               href={`mailto:${siteConfig.email}`}

@@ -91,7 +91,10 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
         <div className="mx-auto grid max-w-6xl px-6 lg:px-10 gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
           <div>
             <h1 className="text-[clamp(2.4rem,4.4vw,4rem)] font-semibold leading-[1] tracking-[-0.035em]">
-              {caseStudy.client}, {caseStudy.sector.toLocaleLowerCase('fr')}
+              {caseStudy.client},{' '}
+              {/* Lowercase the first letter only: product names keep their case. */}
+              {caseStudy.sector.charAt(0).toLocaleLowerCase('fr') +
+                caseStudy.sector.slice(1)}
             </h1>
             <p className="mt-4 text-base font-medium text-[color:var(--brand-blue-strong)]">
               {caseStudy.city}
