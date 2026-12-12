@@ -196,7 +196,7 @@ export function PageHero({
   return (
     <section
       aria-labelledby={headingId}
-      className="apso-hero -mt-[4.5rem] pb-16 pt-36 lg:pb-24 lg:pt-44"
+      className={`apso-hero -mt-[4.5rem] pb-16 pt-36 lg:pb-24 lg:pt-44 ${centered ? '' : 'apso-hero--split'}`}
     >
       <span className="apso-hero-lamp" aria-hidden="true" />
       <div

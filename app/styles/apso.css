@@ -167,7 +167,10 @@
   }
 }
 
-/* ─── Hero spotlight ─── */
+/* ─── Hero spotlight ───
+   A neon tube hangs under the header: a white-hot core in a blue sleeve,
+   with a wide bloom. A soft cone of light falls from it, the room around it
+   is tinted blue, and the title reads as lit from above. */
 
 .apso-hero {
   position: relative;
@@ -175,9 +178,10 @@
   overflow: hidden;
 }
 
+/* Ambient spill: the room around the lamp. */
 .apso-hero::before {
   position: absolute;
-  z-index: -1;
+  z-index: -2;
   top: -6rem;
   left: 50%;
   width: min(64rem, 140vw);
@@ -187,32 +191,188 @@
   background:
     radial-gradient(
       ellipse 38% 46% at 50% 18%,
-      color-mix(in oklch, var(--brand-blue-glow) 70%, transparent),
+      color-mix(in oklch, var(--brand-blue-glow) 42%, transparent),
       transparent 70%
     ),
     radial-gradient(
       ellipse 60% 70% at 50% 0%,
-      color-mix(in oklch, var(--brand-blue) 32%, transparent),
+      color-mix(in oklch, var(--brand-blue) 28%, transparent),
       transparent 72%
     );
   filter: blur(8px);
   pointer-events: none;
 }
 
-/* The lamp: a thin bright bar the light seems to fall from. */
+/* The fixture holds the tube (::before) and its beam (::after), so dimming
+   it dims everything the lamp lights at once. */
 .apso-hero-lamp {
   position: absolute;
   z-index: -1;
   top: 5.5rem;
   left: 50%;
-  width: min(15rem, 50vw);
-  height: 0.5rem;
-  border-radius: 999px;
+  width: min(60rem, 150vw);
+  height: 34rem;
   transform: translateX(-50%);
-  background: color-mix(in oklch, var(--brand-blue-glow) 55%, white);
+  pointer-events: none;
+}
+
+.apso-hero-lamp::before {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  width: min(15rem, 50vw);
+  height: 0.3125rem;
+  border-radius: 999px;
+  content: '';
+  translate: -50% 0;
+  background: linear-gradient(
+    to right,
+    color-mix(in oklch, var(--brand-blue-glow) 70%, white),
+    oklch(98% 0.02 250) 14%,
+    white 50%,
+    oklch(98% 0.02 250) 86%,
+    color-mix(in oklch, var(--brand-blue-glow) 70%, white)
+  );
   box-shadow:
-    0 0 24px 6px color-mix(in oklch, var(--brand-blue-glow) 70%, transparent),
-    0 0 90px 30px color-mix(in oklch, var(--brand-blue) 40%, transparent);
+    0 0 2px 1px color-mix(in oklch, var(--brand-blue-glow) 35%, white),
+    0 0 10px 3px var(--brand-blue-glow),
+    0 0 36px 10px color-mix(in oklch, var(--brand-blue-glow) 75%, transparent),
+    0 0 120px 40px color-mix(in oklch, var(--brand-blue) 45%, transparent);
+}
+
+/* The beam: a cone whose apex sits above the fixture, so it leaves the tube
+   at the tube's own width and widens as it falls. Soft sides come from the
+   gradient, the fade to the floor from the mask. */
+.apso-hero-lamp::after {
+  position: absolute;
+  inset: 0.15rem 0 0;
+  content: '';
+  background:
+    radial-gradient(
+      ellipse 20% 26% at 50% 0%,
+      color-mix(in oklch, var(--brand-blue-glow) 30%, transparent),
+      transparent
+    ),
+    conic-gradient(
+      from 150deg at 50% -36%,
+      transparent 0deg,
+      color-mix(in oklch, var(--brand-blue-glow) 22%, transparent) 17deg,
+      color-mix(in oklch, var(--brand-blue-glow) 38%, transparent) 30deg,
+      color-mix(in oklch, var(--brand-blue-glow) 22%, transparent) 43deg,
+      transparent 60deg
+    );
+  mask-image: linear-gradient(
+    to bottom,
+    black,
+    rgb(0 0 0 / 0.7) 40%,
+    transparent 95%
+  );
+}
+
+/* What the light falls on. The title sits a step darker than the page's
+   white, as if in a dim room; a light layer above the content then
+   brightens whatever is under the beam. Color-dodge divides by the light,
+   so it acts like light on a surface: bright things (the title, the pills,
+   the buttons) light up a lot, the near-black page barely moves. A split
+   hero keeps its title off to the side, out of the beam, so it is left
+   unlit at full white. */
+.apso-hero:not(.apso-hero--split) .apso-h1 {
+  color: color-mix(
+    in oklch,
+    var(--color-base-content) 74%,
+    var(--surface-page)
+  );
+}
+
+.apso-hero::after {
+  position: absolute;
+  z-index: 1;
+  top: 5.5rem;
+  left: 50%;
+  width: min(60rem, 150vw);
+  height: 34rem;
+  content: '';
+  transform: translateX(-50%);
+  background: conic-gradient(
+    from 150deg at 50% -36%,
+    transparent 0deg,
+    color-mix(in oklch, oklch(88% 0.08 255) 30%, transparent) 17deg,
+    color-mix(in oklch, oklch(88% 0.08 255) 48%, transparent) 30deg,
+    color-mix(in oklch, oklch(88% 0.08 255) 30%, transparent) 43deg,
+    transparent 60deg
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    black 10%,
+    rgb(0 0 0 / 0.55) 55%,
+    transparent 95%
+  );
+  mix-blend-mode: color-dodge;
+  pointer-events: none;
+}
+
+.apso-hero--split::after {
+  content: none;
+}
+
+/* No flicker: the lamp warms up, its light pours down from the tube, then
+   the whole glow breathes slowly, and the title with it. Only opacity and scale move, so it all
+   stays on the compositor. */
+@media (prefers-reduced-motion: no-preference) {
+  .apso-hero-lamp {
+    animation: apso-neon-warm 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  }
+
+  .apso-hero::before,
+  .apso-hero::after {
+    animation:
+      apso-neon-warm 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both,
+      apso-neon-breathe 7s ease-in-out 2s infinite;
+  }
+
+  .apso-hero-lamp::before {
+    animation: apso-neon-breathe-tube 7s ease-in-out 2s infinite;
+  }
+
+  .apso-hero-lamp::after {
+    transform-origin: 50% 0;
+    animation:
+      apso-neon-pour 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both,
+      apso-neon-breathe 7s ease-in-out 2s infinite;
+  }
+}
+
+@keyframes apso-neon-warm {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes apso-neon-pour {
+  from {
+    scale: 1 0.2;
+  }
+}
+
+@keyframes apso-neon-breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes apso-neon-breathe-tube {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.88;
+  }
 }
 
 .apso-pill {
