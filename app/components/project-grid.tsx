@@ -45,7 +45,7 @@ export default function ProjectGrid({
             <Heading className="text-lg font-semibold tracking-tight">
               <Link
                 href={caseStudyHref(caseStudy)}
-                className="apso-stretched interactive focus-visible:outline-none"
+                className="apso-stretched focus-visible:outline-none"
               >
                 {caseStudy.title}
               </Link>

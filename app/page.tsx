@@ -330,12 +330,12 @@ export default async function Home() {
             Développeur web freelance à Lyon&nbsp;: sites, applications et IA
             sur mesure
           </h1>
-          <p className="apso-lead mt-6 max-w-2xl">
+          <p className="apso-lead apso-rise mt-6 max-w-2xl [--rise-delay:70ms]">
             Je suis Benoit Bruynbroeck. Je conçois des sites rapides, des
             applications métier et des automatisations IA qui font gagner du
             temps, du cadrage à la mise en ligne.
           </p>
-          <ul className="mt-7 flex flex-wrap justify-center gap-2">
+          <ul className="apso-rise mt-7 flex flex-wrap justify-center gap-2 [--rise-delay:120ms]">
             {['10+ ans d’expérience', '100 % sur mesure', 'Basé à Lyon'].map(
               (label) => (
                 <li key={label} className="apso-pill">
@@ -347,7 +347,7 @@ export default async function Home() {
               ),
             )}
           </ul>
-          <div className="apso-btn-group mt-9">
+          <div className="apso-btn-group apso-rise mt-9 [--rise-delay:160ms]">
             <a href="#contact" className="apso-btn interactive">
               Parlons de votre projet
               <span className="apso-btn-icon" aria-hidden="true">
@@ -368,7 +368,7 @@ export default async function Home() {
 
         <div
           id="video"
-          className={`${container} mt-16 lg:mt-20`}
+          className={`${container} apso-rise mt-16 [--rise-delay:220ms] lg:mt-20`}
           aria-label="Mon travail en 30 secondes"
           role="region"
         >
@@ -478,7 +478,7 @@ export default async function Home() {
             return (
               <article
                 key={offer.title}
-                className="apso-card apso-project relative flex flex-col p-7"
+                className="apso-card apso-link-card flex flex-col p-7"
               >
                 <span className="grid size-11 place-items-center rounded-xl bg-[color:var(--brand-blue)] text-white">
                   <OfferIcon aria-hidden="true" size={22} />
@@ -486,7 +486,7 @@ export default async function Home() {
                 <h3 className="apso-h3 mt-6 text-2xl">
                   <Link
                     href={offer.href}
-                    className="interactive after:absolute after:inset-0 after:rounded-[1.25rem]"
+                    className="apso-stretched focus-visible:outline-none"
                   >
                     {offer.title}
                   </Link>
@@ -625,12 +625,12 @@ export default async function Home() {
             {latestPosts.map((post) => (
               <article
                 key={post.slug}
-                className="apso-card apso-project relative flex flex-col p-6"
+                className="apso-card apso-link-card flex flex-col p-6"
               >
                 <h3 className="text-lg font-semibold leading-snug tracking-tight">
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="interactive after:absolute after:inset-0 after:rounded-[1.25rem]"
+                    className="apso-stretched focus-visible:outline-none"
                   >
                     {post.title}
                   </Link>

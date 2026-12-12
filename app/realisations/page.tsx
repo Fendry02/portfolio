@@ -89,7 +89,7 @@ export default function CaseStudiesPage() {
                 <h2 className="apso-h3 mt-2 text-[1.75rem]">
                   <Link
                     href={`/realisations/${caseStudy.slug}`}
-                    className="apso-stretched interactive focus-visible:outline-none"
+                    className="apso-stretched focus-visible:outline-none"
                   >
                     {caseStudy.client}
                   </Link>

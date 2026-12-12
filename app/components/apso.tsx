@@ -167,13 +167,15 @@ export function PageHero({
         {title}
       </h1>
       {intro && (
-        <p className={`apso-lead mt-6 ${centered ? 'max-w-2xl' : 'max-w-xl'}`}>
+        <p
+          className={`apso-lead apso-rise mt-6 [--rise-delay:70ms] ${centered ? 'max-w-2xl' : 'max-w-xl'}`}
+        >
           {intro}
         </p>
       )}
       {pills && pills.length > 0 && (
         <ul
-          className={`mt-7 flex flex-wrap gap-2 ${centered ? 'justify-center' : ''}`}
+          className={`apso-rise mt-7 flex flex-wrap gap-2 [--rise-delay:120ms] ${centered ? 'justify-center' : ''}`}
         >
           {pills.map((pill) => (
             <li key={pill} className="apso-pill">
@@ -185,7 +187,9 @@ export function PageHero({
           ))}
         </ul>
       )}
-      {actions && <div className="mt-9">{actions}</div>}
+      {actions && (
+        <div className="apso-rise mt-9 [--rise-delay:160ms]">{actions}</div>
+      )}
     </div>
   )
 
@@ -203,10 +207,16 @@ export function PageHero({
         }`}
       >
         {text}
-        {aside && <div className="min-w-0">{aside}</div>}
+        {aside && (
+          <div className="apso-rise min-w-0 [--rise-delay:140ms]">{aside}</div>
+        )}
       </div>
       {children && (
-        <div className={`${container} mt-14 lg:mt-20`}>{children}</div>
+        <div
+          className={`${container} apso-rise mt-14 [--rise-delay:200ms] lg:mt-20`}
+        >
+          {children}
+        </div>
       )}
     </section>
   )
@@ -343,7 +353,7 @@ export function FaqList({
     <div className={`grid gap-3 ${className}`}>
       {items.map((item) => (
         <details key={item.question} className="apso-faq">
-          <summary className="interactive">
+          <summary>
             <span className="apso-faq-icon" aria-hidden="true" />
             <h3 className="text-base font-medium">{item.question}</h3>
           </summary>

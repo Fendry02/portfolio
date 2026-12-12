@@ -1,5 +1,12 @@
 /* ─── Dark studio theme: floating nav, spotlight hero, rounded cards ─── */
 
+:root {
+  /* Strong ease-out: movement starts at once, so the UI feels like it heard
+     you. In-out for things that travel on screen. */
+  --apso-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --apso-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
 .apso-h1,
 .apso-h2,
 .apso-h3 {
@@ -66,9 +73,11 @@
     background-color 160ms ease;
 }
 
-.apso-nav-link:hover {
-  color: var(--color-base-content);
-  background: oklch(100% 0 0 / 0.05);
+@media (hover: hover) and (pointer: fine) {
+  .apso-nav-link:hover {
+    color: var(--color-base-content);
+    background: oklch(100% 0 0 / 0.05);
+  }
 }
 
 .apso-nav-link[aria-current='page'] {
@@ -99,16 +108,12 @@
   color: white;
   background: var(--brand-blue);
   transition:
-    background-color 180ms ease,
-    transform 180ms ease;
-}
-
-.apso-btn:hover {
-  background: var(--brand-blue-hover);
+    background-color 160ms ease,
+    transform 160ms var(--apso-ease-out);
 }
 
 .apso-btn:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .apso-btn-icon {
@@ -118,11 +123,9 @@
   place-items: center;
   border-radius: 0.4375rem;
   background: oklch(0% 0 0 / 0.22);
-  transition: transform 180ms ease;
-}
-
-.apso-btn:hover .apso-btn-icon {
-  transform: translate(2px, -2px);
+  transition:
+    transform 200ms var(--apso-ease-out),
+    background-color 160ms ease;
 }
 
 .apso-btn--ghost {
@@ -130,16 +133,8 @@
   background: var(--surface-raised);
 }
 
-.apso-btn--ghost:hover {
-  background: oklch(30% 0.01 265);
-}
-
 .apso-btn--ghost .apso-btn-icon {
   background: oklch(100% 0 0 / 0.08);
-}
-
-.apso-btn--ghost:hover .apso-btn-icon {
-  transform: translateY(2px);
 }
 
 .apso-btn--light {
@@ -148,8 +143,28 @@
   padding: 0.625rem 1.125rem;
 }
 
-.apso-btn--light:hover {
-  background: oklch(92% 0.01 265);
+/* Hover only where a real pointer hovers: a tap must not leave a button
+   stuck in its hover state. The icon nudges toward where the link goes. */
+@media (hover: hover) and (pointer: fine) {
+  .apso-btn:hover {
+    background: var(--brand-blue-hover);
+  }
+
+  .apso-btn:hover .apso-btn-icon {
+    transform: translate(2px, -2px);
+  }
+
+  .apso-btn--ghost:hover {
+    background: oklch(30% 0.01 265);
+  }
+
+  .apso-btn--ghost:hover .apso-btn-icon {
+    transform: translateY(2px);
+  }
+
+  .apso-btn--light:hover {
+    background: oklch(92% 0.01 265);
+  }
 }
 
 /* ─── Hero spotlight ─── */
@@ -245,11 +260,13 @@
 }
 
 .apso-shot img {
-  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 500ms var(--apso-ease-out);
 }
 
-.apso-project:hover .apso-shot img {
-  transform: scale(1.025);
+@media (hover: hover) and (pointer: fine) {
+  .apso-project:hover .apso-shot img {
+    transform: scale(1.025);
+  }
 }
 
 /* ─── Logo strip ─── */
@@ -274,7 +291,9 @@
   animation: apso-marquee 42s linear infinite;
 }
 
-.apso-marquee:hover .apso-marquee-track {
+/* Hold still while someone points at or tabs into a logo. */
+.apso-marquee:hover .apso-marquee-track,
+.apso-marquee:focus-within .apso-marquee-track {
   animation-play-state: paused;
 }
 
@@ -306,6 +325,53 @@
   border: 1px solid var(--surface-line);
   border-radius: 0.875rem;
   background: var(--surface-card);
+  interpolate-size: allow-keywords;
+  transition: border-color 160ms ease;
+}
+
+.apso-faq[open] {
+  border-color: color-mix(in oklch, var(--brand-blue-strong) 28%, transparent);
+}
+
+/* Height follows the content (browsers without ::details-content just open
+   instantly). Closing is quicker than opening: the user is done reading. */
+.apso-faq::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 200ms var(--apso-ease-out),
+    content-visibility 200ms allow-discrete;
+}
+
+.apso-faq[open]::details-content {
+  block-size: auto;
+  transition-duration: 280ms;
+}
+
+.apso-faq-answer {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 160ms ease,
+    transform 200ms var(--apso-ease-out);
+}
+
+.apso-faq[open] .apso-faq-answer {
+  opacity: 1;
+  transform: none;
+  transition-duration: 240ms, 280ms;
+  transition-delay: 40ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apso-faq::details-content,
+  .apso-faq-answer {
+    transition-property: opacity;
+  }
+
+  .apso-faq-answer {
+    transform: none;
+  }
 }
 
 .apso-faq summary {
@@ -328,6 +394,13 @@
   flex-shrink: 0;
   border-radius: 0.4375rem;
   background: var(--brand-blue);
+  transition:
+    transform 160ms var(--apso-ease-out),
+    background-color 160ms ease;
+}
+
+.apso-faq summary:active .apso-faq-icon {
+  transform: scale(0.92);
 }
 
 .apso-faq-icon::before,
@@ -341,7 +414,7 @@
   border-radius: 2px;
   background: white;
   transform: translate(-50%, -50%);
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 240ms var(--apso-ease-out);
 }
 
 .apso-faq-icon::after {
@@ -353,6 +426,7 @@
 }
 
 .apso-faq-answer {
+  margin: 0;
   padding: 0 1.25rem 1.25rem 4.25rem;
   color: color-mix(in oklch, var(--color-base-content) 70%, transparent);
   line-height: 1.7;
@@ -372,9 +446,19 @@
     border-color 160ms ease;
 }
 
-.apso-footer-link:hover {
-  color: var(--color-base-content);
-  border-color: color-mix(in oklch, var(--brand-blue-strong) 60%, transparent);
+@media (hover: hover) and (pointer: fine) {
+  .apso-footer-link:hover {
+    color: var(--color-base-content);
+    border-color: color-mix(
+      in oklch,
+      var(--brand-blue-strong) 60%,
+      transparent
+    );
+  }
+
+  .apso-social:hover {
+    background: var(--brand-blue);
+  }
 }
 
 .apso-social {
@@ -385,10 +469,6 @@
   border-radius: 0.5rem;
   background: var(--surface-raised);
   transition: background-color 160ms ease;
-}
-
-.apso-social:hover {
-  background: var(--brand-blue);
 }
 
 .apso-social img {
@@ -417,8 +497,10 @@
   font: inherit;
 }
 
-.apso-faq summary:hover .apso-faq-icon {
-  background: var(--brand-blue-hover);
+@media (hover: hover) and (pointer: fine) {
+  .apso-faq summary:hover .apso-faq-icon {
+    background: var(--brand-blue-hover);
+  }
 }
 
 .apso-faq summary:focus-visible {
@@ -431,12 +513,24 @@
 .apso-link-card {
   position: relative;
   transition:
-    border-color 180ms ease,
-    transform 180ms ease;
+    border-color 160ms ease,
+    transform 160ms var(--apso-ease-out);
 }
 
-.apso-link-card:hover {
-  border-color: color-mix(in oklch, var(--brand-blue-strong) 45%, transparent);
+/* The whole card is the target, so the whole card answers the press, gently:
+   a large surface needs less scale than a button to read as pressed. */
+.apso-link-card:active {
+  transform: scale(0.99);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .apso-link-card:hover {
+    border-color: color-mix(
+      in oklch,
+      var(--brand-blue-strong) 45%,
+      transparent
+    );
+  }
 }
 
 .apso-link-card .apso-stretched::after {
@@ -449,4 +543,32 @@
 .apso-link-card:has(.apso-stretched:focus-visible) {
   outline: 2px solid var(--brand-blue-strong);
   outline-offset: 2px;
+}
+
+/* ─── Hero entrance ───
+   Once per page, so it may be a touch slower than UI feedback. The h1 is
+   never hidden (it is the largest paint, search engines and LCP read it);
+   what follows rises in behind it with short, uneven delays. */
+@keyframes apso-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.apso-rise {
+  animation: apso-rise 560ms var(--apso-ease-out) both;
+  animation-delay: var(--rise-delay, 0ms);
+}
+
+@keyframes apso-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apso-rise {
+    animation: apso-fade 200ms ease both;
+  }
 }

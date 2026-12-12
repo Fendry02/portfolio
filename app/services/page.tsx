@@ -119,7 +119,7 @@ export default function ServicesPage() {
                 <h3 className="apso-h3 mt-6 text-2xl">
                   <Link
                     href={offer.url}
-                    className="apso-stretched interactive focus-visible:outline-none"
+                    className="apso-stretched focus-visible:outline-none"
                   >
                     {offer.name}
                   </Link>
