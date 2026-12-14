@@ -56,7 +56,6 @@ export default function CaseStudiesPage() {
       <PageHero
         breadcrumbs={[{ name: 'Accueil', href: '/' }, { name: 'Réalisations' }]}
         title="Des réalisations concrètes."
-        intro="Chaque étude de cas part d’un problème réel et montre le contexte, le blocage et la réponse apportée, sans en faire une recette universelle."
       />
 
       {/* Not ProjectGrid: each card keeps its challenge text and links to the
@@ -83,10 +82,7 @@ export default function CaseStudiesPage() {
                 />
               </div>
               <div className="flex flex-1 flex-col px-3 pb-3 pt-6">
-                <p className="text-sm font-medium text-[color:var(--brand-blue-strong)]">
-                  {caseStudy.sector} · {caseStudy.city}
-                </p>
-                <h2 className="apso-card-title mt-2">
+                <h2 className="apso-card-title">
                   <Link
                     href={`/realisations/${caseStudy.slug}`}
                     className="apso-stretched focus-visible:outline-none"
@@ -97,32 +93,13 @@ export default function CaseStudiesPage() {
                 <p className="mt-3 text-base leading-7 text-base-content/65">
                   {caseStudy.challenge}
                 </p>
-                <ul className="mt-5 flex flex-wrap gap-2">
-                  {caseStudy.stack.map((item) => (
-                    <li
-                      key={item}
-                      className="apso-chip px-3 py-1.5 text-sm text-base-content/75"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <span
-                  aria-hidden="true"
-                  className="mt-auto pt-6 text-sm font-medium text-[color:var(--brand-blue-strong)]"
-                >
-                  Lire l’étude de cas →
-                </span>
               </div>
             </article>
           ))}
         </div>
       </section>
 
-      <ContactBand
-        title={'Un projet à clarifier ou à construire ?'}
-        text="Décrivez le point qui bloque aujourd’hui. Nous verrons ensemble si un site, une application ou une automatisation peut vraiment le faire avancer."
-      />
+      <ContactBand title={'Un projet à clarifier ou à construire ?'} />
     </main>
   )
 }

@@ -55,9 +55,6 @@ export default function ContactForm() {
         <p className="text-lg font-semibold tracking-tight">
           Message envoyé, merci&nbsp;!
         </p>
-        <p className="mt-2 text-sm leading-6 text-base-content/65">
-          Je reviens vers vous sous 24&nbsp;h ouvrées.
-        </p>
       </div>
     )
   }

@@ -126,10 +126,7 @@ export function Breadcrumbs({
 
 type PageHeroProps = {
   title: ReactNode
-  intro?: ReactNode
   breadcrumbs?: readonly Crumb[]
-  /** Pills under the intro (short proofs). */
-  pills?: readonly string[]
   /** Buttons, usually a ButtonGroup. */
   actions?: ReactNode
   /** Optional visual on the right; without it the hero is centred. */
@@ -141,9 +138,7 @@ type PageHeroProps = {
 
 export function PageHero({
   title,
-  intro,
   breadcrumbs,
-  pills,
   actions,
   aside,
   children,
@@ -166,29 +161,8 @@ export function PageHero({
       >
         {title}
       </h1>
-      {intro && (
-        <p
-          className={`apso-lead apso-rise mt-6 [--rise-delay:70ms] ${centered ? 'max-w-2xl' : 'max-w-xl'}`}
-        >
-          {intro}
-        </p>
-      )}
-      {pills && pills.length > 0 && (
-        <ul
-          className={`apso-rise mt-7 flex flex-wrap gap-2 [--rise-delay:120ms] ${centered ? 'justify-center' : ''}`}
-        >
-          {pills.map((pill) => (
-            <li key={pill} className="apso-pill">
-              <span className="apso-check" aria-hidden="true">
-                <CheckIcon size={11} weight="bold" />
-              </span>
-              {pill}
-            </li>
-          ))}
-        </ul>
-      )}
       {actions && (
-        <div className="apso-rise mt-9 [--rise-delay:160ms]">{actions}</div>
+        <div className="apso-rise mt-9 [--rise-delay:100ms]">{actions}</div>
       )}
     </div>
   )
@@ -251,7 +225,6 @@ export function Section({
 type SectionHeaderProps = {
   id?: string
   title: ReactNode
-  lead?: ReactNode
   align?: 'left' | 'center'
   as?: 'h2' | 'h1'
   className?: string
@@ -261,7 +234,6 @@ type SectionHeaderProps = {
 export function SectionHeader({
   id,
   title,
-  lead,
   align = 'left',
   as: Heading = 'h2',
   className = '',
@@ -275,11 +247,6 @@ export function SectionHeader({
       <Heading id={id} className="apso-h2">
         {title}
       </Heading>
-      {lead && (
-        <p className={`apso-lead mt-5 ${centered ? 'mx-auto max-w-2xl' : ''}`}>
-          {lead}
-        </p>
-      )}
       {children}
     </div>
   )
@@ -389,12 +356,10 @@ export function FaqSection({
 
 export function ContactBand({
   title = 'Parlons de votre projet.',
-  text = 'Quelques lignes sur votre activité, votre objectif et vos contraintes suffisent. Je vous réponds sous 24 h ouvrées avec une première lecture, sans engagement.',
   id = 'contact-band-heading',
   ctaLabel = 'Discuter de mon projet',
 }: {
   title?: ReactNode
-  text?: ReactNode
   id?: string
   ctaLabel?: string
 }) {
@@ -404,41 +369,22 @@ export function ContactBand({
       className="surface-light mt-10 py-20 lg:py-28"
     >
       <div
-        className={`${container} grid items-end gap-10 lg:grid-cols-[1.2fr_0.8fr]`}
+        className={`${container} flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between`}
       >
-        <div>
-          <h2 id={id} className="apso-h2 text-[clamp(2.4rem,5vw,3.75rem)]">
-            {title}
-          </h2>
-          <p className="mt-6 max-w-xl text-base leading-7 text-base-content/70 md:text-lg md:leading-8">
-            {text}
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <ButtonLink href="/#contact">{ctaLabel}</ButtonLink>
-            <a
-              href={`mailto:${siteConfig.email}`}
-              className="interactive text-sm font-medium text-base-content/70 hover:text-base-content hover:underline"
-            >
-              {siteConfig.email}
-            </a>
-          </div>
-        </div>
-        <div className="rounded-2xl bg-[color:var(--surface-page)] p-7 text-[color:oklch(96.5%_0.003_265)]">
-          <p className="text-sm opacity-60">Comment ça se passe</p>
-          <ol className="mt-4 grid gap-3 text-base">
-            {[
-              'Vous décrivez le besoin en quelques lignes',
-              'Je vous réponds sous 24 h ouvrées',
-              'On cadre ensemble un premier périmètre',
-            ].map((step, index) => (
-              <li key={step} className="flex gap-3">
-                <span className="font-medium text-[color:oklch(72%_0.15_256)]">
-                  {index + 1}.
-                </span>
-                {step}
-              </li>
-            ))}
-          </ol>
+        <h2
+          id={id}
+          className="apso-h2 max-w-3xl text-[clamp(2.4rem,5vw,3.75rem)]"
+        >
+          {title}
+        </h2>
+        <div className="flex shrink-0 flex-wrap items-center gap-x-6 gap-y-4">
+          <ButtonLink href="/#contact">{ctaLabel}</ButtonLink>
+          <a
+            href={`mailto:${siteConfig.email}`}
+            className="interactive text-sm font-medium text-base-content/70 hover:text-base-content hover:underline"
+          >
+            {siteConfig.email}
+          </a>
         </div>
       </div>
     </section>

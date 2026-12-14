@@ -50,25 +50,6 @@ export default function ProjectGrid({
                 {caseStudy.title}
               </Link>
             </Heading>
-            <p className="mt-1 text-sm text-base-content/60">
-              {caseStudy.scope}
-            </p>
-            <div className="mt-4 grid grid-cols-2 gap-2">
-              <p className="apso-chip text-sm">
-                <span className="block text-base-content">
-                  {caseStudy.sector}
-                </span>
-                <span className="text-base-content/55">{caseStudy.city}</span>
-              </p>
-              <p className="apso-chip text-sm">
-                <span className="block text-base-content">
-                  {caseStudy.stack[0]}
-                </span>
-                <span className="text-base-content/55">
-                  {caseStudy.stack.slice(1).join(' · ')}
-                </span>
-              </p>
-            </div>
           </div>
         </article>
       ))}

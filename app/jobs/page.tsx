@@ -45,45 +45,18 @@ const jobsJsonLd = createJsonLdGraph([
   ]),
 ])
 
-const stats = [
-  { value: '6+', label: 'ans de Node.js' },
-  { value: '5+', label: 'ans de TypeScript' },
-  { value: '50+', label: 'développeurs accompagnés' },
-]
-
 const skills = [
   {
     title: 'Frontend',
-    pitch: 'Des interfaces rapides, accessibles et agréables au quotidien.',
-    items: [
-      { name: 'Vue.js', detail: '6+ ans' },
-      { name: 'React / Next.js', detail: '5+ ans' },
-      { name: 'TypeScript', detail: '5+ ans' },
-      { name: 'Tailwind CSS', detail: '2+ ans' },
-      { name: 'Figma', detail: '3+ ans' },
-    ],
+    items: ['Vue.js', 'React / Next.js', 'TypeScript', 'Tailwind CSS', 'Figma'],
   },
   {
     title: 'Backend',
-    pitch: 'Des API REST propres et des services bien structurés.',
-    items: [
-      { name: 'Node.js', detail: '6+ ans' },
-      { name: 'NestJS', detail: '2+ ans' },
-      { name: 'AWS', detail: '4+ ans' },
-      { name: 'RabbitMQ', detail: '4+ ans' },
-      { name: 'Datadog', detail: '3+ ans' },
-    ],
+    items: ['Node.js', 'NestJS', 'AWS', 'RabbitMQ', 'Datadog'],
   },
   {
     title: 'Data',
-    pitch: 'Modéliser, interroger et garder une base de données saine.',
-    items: [
-      { name: 'PostgreSQL', detail: '6+ ans' },
-      { name: 'Objection.js', detail: '6+ ans' },
-      { name: 'Redis', detail: '3+ ans' },
-      { name: 'MongoDB', detail: '3+ ans' },
-      { name: 'Oracle', detail: '3+ ans' },
-    ],
+    items: ['PostgreSQL', 'Objection.js', 'Redis', 'MongoDB', 'Oracle'],
   },
 ]
 
@@ -201,17 +174,6 @@ const principles = [
   },
 ]
 
-const portraitBadge = (
-  <svg
-    aria-hidden="true"
-    viewBox="0 0 16 16"
-    className="h-3 w-3 text-[color:var(--brand-blue-strong)]"
-    fill="currentColor"
-  >
-    <path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5c0 3.2 4.05 7.92 4.22 8.12a.36.36 0 0 0 .56 0C8.45 13.92 12.5 9.2 12.5 6A4.5 4.5 0 0 0 8 1.5Zm0 6.25A1.75 1.75 0 1 1 8 4.25a1.75 1.75 0 0 1 0 3.5Z" />
-  </svg>
-)
-
 export default function Jobs() {
   return (
     <main id="home" className="text-base-content">
@@ -229,7 +191,6 @@ export default function Jobs() {
             </span>
           </>
         }
-        intro="Développeur full stack, l’IA intégrée à ma façon de travailler, je transforme des idées produit complexes en plateformes web qui tiennent la charge, de la base de données à l’interface. Je tiens à un code propre, une architecture saine et des produits réellement utilisés."
         actions={
           <ButtonGroup>
             <ButtonLink href="/realisations">Voir mes réalisations</ButtonLink>
@@ -253,34 +214,10 @@ export default function Jobs() {
                 sizes="(max-width: 640px) 90vw, (max-width: 1024px) 448px, 480px"
                 className="object-cover object-[center_32%]"
               />
-              <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-lg border border-[color:var(--surface-line)] bg-[color:var(--surface-page)]/80 px-2.5 py-1 text-[13px] font-medium text-base-content/80 backdrop-blur">
-                {portraitBadge}
-                Lyon, France
-              </div>
             </div>
-            <dl className="flex items-center gap-3.5 px-3 pb-2 pt-4">
-              <dt className="order-2 text-left text-sm leading-snug text-base-content/65">
-                ans
-                <br />
-                d’expérience
-              </dt>
-              <dd className="apso-h3 order-1 text-4xl leading-none text-[color:var(--brand-blue-strong)]">
-                10
-                <span className="align-top text-2xl">+</span>
-              </dd>
-            </dl>
           </div>
         }
-      >
-        <dl className="grid gap-3 sm:grid-cols-3">
-          {stats.map((s) => (
-            <div key={s.label} className="apso-chip flex flex-col-reverse">
-              <dt className="mt-1 text-sm text-base-content/60">{s.label}</dt>
-              <dd className="apso-h3 text-3xl">{s.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </PageHero>
+      />
 
       {/* ──────────────────── AI-AUGMENTED WORKFLOW ──────────────────── */}
       <Section labelledBy="ai-heading">
@@ -290,12 +227,6 @@ export default function Jobs() {
               <h2 id="ai-heading" className="apso-h2">
                 L’IA fait partie de ma façon de livrer
               </h2>
-
-              <p className="apso-lead mt-5 max-w-md">
-                J’utilise les outils d’IA comme mon éditeur de code : en
-                permanence. Des livraisons plus rapides, moins d’erreurs bêtes,
-                et plus d’attention pour les décisions qui comptent.
-              </p>
 
               <ul className="mt-7 flex flex-wrap gap-2">
                 {[
@@ -345,11 +276,6 @@ export default function Jobs() {
             <h2 id="approach-heading" className="apso-h2">
               Trois principes, appliqués partout
             </h2>
-            <p className="apso-lead mt-5 max-w-md">
-              J’écris du code qui a une raison d’être, je justifie mes choix
-              d’architecture et je construis des solutions faites pour durer
-              bien après leur première version.
-            </p>
           </div>
 
           <ol className="grid gap-3">
@@ -381,22 +307,14 @@ export default function Jobs() {
           {skills.map((group) => (
             <article key={group.title} className="apso-card flex flex-col p-7">
               <h3 className="apso-card-title">{group.title}</h3>
-              <p className="mt-3 text-base leading-7 text-base-content/65">
-                {group.pitch}
-              </p>
 
               <ul className="mt-6 divide-y divide-[color:var(--surface-line)] border-t border-[color:var(--surface-line)]">
                 {group.items.map((item) => (
                   <li
-                    key={item.name}
-                    className="flex items-center justify-between py-2.5 text-base"
+                    key={item}
+                    className="py-2.5 text-base font-medium tracking-tight"
                   >
-                    <span className="font-medium tracking-tight">
-                      {item.name}
-                    </span>
-                    <span className="rounded-md bg-[color:var(--surface-raised)] px-2 py-0.5 text-sm tabular-nums text-base-content/70">
-                      {item.detail}
-                    </span>
+                    {item}
                   </li>
                 ))}
               </ul>
@@ -439,10 +357,9 @@ export default function Jobs() {
                 </div>
 
                 <div>
-                  <p className="text-sm font-medium text-[color:var(--brand-blue-strong)]">
-                    {role.company}
-                  </p>
-                  <h3 className="apso-card-title mt-1.5">{role.title}</h3>
+                  <h3 className="apso-card-title">
+                    {role.title} · {role.company}
+                  </h3>
                   <p className="mt-3 text-base leading-7 text-base-content/65">
                     {role.summary}
                   </p>
@@ -508,12 +425,6 @@ export default function Jobs() {
           >
             Parlons-en.
           </h2>
-
-          <p className="mt-6 max-w-xl text-base leading-7 text-base-content/70 md:text-lg md:leading-8">
-            Je reste ouvert aux projets intéressants. Que vous recrutiez,
-            cadriez un projet ou vouliez simplement parler JavaScript,
-            écrivez-moi.
-          </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <ButtonLink href="mailto:bruy.benoit@gmail.com">

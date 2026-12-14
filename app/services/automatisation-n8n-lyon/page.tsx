@@ -219,7 +219,6 @@ export default function AutomationN8nLyonPage() {
           { name: pageTitle },
         ]}
         title="Solutions IA et automatisation n8n à Lyon."
-        intro="Je suis Benoit Bruynbroeck, développeur web freelance à Lyon. Je me sers de l’IA tous les jours en production. Je conçois des assistants IA et des workflows n8n sur mesure pour connecter vos outils, fiabiliser les échanges de données et automatiser les tâches répétitives, sans perdre le contrôle de vos processus."
         actions={
           <ButtonGroup>
             <ButtonLink href="/#contact">Étudier un processus</ButtonLink>
@@ -234,18 +233,9 @@ export default function AutomationN8nLyonPage() {
             aria-label="Exemple de workflow n8n reliant un formulaire et des e-mails à une base de données et des actions automatisées"
             className="apso-card p-5 sm:p-7"
           >
-            <div className="flex items-center justify-between border-b border-[color:var(--surface-line)] pb-4">
-              <div>
-                <p className="text-sm font-medium text-base-content/60">
-                  Workflow opérationnel
-                </p>
-                <p className="apso-h3 mt-1 text-2xl">n8n</p>
-              </div>
-              <span className="apso-pill text-xs">
-                <span className="ml-1 h-2 w-2 rounded-full bg-[color:var(--brand-mint)]" />
-                Supervisé
-              </span>
-            </div>
+            <p className="apso-h3 border-b border-[color:var(--surface-line)] pb-4 text-2xl">
+              n8n
+            </p>
 
             <div className="mt-6 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
               <div className="grid gap-3">
@@ -264,24 +254,9 @@ export default function AutomationN8nLyonPage() {
                 ))}
               </div>
             </div>
-
-            <p className="mt-6 border-t border-[color:var(--surface-line)] pt-4 text-base leading-7 text-base-content/65">
-              Déclencheurs, règles métier, contrôles et alertes réunis dans un
-              flux documenté.
-            </p>
           </div>
         }
-      >
-        <div className="apso-card flex flex-col justify-between gap-5 px-6 py-5 sm:flex-row sm:items-center sm:px-8">
-          <p className="max-w-2xl text-base leading-7 text-base-content/65">
-            Chaque flux part d’un processus réel. Voyez d’abord à quoi ressemble
-            un flux type, du formulaire au CRM.
-          </p>
-          <Link href="#exemple" className={`${linkClass} shrink-0`}>
-            Voir l’exemple →
-          </Link>
-        </div>
-      </PageHero>
+      />
 
       <Section id="audit-processus" labelledBy="n8n-audit-heading">
         <div className="grid gap-10 lg:grid-cols-[0.42fr_0.58fr] lg:gap-16">
@@ -344,11 +319,6 @@ export default function AutomationN8nLyonPage() {
             </li>
           ))}
         </ol>
-        <p className="mt-8 max-w-3xl leading-7 text-base-content/65">
-          Pour valider ce flux, on teste notamment une demande incomplète, un
-          contact déjà connu et un CRM temporairement indisponible. Le résultat
-          attendu est défini avant la mise en production.
-        </p>
       </Section>
 
       <Section labelledBy="n8n-foundation-heading">
@@ -432,7 +402,6 @@ export default function AutomationN8nLyonPage() {
         title={
           <>Quel processus vous fait perdre du temps chaque semaine&nbsp;?</>
         }
-        text="Décrivez-moi les outils concernés, les actions répétitives et le résultat attendu. Je vous réponds sous 24 h ouvrées avec une première lecture du flux et de son potentiel d’automatisation."
         ctaLabel="Étudier mon processus"
       />
     </main>

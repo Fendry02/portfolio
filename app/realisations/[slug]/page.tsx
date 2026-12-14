@@ -113,14 +113,6 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
               caseStudy.sector.slice(1)}
           </>
         }
-        intro={
-          <>
-            <span className="block text-base font-medium text-[color:var(--brand-blue-strong)]">
-              {caseStudy.city}
-            </span>
-            <span className="mt-3 block">{caseStudy.scope}</span>
-          </>
-        }
         actions={
           <ButtonGroup>
             <ButtonLink href={caseStudy.href} external>
@@ -177,39 +169,33 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
               Le projet en bref
             </h2>
           </div>
-          <dl className="grid gap-4">
+          <div className="grid gap-4">
             {[
               ['Le blocage', caseStudy.challenge],
               ['La réponse', caseStudy.solution],
               ['Ce que cela change', caseStudy.impact],
             ].map(([label, text]) => (
-              <div key={label} className="apso-card p-6 sm:p-8">
-                <dt className="text-sm font-medium text-[color:var(--brand-blue-strong)]">
-                  {label}
-                </dt>
-                <dd className="apso-lead mt-3 max-w-[60ch] text-base-content/80 md:text-lg md:leading-8">
+              <section key={label} className="apso-card p-6 sm:p-8">
+                <h3 className="apso-item-title">{label}</h3>
+                <p className="apso-lead mt-3 max-w-[60ch] text-base-content/80 md:text-lg md:leading-8">
                   {text}
-                </dd>
-              </div>
+                </p>
+              </section>
             ))}
-            <div className="apso-card p-6 sm:p-8">
-              <dt className="text-sm font-medium text-[color:var(--brand-blue-strong)]">
-                Le socle
-              </dt>
-              <dd className="mt-4">
-                <ul className="flex flex-wrap gap-2">
-                  {caseStudy.stack.map((item) => (
-                    <li
-                      key={item}
-                      className="apso-chip px-3 py-1.5 text-sm text-base-content/80"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
-          </dl>
+            <section className="apso-card p-6 sm:p-8">
+              <h3 className="apso-item-title">Le socle</h3>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {caseStudy.stack.map((item) => (
+                  <li
+                    key={item}
+                    className="apso-chip px-3 py-1.5 text-sm text-base-content/80"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
 
           {caseStudy.testimonial ? (
             <figure className="apso-card p-7 sm:p-10 lg:col-start-2">
@@ -229,7 +215,6 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
           <SectionHeader
             id="related-service-heading"
             title={'Un besoin comparable\u00a0?'}
-            lead="Découvrez l’accompagnement qui correspond à ce type de projet, ou partagez directement le contexte du vôtre."
             align="center"
           />
           <ButtonGroup className="mt-9">

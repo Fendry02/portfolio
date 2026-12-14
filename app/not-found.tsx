@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 
 import { ButtonGroup, ButtonLink, container } from './components/apso'
 import { buildPageMetadata } from './lib/seo'
@@ -28,16 +27,9 @@ export default function NotFound() {
       >
         <span className="apso-hero-lamp" aria-hidden="true" />
         <div className={`${container} flex flex-col items-center text-center`}>
-          <p className="apso-pill pl-3.5 font-medium text-[color:var(--brand-blue-strong)]">
-            Erreur 404
-          </p>
-          <h1 id="not-found-heading" className="apso-h1 mt-7 max-w-3xl">
+          <h1 id="not-found-heading" className="apso-h1 max-w-3xl">
             Cette page n’existe pas ou plus.
           </h1>
-          <p className="apso-lead mt-6 max-w-xl">
-            Vous pouvez revenir à l’accueil, découvrir mes services ou me
-            décrire directement votre projet.
-          </p>
           <ButtonGroup className="mt-9">
             <ButtonLink href="/" icon="right">
               Retour à l’accueil
@@ -49,12 +41,6 @@ export default function NotFound() {
               Me contacter
             </ButtonLink>
           </ButtonGroup>
-          <Link
-            href="/blog"
-            className="interactive mt-8 text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
-          >
-            Ou lire les guides n8n et création de site web →
-          </Link>
         </div>
       </section>
     </main>

@@ -92,21 +92,18 @@ const processSteps = [
 const examples = [
   {
     name: 'Chez Viko',
-    type: 'Site vitrine pour restaurant',
     text: 'Un site public qui rend l’adresse plus crédible, facilite la découverte et donne rapidement les informations utiles.',
     image: vikoCapture,
     href: 'https://chezviko.fr',
   },
   {
     name: 'Electreau Lyon',
-    type: 'Présence web locale',
     text: 'Un site pensé pour présenter une activité locale avec des informations claires et faciles à parcourir.',
     image: electreauCapture,
     href: 'https://electreau-lyon.fr/',
   },
   {
     name: 'Petit Nid',
-    type: 'Produit web',
     text: 'Une expérience web plus orientée produit, avec une logique de confiance, de parcours et d’explication.',
     image: petitNidCapture,
     href: 'https://petitnid.app',
@@ -177,7 +174,6 @@ export default function WebsiteCreationLyonPage() {
           { name: pageTitle },
         ]}
         title="Création de site web à Lyon."
-        intro="Je suis Benoit Bruynbroeck, développeur web freelance à Lyon. Je conçois des sites professionnels pour les indépendants, artisans, cabinets et PME qui veulent une présence en ligne claire, rapide et orientée prise de contact."
         actions={
           <ButtonGroup>
             <ButtonLink href="/#contact">Discuter de mon projet</ButtonLink>
@@ -214,21 +210,18 @@ export default function WebsiteCreationLyonPage() {
                   />
                 </div>
                 <div className="flex flex-1 flex-col px-2 pb-2 pt-4">
-                  <p className="text-sm font-medium text-[color:var(--brand-blue-strong)]">
-                    {example.type}
-                  </p>
-                  <h2 className="apso-card-title mt-1">{example.name}</h2>
+                  <h2 className="apso-card-title flex items-center justify-between gap-3">
+                    {example.name}
+                    <ArrowUpRightIcon
+                      aria-hidden="true"
+                      size={16}
+                      weight="bold"
+                      className="shrink-0 text-[color:var(--brand-blue-strong)]"
+                    />
+                  </h2>
                   <p className="mt-2 text-sm leading-6 text-base-content/65">
                     {example.text}
                   </p>
-                  <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-medium text-[color:var(--brand-blue-strong)]">
-                    Visiter le site
-                    <ArrowUpRightIcon
-                      aria-hidden="true"
-                      size={14}
-                      weight="bold"
-                    />
-                  </span>
                 </div>
               </a>
             ))}
@@ -340,10 +333,7 @@ export default function WebsiteCreationLyonPage() {
         id="website-faq-heading"
       />
 
-      <ContactBand
-        title="Parlons de votre site."
-        text="Envoyez-moi quelques lignes sur votre activité, vos clients et ce que le site doit changer pour vous. Je vous réponds sous 24 h ouvrées avec une première lecture concrète."
-      />
+      <ContactBand title="Parlons de votre site." />
     </main>
   )
 }

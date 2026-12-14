@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import {
-  ArrowUpRightIcon,
   DeviceMobileIcon,
   GlobeHemisphereWestIcon,
   GraduationCapIcon,
@@ -92,7 +91,6 @@ export default function ServicesPage() {
       <PageHero
         breadcrumbs={[{ name: 'Accueil', href: '/' }, { name: 'Services' }]}
         title="Services web et automatisation à Lyon."
-        intro="Je suis Benoit Bruynbroeck, développeur web freelance à Lyon. J’accompagne les PME, artisans et indépendants pour créer leur présence en ligne, développer un outil métier ou connecter leurs logiciels. Voici les cinq façons de travailler ensemble."
       />
 
       <Section labelledBy="services-problem-heading" className="pt-4! lg:pt-8!">
@@ -127,20 +125,6 @@ export default function ServicesPage() {
                 <p className="mt-4 text-base leading-7 text-base-content/70">
                   {situations[offer.url]}
                 </p>
-                <p className="mt-3 text-base leading-7 text-base-content/55">
-                  {offer.description}
-                </p>
-                <Link
-                  href={offer.url}
-                  className="interactive relative z-10 mt-auto inline-flex w-fit items-center gap-1.5 pt-6 text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
-                >
-                  {offer.name} à Lyon
-                  <ArrowUpRightIcon
-                    aria-hidden="true"
-                    size={14}
-                    weight="bold"
-                  />
-                </Link>
               </article>
             )
           })}
@@ -180,11 +164,6 @@ export default function ServicesPage() {
             >
               Préparer votre décision
             </h2>
-            <p className="mt-5 text-base leading-7 text-base-content/70">
-              Les réalisations montrent les projets livrés. Les guides
-              détaillent les questions à poser avant de choisir une solution ou
-              de demander un devis.
-            </p>
             <div className="mt-auto grid gap-3 pt-8 text-sm font-medium text-[color:var(--brand-blue-strong)]">
               <Link
                 href="/realisations"

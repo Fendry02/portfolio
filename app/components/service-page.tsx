@@ -31,7 +31,6 @@ type ServicePageProps = {
   title: string
   description: string
   hero: string
-  intro: string
   problemTitle: string
   problem: string[]
   deliverables: readonly string[]
@@ -47,7 +46,6 @@ export default function ServicePage({
   title,
   description,
   hero,
-  intro,
   problemTitle,
   problem,
   deliverables,
@@ -84,7 +82,6 @@ export default function ServicePage({
           { name: title },
         ]}
         title={hero}
-        intro={intro}
         actions={
           <ButtonGroup>
             <ButtonLink href="/#contact">Discuter de mon projet</ButtonLink>
@@ -134,7 +131,6 @@ export default function ServicePage({
         <SectionHeader
           id="service-steps-heading"
           title="Comment on avance, étape par étape"
-          lead="Des étapes courtes, validées avec vous, pour savoir à chaque moment où en est le projet."
         />
         <div className="mt-12">
           <StepCards steps={processSteps} />
@@ -189,10 +185,7 @@ export default function ServicePage({
         id="service-faq-heading"
       />
 
-      <ContactBand
-        title="Parlons du problème à résoudre."
-        text="Quelques lignes sur le contexte, les personnes concernées et le résultat attendu suffisent pour démarrer une première lecture. Réponse sous 24 h ouvrées, sans engagement."
-      />
+      <ContactBand title="Parlons du problème à résoudre." />
     </main>
   )
 }

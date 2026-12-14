@@ -125,10 +125,6 @@ export default async function BlogPostPage({ params }: PageProps) {
   const serviceName = serviceOffers.find(
     (offer) => offer.url === post.servicePath,
   )?.name
-  const clusterLabel =
-    post.cluster === 'automation'
-      ? 'n8n et automatisation'
-      : 'Création de site web'
 
   return (
     <main className="text-base-content">
@@ -151,16 +147,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             >
               {post.title}
             </h1>
-            <p className="apso-lead mt-6 md:text-lg md:leading-8">
-              {post.description}
-            </p>
-            <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-[color:var(--surface-line)] pt-5 text-sm text-base-content/60">
-              <span className="font-medium text-[color:var(--brand-blue-strong)]">
-                {clusterLabel}
-              </span>
-              <span aria-hidden="true" className="text-base-content/30">
-                ·
-              </span>
+            <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-base-content/60">
               <span>
                 Publié le{' '}
                 <time dateTime={post.datePublished}>
@@ -196,11 +183,6 @@ export default async function BlogPostPage({ params }: PageProps) {
             <h2 id="post-related-heading" className="apso-h3 text-3xl">
               Aller plus loin sur ce sujet
             </h2>
-            <p className="mt-4 text-base leading-7 text-base-content/65">
-              Si ce sujet rejoint un problème concret dans votre activité, le
-              meilleur point de départ est d’en examiner le contexte et les
-              contraintes.
-            </p>
             <ButtonLink href={post.servicePath} icon="right" className="mt-7">
               {serviceName} à Lyon
             </ButtonLink>

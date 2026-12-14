@@ -49,12 +49,6 @@ export function RelatedServiceLinks({ servicePath }: ServiceNavigationProps) {
             <p className="mt-2 leading-7 text-base-content/65">
               {service.description}
             </p>
-            <span
-              aria-hidden="true"
-              className="mt-auto pt-6 text-sm font-medium text-[color:var(--brand-blue-strong)]"
-            >
-              Découvrir ce service →
-            </span>
           </article>
         ))}
       </div>
@@ -92,12 +86,6 @@ export function ServiceResources({ servicePath }: ServiceNavigationProps) {
               <p className="mt-2 leading-7 text-base-content/65">
                 {resource.description}
               </p>
-              <span
-                aria-hidden="true"
-                className="mt-4 inline-flex text-sm font-medium text-[color:var(--brand-blue-strong)]"
-              >
-                Lire le guide →
-              </span>
             </article>
           ))}
         </div>

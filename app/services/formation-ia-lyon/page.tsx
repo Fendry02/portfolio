@@ -22,7 +22,6 @@ export default function AiTrainingLyonPage() {
       title={pageTitle}
       description={pageDescription}
       hero="Formation IA à Lyon."
-      intro="J’aide vos équipes à identifier des cas d’usage concrets, à formuler de bonnes demandes et à garder le recul nécessaire sur les réponses produites. L’objectif&nbsp;: passer de quelques essais à des usages utiles, ancrés dans votre travail quotidien."
       problemTitle="Quoi demander, quoi vérifier."
       problem={[
         'Les outils d’IA peuvent accélérer une recherche, une synthèse, une première rédaction ou la préparation d’un support. Sans cadre commun, ils créent aussi des résultats inégaux, des doutes sur les données et des essais qui ne deviennent jamais des habitudes.',

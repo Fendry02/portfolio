@@ -22,7 +22,6 @@ export default function ItAuditLyonPage() {
       title={pageTitle}
       description={pageDescription}
       hero="Audit informatique à Lyon."
-      intro="J’examine avec vous les logiciels de votre PME et la façon dont l’information circule entre eux&nbsp;: qui ressaisit quoi, où les demandes se perdent, quelles tâches reviennent chaque semaine. Vous repartez avec un diagnostic clair et un premier périmètre, pour décider quoi simplifier, connecter ou automatiser avant d’engager un budget."
       problemTitle="Quel audit informatique cherchez-vous&nbsp;?"
       problem={[
         'Le terme « audit informatique » recouvre plusieurs métiers. Mon diagnostic porte sur les outils métier et les processus : CRM, formulaires, tableurs, facturation, messagerie, et les échanges de données entre eux. C’est là que se cachent la plupart des ressaisies, des oublis et des tâches qu’on pourrait automatiser.',

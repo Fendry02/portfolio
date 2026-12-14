@@ -117,32 +117,20 @@ export default function QuoiPorterPage() {
 
       <PageHero
         breadcrumbs={[{ name: 'Accueil', href: '/' }, { name: 'QuoiPorter' }]}
-        title="Sachez quoi mettre."
-        intro={
-          <>
-            QuoiPorter lit la météo de votre ville et donne une tenue
-            claire&nbsp;: vêtements, couche, chaussures et ce qu’il faut
-            emporter.
-          </>
-        }
+        title="Sachez quoi mettre, selon la météo."
         actions={
-          <>
-            <div className="apso-btn-group">
-              <AppStoreLink>Télécharger sur l’App Store</AppStoreLink>
-              <a
-                href="#comment-ca-marche"
-                className="apso-btn apso-btn--ghost interactive"
-              >
-                Voir comment ça marche
-                <span className="apso-btn-icon" aria-hidden="true">
-                  <ArrowDownIcon size={16} weight="bold" />
-                </span>
-              </a>
-            </div>
-            <p className="mt-5 text-sm text-base-content/60">
-              Gratuit sur iPhone. Sans compte. Sans publicité.
-            </p>
-          </>
+          <div className="apso-btn-group">
+            <AppStoreLink>Télécharger sur l’App Store</AppStoreLink>
+            <a
+              href="#comment-ca-marche"
+              className="apso-btn apso-btn--ghost interactive"
+            >
+              Voir comment ça marche
+              <span className="apso-btn-icon" aria-hidden="true">
+                <ArrowDownIcon size={16} weight="bold" />
+              </span>
+            </a>
+          </div>
         }
         aside={
           <div className="relative mx-auto w-full max-w-[24rem] lg:max-w-[26rem]">
@@ -175,13 +163,6 @@ export default function QuoiPorterPage() {
         <SectionHeader
           id="quoiporter-how-heading"
           title="La météo devient une réponse"
-          lead={
-            <>
-              Ouvrez l’app le matin. La tenue du jour arrive avant le
-              bulletin&nbsp;: vous savez quoi porter, puis vous regardez les
-              détails seulement si vous en avez besoin.
-            </>
-          }
         />
         <div className="mt-12 grid gap-4 lg:grid-cols-3">
           {features.map((feature, index) => (

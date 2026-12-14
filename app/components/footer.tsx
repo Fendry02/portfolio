@@ -66,10 +66,6 @@ export default function Footer() {
         <div className="grid gap-12 lg:grid-cols-[1.25fr_1fr_0.8fr] lg:gap-16">
           <div className="max-w-sm">
             <BrandLogo size="sm" />
-            <p className="mt-4 text-sm leading-6 text-base-content/65">
-              Développeur web freelance à Lyon&nbsp;: sites, applications et
-              solutions IA sur mesure, pour les entreprises et les particuliers.
-            </p>
             <ul className="mt-6 grid gap-1.5 text-sm">
               <li>
                 <a
@@ -98,9 +94,6 @@ export default function Footer() {
                 </a>
               </li>
             </ul>
-            <p className="mt-4 text-sm text-base-content/50">
-              Sur place à Lyon, à distance partout en France
-            </p>
           </div>
 
           <nav

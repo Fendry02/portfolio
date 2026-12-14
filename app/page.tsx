@@ -11,7 +11,6 @@ import viko from '@/public/works/viko.jpg'
 import {
   ArrowDownIcon,
   ArrowUpRightIcon,
-  CheckIcon,
   DeviceMobileIcon,
   GlobeHemisphereWestIcon,
   GraduationCapIcon,
@@ -45,9 +44,7 @@ type Offer = {
   icon: 'ai' | 'website' | 'app' | 'training'
   /** The service page this offer details, for visitors and crawlers. */
   href: string
-  linkLabel: string
   title: string
-  desc: string
   detail: string
   bullets: string[]
 }
@@ -58,9 +55,7 @@ const offers: Offer[] = [
     ink: 'var(--brand-violet-ink)',
     icon: 'ai',
     href: serviceRoutes.automationN8nLyon,
-    linkLabel: 'Découvrir les solutions IA et n8n',
     title: 'Solutions IA et automatisation n8n',
-    desc: 'Des assistants et des workflows n8n qui prennent en charge vos tâches répétitives.',
     detail:
       'Je me sers de l’IA tous les jours en production. Je regarde vos tâches, puis je construis des assistants et des automatisations reliés à vos outils, pour une entreprise comme pour un particulier.',
     bullets: [
@@ -75,9 +70,7 @@ const offers: Offer[] = [
     ink: 'var(--brand-blue-strong)',
     icon: 'website',
     href: serviceRoutes.websiteCreationLyon,
-    linkLabel: 'Découvrir la création de site web',
     title: 'Site web vitrine',
-    desc: 'Une présence en ligne claire, qui inspire confiance et fait venir les demandes.',
     detail:
       'Un site rapide et lisible, pensé pour qu’on vous contacte. Je m’occupe de tout, du design à la mise en ligne, référencement compris.',
     bullets: [
@@ -92,9 +85,7 @@ const offers: Offer[] = [
     ink: 'var(--brand-mint-ink)',
     icon: 'app',
     href: serviceRoutes.customAppLyon,
-    linkLabel: 'Découvrir l’offre application',
     title: 'Application web et mobile',
-    desc: 'Un outil sur mesure, sur le web et sur mobile, pour un besoin métier précis.',
     detail:
       'Un outil fait pour votre métier, relié à vos logiciels, qui marche aussi bien au bureau que sur le terrain. L’IA y entre quand elle sert vraiment.',
     bullets: [
@@ -109,9 +100,7 @@ const offers: Offer[] = [
     ink: 'var(--brand-amber-ink)',
     icon: 'training',
     href: serviceRoutes.aiTrainingLyon,
-    linkLabel: 'Découvrir la formation IA',
     title: 'Formation IA',
-    desc: 'Je vous forme, vous ou votre équipe, à utiliser l’IA au quotidien.',
     detail:
       'Des séances pratiques, en équipe ou en individuel, pour savoir quoi demander à l’IA, comment vérifier ses réponses et quand s’en passer.',
     bullets: [
@@ -127,7 +116,6 @@ type TrustEntry = {
   name: string
   href: string
   src: typeof citizenplane
-  proof: string
   /** Transparent or non-square mark: show it whole on a white tile. */
   contain?: boolean
 }
@@ -137,38 +125,32 @@ const trustLogos: TrustEntry[] = [
     name: 'CitizenPlane',
     src: citizenplane,
     href: 'https://citizenplane.com',
-    proof: 'Plateforme B2B et flux produit à fort trafic',
   },
   {
     name: 'OpenClassrooms',
     src: openclassrooms,
     href: 'https://openclassrooms.com',
-    proof: 'Mentorat et revues de projets JavaScript',
   },
   {
     name: 'Business & Decision',
     src: businessDecision,
     href: 'https://www.businessdecision.com/',
-    proof: 'CRM, data et intégrations grands comptes',
   },
   {
     name: 'Electreau Lyon',
     src: electreau,
     contain: true,
     href: 'https://electreau-lyon.fr/',
-    proof: 'Site local pensé pour les demandes qualifiées',
   },
   {
     name: 'Chez Viko',
     src: viko,
     href: 'https://chezviko.fr',
-    proof: 'Vitrine restaurant, infos pratiques immédiates',
   },
   {
     name: 'Mara Lingerie',
     src: maraLogo,
     href: 'https://mara-lingerie.fr',
-    proof: 'Boutique Shopify bilingue et stratégie de lancement',
   },
 ]
 
@@ -177,7 +159,6 @@ const testimonials = [
     quote:
       'Je suis super contente d’avoir rencontré Benoit, qui m’a aidée au-delà de la simple demande et m’a accompagnée sur la stratégie de lancement d’entreprise.',
     name: 'Sandra',
-    role: 'Fondatrice',
     company: 'Mara Lingerie',
     logo: maraLogo,
     href: 'https://mara-lingerie.fr',
@@ -186,7 +167,6 @@ const testimonials = [
     quote:
       'Le site nous donne une image plus professionnelle et facilite les premiers échanges avec les clients.',
     name: 'Thibaut Cuny',
-    role: 'Gérant',
     company: 'Electreau Lyon',
     logo: electreau,
     href: 'https://electreau-lyon.fr/',
@@ -195,7 +175,6 @@ const testimonials = [
     quote:
       'Benoit a cadré le besoin rapidement, puis livré une solution claire et facile à gérer.',
     name: 'Victor Cavrois',
-    role: 'Gérant',
     company: 'Chez Viko',
     logo: viko,
     href: 'https://chezviko.fr',
@@ -208,15 +187,6 @@ const offerIcons: Record<Offer['icon'], Icon> = {
   app: DeviceMobileIcon,
   training: GraduationCapIcon,
 }
-
-const promises = [
-  '100 % sur mesure',
-  'Référencement intégré',
-  'Cadrage clair dès le départ',
-  'IA utilisée en production',
-  'Un seul interlocuteur',
-  'Suivi après la mise en ligne',
-]
 
 const faqItems = [
   {
@@ -284,7 +254,7 @@ function LogoTiles({ hidden = false }: { hidden?: boolean }) {
             target="_blank"
             rel="noreferrer"
             tabIndex={hidden ? -1 : undefined}
-            className="apso-card interactive flex h-20 w-64 items-center gap-3 px-4 hover:border-[color:var(--brand-blue-strong)]/40"
+            className="apso-card interactive flex h-20 items-center gap-3 pl-4 pr-6 hover:border-[color:var(--brand-blue-strong)]/40"
           >
             <span className="flex h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-white">
               <Image
@@ -299,12 +269,7 @@ function LogoTiles({ hidden = false }: { hidden?: boolean }) {
                 }
               />
             </span>
-            <span className="min-w-0">
-              <span className="block truncate font-medium">{entry.name}</span>
-              <span className="block truncate text-xs text-base-content/55">
-                {entry.proof}
-              </span>
-            </span>
+            <span className="whitespace-nowrap font-medium">{entry.name}</span>
           </a>
         </li>
       ))}
@@ -367,24 +332,7 @@ export default async function Home() {
               </span>
             ))}
           </h1>
-          <p className="apso-lead apso-rise mt-6 max-w-2xl [--rise-delay:260ms]">
-            Je suis Benoit Bruynbroeck. Je conçois des sites rapides, des
-            applications métier et des automatisations IA qui font gagner du
-            temps, du cadrage à la mise en ligne.
-          </p>
-          <ul className="apso-rise mt-7 flex flex-wrap justify-center gap-2 [--rise-delay:340ms]">
-            {['10+ ans d’expérience', '100 % sur mesure', 'Basé à Lyon'].map(
-              (label) => (
-                <li key={label} className="apso-pill">
-                  <span className="apso-check" aria-hidden="true">
-                    <CheckIcon size={11} weight="bold" />
-                  </span>
-                  {label}
-                </li>
-              ),
-            )}
-          </ul>
-          <div className="apso-btn-group apso-rise mt-9 [--rise-delay:400ms]">
+          <div className="apso-btn-group apso-rise mt-10 [--rise-delay:300ms]">
             <a href="#contact" className="apso-btn interactive">
               Parlons de votre projet
               <span className="apso-btn-icon" aria-hidden="true">
@@ -405,7 +353,7 @@ export default async function Home() {
 
         <div
           id="video"
-          className={`${container} apso-rise mt-16 [--rise-delay:480ms] lg:mt-20`}
+          className={`${container} apso-rise mt-16 [--rise-delay:380ms] lg:mt-20`}
           aria-label="Mon travail en 30 secondes"
           role="region"
         >
@@ -436,39 +384,11 @@ export default async function Home() {
         className="py-20 lg:py-28"
       >
         <div className={container}>
-          <div className="max-w-3xl">
-            <h2 id="realisations-heading" className="apso-h2">
-              Mes réalisations&nbsp;: sites, applications et projets IA
-            </h2>
-            <p className="apso-lead mt-5">
-              Chaque projet part d’un blocage concret&nbsp;: inspirer confiance,
-              clarifier une offre ou rendre une action évidente sur mobile.
-              Quelques exemples, à Lyon et ailleurs.
-            </p>
-          </div>
+          <h2 id="realisations-heading" className="apso-h2 max-w-3xl">
+            Mes réalisations&nbsp;: sites, applications et projets IA
+          </h2>
 
-          <dl className="mt-10 grid gap-3 sm:grid-cols-3">
-            {[
-              ['10+', 'ans à livrer des produits utiles'],
-              [
-                String(caseStudies.length),
-                'projets détaillés, du besoin au résultat',
-              ],
-              ['24 h', 'pour une première réponse, en jours ouvrés'],
-            ].map(([value, label]) => (
-              <div key={label} className="apso-chip">
-                <dt className="sr-only">{label}</dt>
-                <dd>
-                  <span className="apso-h3 block text-3xl">{value}</span>
-                  <span className="mt-1 block text-sm text-base-content/60">
-                    {label}
-                  </span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-
-          <div className="mt-4">
+          <div className="mt-12">
             <ProjectGrid caseStudies={caseStudies} />
           </div>
 
@@ -491,25 +411,9 @@ export default async function Home() {
           <h2 id="offers-heading" className="apso-h2 max-w-3xl">
             Quatre services, un seul interlocuteur
           </h2>
-          <p className="apso-lead mt-5 max-w-2xl">
-            Un bon site ne se contente pas d’être joli, et une bonne
-            automatisation ne se remarque plus. J’accompagne les entreprises et
-            les particuliers, à Lyon et à distance, en partant toujours de votre
-            besoin.
-          </p>
-          <ul className="mt-9 grid gap-x-10 gap-y-3 text-left sm:grid-cols-2">
-            {promises.map((promise) => (
-              <li key={promise} className="flex items-center gap-3">
-                <span className="apso-check" aria-hidden="true">
-                  <CheckIcon size={11} weight="bold" />
-                </span>
-                {promise}
-              </li>
-            ))}
-          </ul>
         </div>
 
-        <div className={`${container} mt-14 grid gap-4 sm:grid-cols-2`}>
+        <div className={`${container} mt-12 grid gap-4 sm:grid-cols-2`}>
           {offers.map((offer) => {
             const OfferIcon = offerIcons[offer.icon]
             return (
@@ -544,13 +448,6 @@ export default async function Home() {
                     </li>
                   ))}
                 </ul>
-                <span
-                  aria-hidden="true"
-                  className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-[color:var(--brand-blue-strong)]"
-                >
-                  {offer.linkLabel}
-                  <ArrowUpRightIcon size={14} weight="bold" />
-                </span>
               </article>
             )
           })}
@@ -565,16 +462,6 @@ export default async function Home() {
           >
             Comparer tous les services →
           </Link>
-          <p className="leading-7 text-base-content/65">
-            Vous ne savez pas encore quoi automatiser&nbsp;? Commencez par un{' '}
-            <Link
-              href={serviceRoutes.itAuditLyon}
-              className="interactive font-medium text-[color:var(--brand-blue-strong)] hover:underline"
-            >
-              audit informatique de vos outils et processus
-            </Link>
-            .
-          </p>
           <a href="#contact" className="apso-btn interactive">
             Partagez-moi votre projet
             <span className="apso-btn-icon" aria-hidden="true">
@@ -620,13 +507,8 @@ export default async function Home() {
                   “{testimonial.quote}”
                 </blockquote>
                 <figcaption className="mt-auto flex items-center justify-between gap-4 border-t border-[color:var(--surface-line)] pt-5 text-sm">
-                  <span>
-                    <span className="block font-semibold">
-                      {testimonial.name}
-                    </span>
-                    <span className="block text-base-content/60">
-                      {testimonial.role}, {testimonial.company}
-                    </span>
+                  <span className="font-semibold">
+                    {testimonial.name}, {testimonial.company}
                   </span>
                   <a
                     href={testimonial.href}
@@ -654,10 +536,6 @@ export default async function Home() {
           <h2 id="guides-heading" className="apso-h2 max-w-2xl">
             Préparer votre projet web ou n8n
           </h2>
-          <p className="apso-lead mt-5 max-w-2xl">
-            Des guides pour préciser le besoin, comprendre un devis et choisir
-            la première étape.
-          </p>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {latestPosts.map((post) => (
               <article
@@ -675,12 +553,6 @@ export default async function Home() {
                 <p className="mt-3 text-sm leading-6 text-base-content/65">
                   {post.description}
                 </p>
-                <span
-                  aria-hidden="true"
-                  className="mt-auto pt-6 text-sm font-medium text-[color:var(--brand-blue-strong)]"
-                >
-                  Lire le guide →
-                </span>
               </article>
             ))}
           </div>
@@ -715,18 +587,10 @@ export default async function Home() {
             >
               Parlons de votre projet.
             </h2>
-            <p className="mt-6 max-w-md text-base leading-7 text-base-content/70">
-              Décrivez en quelques lignes votre activité, votre objectif et vos
-              contraintes. Je vous réponds sous 24&nbsp;h ouvrées avec une
-              première lecture, sans engagement.
-            </p>
             <div className="mt-10 rounded-2xl bg-[color:var(--surface-page)] p-6 text-[color:oklch(96.5%_0.003_265)]">
-              <p className="text-sm opacity-60">
-                Vous préférez écrire directement&nbsp;?
-              </p>
               <a
                 href={`mailto:${siteConfig.email}`}
-                className="interactive mt-3 block text-lg font-medium hover:underline"
+                className="interactive block text-lg font-medium hover:underline"
               >
                 {siteConfig.email}
               </a>

@@ -23,7 +23,6 @@ export default function CustomAppLyonPage() {
       title={pageTitle}
       description={pageDescription}
       hero="Application web et mobile sur mesure à Lyon."
-      intro="Je conçois des applications web et mobiles qui remplacent un processus dispersé par un outil clair, fiable et utilisable au quotidien, au bureau comme sur le terrain. Le but&nbsp;: faire circuler la bonne information au bon moment, sans ajouter un logiciel de plus."
       problemTitle="Quand le tableur partagé ne suffit plus."
       problem={[
         'Quand un processus métier repose sur des fichiers, des e-mails et plusieurs outils, les décisions deviennent lentes et les informations importantes se perdent. Une application sur mesure part de ce qui bloque réellement le travail, puis donne une forme simple aux étapes, données et règles utiles.',
