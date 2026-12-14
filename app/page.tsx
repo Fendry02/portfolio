@@ -371,7 +371,7 @@ export default async function Home() {
         >
           Ils m’ont confié leur projet
         </h2>
-        <div className="apso-marquee mt-8">
+        <div className="apso-marquee mt-6">
           <LogoTiles />
           <LogoTiles hidden />
         </div>

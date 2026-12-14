@@ -513,6 +513,11 @@
 .apso-marquee {
   display: flex;
   overflow: hidden;
+  /* overflow clips at the padding box: this room keeps the 1px hover lift
+     and the focus ring (2px + 2px offset) from losing their top edge. The
+     page sets the top margin 0.5rem short and this cancels the bottom. */
+  padding-block: 0.5rem;
+  margin-bottom: -0.5rem;
   mask-image: linear-gradient(
     to right,
     transparent,
