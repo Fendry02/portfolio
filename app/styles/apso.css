@@ -530,9 +530,16 @@
   animation: apso-marquee 42s linear infinite;
 }
 
-/* Hold still while someone points at or tabs into a logo. */
-.apso-marquee:hover .apso-marquee-track,
-.apso-marquee:focus-within .apso-marquee-track {
+/* Hold still while a mouse points at a logo or the keyboard focuses one. A
+   tap sets :hover and :focus too, and both stick once the link has opened
+   its new tab, so touch gets neither and the strip never stays frozen. */
+@media (hover: hover) and (pointer: fine) {
+  .apso-marquee:hover .apso-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+.apso-marquee:has(:focus-visible) .apso-marquee-track {
   animation-play-state: paused;
 }
 
