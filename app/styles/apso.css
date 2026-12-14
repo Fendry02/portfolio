@@ -716,6 +716,38 @@
   padding: 0.625rem 1.125rem;
 }
 
+/* ─── Touch targets ───
+   On touch screens every control is at least 44 × 44 px. Text links grow
+   their box, not their type, and a mouse keeps the tighter desktop layout.
+   The logo stays small on screen and gets a larger invisible hit area. */
+.brand-logo {
+  position: relative;
+}
+
+.brand-logo::after {
+  position: absolute;
+  inset: -0.5rem -0.75rem;
+  content: '';
+}
+
+@media (pointer: coarse) {
+  .apso-tap,
+  .apso-footer-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .apso-social {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .apso-btn {
+    min-height: 2.75rem;
+  }
+}
+
 .apso-step-index {
   display: grid;
   width: 2.5rem;

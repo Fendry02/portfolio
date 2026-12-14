@@ -167,11 +167,11 @@ export default function ServicesPage() {
             <div className="mt-auto grid gap-3 pt-8 text-sm font-medium text-[color:var(--brand-blue-strong)]">
               <Link
                 href="/realisations"
-                className="interactive w-fit hover:underline"
+                className="apso-tap interactive w-fit hover:underline"
               >
                 Voir les réalisations web et applications →
               </Link>
-              <Link href="/blog" className="interactive w-fit hover:underline">
+              <Link href="/blog" className="apso-tap interactive w-fit hover:underline">
                 Lire les guides web et n8n →
               </Link>
             </div>

@@ -103,7 +103,7 @@ export function Breadcrumbs({
             {item.href ? (
               <Link
                 href={item.href}
-                className="interactive hover:text-base-content"
+                className="apso-tap interactive hover:text-base-content"
               >
                 {item.name}
               </Link>
@@ -383,7 +383,7 @@ export function ContactBand({
           <ButtonLink href="/#contact">{ctaLabel}</ButtonLink>
           <a
             href={`mailto:${siteConfig.email}`}
-            className="interactive text-sm font-medium text-base-content/70 hover:text-base-content hover:underline"
+            className="apso-tap interactive text-sm font-medium text-base-content/70 hover:text-base-content hover:underline"
           >
             {siteConfig.email}
           </a>

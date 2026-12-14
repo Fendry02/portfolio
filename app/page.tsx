@@ -394,7 +394,7 @@ export default async function Home() {
 
           <Link
             href="/realisations"
-            className="interactive mt-8 inline-flex text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
+            className="apso-tap interactive mt-8 inline-flex text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
           >
             Toutes les réalisations →
           </Link>
@@ -458,7 +458,7 @@ export default async function Home() {
         >
           <Link
             href="/services"
-            className="interactive text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
+            className="apso-tap interactive text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
           >
             Comparer tous les services →
           </Link>
@@ -558,7 +558,7 @@ export default async function Home() {
           </div>
           <Link
             href="/blog"
-            className="interactive mt-8 inline-flex text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
+            className="apso-tap interactive mt-8 inline-flex text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
           >
             Tous les guides web et automatisation →
           </Link>
@@ -590,13 +590,13 @@ export default async function Home() {
             <div className="mt-10 rounded-2xl bg-[color:var(--surface-page)] p-6 text-[color:oklch(96.5%_0.003_265)]">
               <a
                 href={`mailto:${siteConfig.email}`}
-                className="interactive block text-lg font-medium hover:underline"
+                className="apso-tap interactive flex text-lg font-medium hover:underline"
               >
                 {siteConfig.email}
               </a>
               <a
                 href={siteConfig.phone.href}
-                className="interactive mt-1 block text-lg font-medium hover:underline"
+                className="apso-tap interactive mt-1 flex text-lg font-medium hover:underline"
               >
                 {siteConfig.phone.display}
               </a>
@@ -604,7 +604,7 @@ export default async function Home() {
                 href="https://www.linkedin.com/in/benoit-bruynbroeck-a21214b4/"
                 target="_blank"
                 rel="noreferrer"
-                className="interactive mt-1 block text-lg font-medium hover:underline"
+                className="apso-tap interactive mt-1 flex text-lg font-medium hover:underline"
               >
                 LinkedIn ↗
               </a>

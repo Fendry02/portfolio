@@ -186,7 +186,7 @@ const pageJsonLd = createJsonLdGraph([
 ])
 
 const linkClass =
-  'interactive inline-flex text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline'
+  'apso-tap interactive inline-flex text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline'
 
 function WorkflowNode({
   label,

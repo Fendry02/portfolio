@@ -165,7 +165,7 @@ export default function ServicePage({
             </h2>
             <Link
               href="/realisations"
-              className="interactive text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
+              className="apso-tap interactive text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
             >
               Toutes les réalisations →
             </Link>

@@ -66,7 +66,7 @@ export default function Footer() {
         <div className="grid gap-12 lg:grid-cols-[1.25fr_1fr_0.8fr] lg:gap-16">
           <div className="max-w-sm">
             <BrandLogo size="sm" />
-            <ul className="mt-6 grid gap-1.5 text-sm">
+            <ul className="mt-6 grid gap-1.5 text-sm pointer-coarse:mt-3 pointer-coarse:gap-0">
               <li>
                 <a
                   href={`mailto:${siteConfig.email}`}
@@ -103,7 +103,7 @@ export default function Footer() {
             {linkGroups.map((group) => (
               <div key={group.title}>
                 <p className="apso-footer-title">{group.title}</p>
-                <ul className="mt-4 grid gap-2.5 text-sm">
+                <ul className="mt-4 grid gap-2.5 text-sm pointer-coarse:mt-1 pointer-coarse:gap-0">
                   {group.links.map((link) => (
                     <li key={link.href}>
                       <Link
@@ -129,7 +129,7 @@ export default function Footer() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="interactive hover:text-base-content"
+                className="apso-tap interactive hover:text-base-content"
               >
                 {link.label}
               </Link>

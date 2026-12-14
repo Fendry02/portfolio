@@ -118,7 +118,7 @@ export default function Header() {
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
           onClick={() => setMenuOpen((isOpen) => !isOpen)}
-          className="apso-nav-box interactive inline-flex w-12 max-sm:ml-auto cursor-pointer items-center justify-center lg:hidden"
+          className="apso-nav-box interactive inline-flex min-h-11 w-12 max-sm:ml-auto cursor-pointer items-center justify-center lg:hidden"
         >
           <span className="sr-only">
             {menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}

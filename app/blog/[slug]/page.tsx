@@ -191,7 +191,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           <p className="mx-auto mt-10 max-w-3xl">
             <Link
               href="/blog"
-              className="interactive text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
+              className="apso-tap interactive text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
             >
               ← Tous les guides
             </Link>

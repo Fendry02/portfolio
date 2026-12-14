@@ -400,7 +400,7 @@ export default function Jobs() {
                       href={role.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="interactive text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
+                      className="apso-tap interactive text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
                     >
                       Voir le site ↗
                     </a>
