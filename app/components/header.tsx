@@ -150,11 +150,13 @@ export default function Header() {
         </button>
       </div>
 
+      {/* Opens over the page, under the header: in the flow it pushed the
+          whole page down by its height. */}
       <nav
         id="mobile-navigation"
         aria-label="Navigation mobile"
         aria-hidden={!menuOpen}
-        className={`mx-auto mt-2 grid max-w-6xl overflow-hidden transition-[grid-template-rows,opacity,transform] ease-[var(--ease-qclay)] motion-reduce:transition-none lg:hidden ${
+        className={`absolute inset-x-4 top-full mx-auto mt-2 grid max-w-6xl overflow-hidden transition-[grid-template-rows,opacity,transform] ease-[var(--ease-qclay)] motion-reduce:transition-none lg:hidden ${
           menuOpen
             ? 'grid-rows-[1fr] translate-y-0 opacity-100 duration-300'
             : 'pointer-events-none grid-rows-[0fr] -translate-y-2 opacity-0 duration-200'
