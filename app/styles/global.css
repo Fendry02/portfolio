@@ -8,6 +8,20 @@
   themes: corporate;
 }
 
+/* Arial resized to Geist's width, so text keeps its line breaks when Geist
+   swaps in. Measured on the rendered text of six pages (Geist is 0.9737 of
+   next/font's default fallback, which used size-adjust 104.76%); the
+   overrides keep next/font's ascent and descent at the new size. Re-measure
+   if the font or the copy's language changes. */
+@font-face {
+  font-family: 'Geist Metric Fallback';
+  src: local('Arial');
+  size-adjust: 102%;
+  ascent-override: 98.54%;
+  descent-override: 28.92%;
+  line-gap-override: 0%;
+}
+
 :root {
   /* Brand blue. On the dark theme the "strong" shade is the text-safe one
      (≥4.5:1 on the near-black surfaces); buttons use --brand-blue and darken

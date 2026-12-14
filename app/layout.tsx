@@ -27,10 +27,15 @@ const handwriting = Caveat({
   display: 'swap',
 })
 
+// next/font's generated Arial fallback runs ~2.6% wider than Geist on this
+// site's French copy, so long headings wrapped one line longer until Geist
+// arrived, then jumped up. The metric-matched face is in global.css.
 const display = Geist({
   subsets: ['latin'],
   variable: '--font-display',
   display: 'swap',
+  adjustFontFallback: false,
+  fallback: ['Geist Metric Fallback'],
 })
 
 export default function RootLayout({

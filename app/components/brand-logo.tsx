@@ -25,8 +25,10 @@ export default function BrandLogo({
       className={`brand-logo inline-flex items-baseline leading-none ${className}`}
       aria-label="Benoit Bruynbroeck - retour à l'accueil"
     >
+      {/* Fixed to the width Caveat draws "B/B" at, so the header doesn't
+          shift when Caveat replaces its narrower fallback. */}
       <span
-        className={`brand-logo-mark font-[family-name:var(--font-handwriting)] font-bold tracking-tight ${sizeClass[size]} ${textColor}`}
+        className={`brand-logo-mark w-[calc(1.31em+4px)] whitespace-nowrap font-[family-name:var(--font-handwriting)] font-bold tracking-tight ${sizeClass[size]} ${textColor}`}
       >
         B<span className="mx-[2px] text-secondary">/</span>B
       </span>
