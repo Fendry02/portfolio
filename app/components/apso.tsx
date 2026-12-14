@@ -97,12 +97,9 @@ export function Breadcrumbs({
     >
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
         {items.map((item, index) => (
+          // The separator trails its item, so a long last crumb that wraps
+          // starts its line with text instead of a stray slash.
           <li key={item.name} className="flex items-center gap-2">
-            {index > 0 && (
-              <span aria-hidden="true" className="text-base-content/30">
-                /
-              </span>
-            )}
             {item.href ? (
               <Link
                 href={item.href}
@@ -113,6 +110,11 @@ export function Breadcrumbs({
             ) : (
               <span aria-current="page" className="text-base-content/80">
                 {item.name}
+              </span>
+            )}
+            {index < items.length - 1 && (
+              <span aria-hidden="true" className="text-base-content/30">
+                /
               </span>
             )}
           </li>

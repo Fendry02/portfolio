@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useState, ViewTransition } from 'react'
+import { useEffect, useRef, useState, ViewTransition } from 'react'
 
 import BrandLogo from './brand-logo'
 
@@ -30,6 +30,37 @@ const navItems: NavItem[] = [
 export default function Header() {
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
+  const headerRef = useRef<HTMLElement>(null)
+  const toggleRef = useRef<HTMLButtonElement>(null)
+
+  // An open menu gets out of the way: a tap outside it, Escape, or scrolling
+  // the page past a small threshold closes it, as a native sheet would.
+  useEffect(() => {
+    if (!menuOpen) return
+
+    const startY = window.scrollY
+    const close = () => setMenuOpen(false)
+    const onPointerDown = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) close()
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      close()
+      toggleRef.current?.focus()
+    }
+    const onScroll = () => {
+      if (Math.abs(window.scrollY - startY) > 48) close()
+    }
+
+    document.addEventListener('pointerdown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [menuOpen])
   const activeKey =
     pathname === '/'
       ? 'home'
@@ -44,7 +75,7 @@ export default function Header() {
               : undefined
 
   return (
-    <header className="apso-header">
+    <header ref={headerRef} className="apso-header">
       <div className="apso-header-shell mx-auto flex max-w-6xl items-stretch gap-1.5">
         <div className="apso-nav-box flex items-center px-3">
           <BrandLogo size="sm" />
@@ -81,6 +112,7 @@ export default function Header() {
         </Link>
 
         <button
+          ref={toggleRef}
           type="button"
           aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
           aria-expanded={menuOpen}

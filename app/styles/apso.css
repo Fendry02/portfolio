@@ -74,8 +74,10 @@
   border-radius: 1.125rem;
   background: color-mix(in oklch, var(--surface-page) 72%, transparent);
   padding: 0.3125rem;
+  /* Standard property only: the build adds the -webkit- copy for Safari. A
+     hand-written -webkit- line after it made the build drop the standard
+     one, so Chrome and Android drew the bar with no blur at all. */
   backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
 }
 
 .apso-nav-box {
@@ -119,8 +121,10 @@
 
 /* ─── Page transitions (React <ViewTransition>) ─── */
 
-/* The header stays put: only the page content and the active pill move. */
-.apso-header {
+/* The header stays put: only the page content and the active pill move.
+   The name sits on the bar, not on <header>: a named element is a backdrop
+   root, so naming the parent left the bar's blur nothing to blur. */
+.apso-header-shell {
   view-transition-name: site-header;
 }
 
