@@ -2,8 +2,7 @@
 :root {
   /* Spring-ish curve used by Vaul / Sonner. Snappy in, soft out. */
   --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-qclay: cubic-bezier(0.22, 1, 0.36, 1);
+  /* The site's one ease-out is --apso-ease-out, in apso.css. */
 
   /* Press feedback lands faster than anything else: the UI heard you. */
   --duration-press: 120ms;
@@ -26,7 +25,7 @@
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp var(--duration-slow) var(--ease-out) both;
+  animation: fadeInUp var(--duration-slow) var(--apso-ease-out) both;
 }
 
 @keyframes qclay-reveal {
@@ -62,7 +61,7 @@
 }
 
 .brand-logo {
-  animation: brand-logo-enter var(--duration-slow) var(--ease-out) both;
+  animation: brand-logo-enter var(--duration-slow) var(--apso-ease-out) both;
 }
 
 .brand-logo-mark {
@@ -119,6 +118,17 @@
   transition-duration: var(--duration-press);
 }
 
+/* A disabled control (the form while it sends) answers neither hover nor
+   press, and loses the sheen. */
+.interactive:disabled,
+.interactive:disabled:active {
+  transform: none;
+}
+
+.qclay-button:disabled::after {
+  animation: none;
+}
+
 .qclay-button {
   position: relative;
   overflow: hidden;
@@ -141,7 +151,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .qclay-button:hover::after {
-    animation: qclay-sheen 720ms var(--ease-qclay);
+    animation: qclay-sheen 720ms var(--apso-ease-out);
   }
 }
 
@@ -189,6 +199,7 @@
 
 .qclay-demo-block {
   background: oklch(100% 0 0 / 0.12);
+  transform: scaleX(0.35);
   transform-origin: left;
 }
 
@@ -216,7 +227,7 @@
 
 @keyframes qclay-demo-dot-done {
   0% {
-    transform: scale(0.7);
+    transform: scale(1);
   }
   60% {
     transform: scale(1.12);
@@ -287,7 +298,7 @@
 .qclay-demo.is-playing .qclay-demo-step {
   animation-name: qclay-demo-done;
   animation-duration: var(--duration-slow);
-  animation-timing-function: var(--ease-out);
+  animation-timing-function: var(--apso-ease-out);
 }
 
 .qclay-demo.is-playing .qclay-demo-dot {
@@ -299,7 +310,7 @@
 .qclay-demo.is-playing .qclay-demo-block {
   animation-name: qclay-demo-block-fill;
   animation-duration: 520ms;
-  animation-timing-function: var(--ease-qclay);
+  animation-timing-function: var(--apso-ease-out);
 }
 
 .qclay-demo.is-playing .qclay-demo-block--cta {
@@ -309,7 +320,7 @@
 .qclay-demo.is-playing .qclay-demo-chip {
   animation-name: qclay-demo-chip-done;
   animation-duration: var(--duration-slow);
-  animation-timing-function: var(--ease-out);
+  animation-timing-function: var(--apso-ease-out);
 }
 
 .qclay-demo.is-playing .qclay-demo-toast {
@@ -325,7 +336,7 @@
 }
 
 .qclay-demo.is-playing .qclay-demo-before {
-  animation: qclay-demo-strike 400ms var(--ease-out) 300ms both;
+  animation: qclay-demo-strike 400ms var(--apso-ease-out) 300ms both;
 }
 
 .qclay-subtle-card {
@@ -373,10 +384,10 @@
   background: var(--color-base-100);
   color: oklch(20.8% 0.042 265.755 / 0.8);
   transition:
-    background-color var(--duration-base) var(--ease-out),
-    border-color var(--duration-base) var(--ease-out),
-    color var(--duration-base) var(--ease-out),
-    transform var(--duration-press) var(--ease-out);
+    background-color var(--duration-base) var(--apso-ease-out),
+    border-color var(--duration-base) var(--apso-ease-out),
+    color var(--duration-base) var(--apso-ease-out),
+    transform var(--duration-press) var(--apso-ease-out);
 }
 
 @media (pointer: coarse) {
@@ -454,7 +465,7 @@ fieldset[aria-invalid='true'] .qclay-choice-pill {
 }
 
 .qclay-feedback-in {
-  animation: qclay-feedback-in var(--duration-slow) var(--ease-qclay) both;
+  animation: qclay-feedback-in var(--duration-slow) var(--apso-ease-out) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -472,6 +483,7 @@ fieldset[aria-invalid='true'] .qclay-choice-pill {
 
   .qclay-demo-block {
     background: oklch(100% 0 0 / 0.45);
+    transform: none;
   }
 
   .qclay-demo-block--cta {
@@ -502,7 +514,8 @@ fieldset[aria-invalid='true'] .qclay-choice-pill {
   .qclay-demo.is-playing .qclay-demo-toast,
   .qclay-demo.is-playing .qclay-demo-before,
   .qclay-spinner,
-  .qclay-feedback-in {
+  .qclay-feedback-in,
+  .qclay-button:hover::after {
     animation: none;
   }
   .brand-logo-mark,
@@ -545,7 +558,7 @@ fieldset[aria-invalid='true'] .qclay-choice-pill {
   inset: 0;
   z-index: 1;
   transition:
-    opacity 520ms var(--ease-qclay),
+    opacity 520ms var(--apso-ease-out),
     visibility 0s linear 0s;
 }
 
@@ -554,14 +567,14 @@ fieldset[aria-invalid='true'] .qclay-choice-pill {
   visibility: hidden;
   pointer-events: none;
   transition:
-    opacity 420ms var(--ease-qclay),
-    visibility 0s linear 420ms;
+    opacity 200ms var(--apso-ease-out),
+    visibility 0s linear 200ms;
 }
 
 .qclay-showreel-poster {
   object-fit: cover;
   transform: scale(1.001);
-  transition: transform 900ms var(--ease-qclay);
+  transition: transform 900ms var(--apso-ease-out);
 }
 
 .qclay-showreel-poster--portrait {
@@ -605,7 +618,7 @@ fieldset[aria-invalid='true'] .qclay-choice-pill {
     0 18px 44px oklch(20.8% 0.042 265.755 / 0.16);
   backdrop-filter: blur(14px) saturate(160%);
   cursor: pointer;
-  transition: scale var(--duration-base) var(--ease-out);
+  transition: scale var(--duration-base) var(--apso-ease-out);
 }
 
 /* Every showreel control acknowledges the press. `scale` (not `transform`)
@@ -649,7 +662,7 @@ fieldset[aria-invalid='true'] .qclay-choice-pill {
   content: '';
   border-radius: inherit;
   box-shadow: 0 0 0 0 oklch(54.6% 0.245 262.881 / 0.35);
-  animation: qclay-showreel-ring 2.8s var(--ease-out) 1.2s infinite;
+  animation: qclay-showreel-ring 2.8s var(--apso-ease-out) 1.2s 2;
 }
 
 @keyframes qclay-showreel-ring {
@@ -705,8 +718,8 @@ fieldset[aria-invalid='true'] .qclay-choice-pill {
   box-shadow: 0 14px 34px oklch(20.8% 0.042 265.755 / 0.16);
   backdrop-filter: blur(14px) saturate(160%);
   cursor: pointer;
-  animation: qclay-reveal var(--duration-reveal) var(--ease-qclay) 600ms both;
-  transition: scale var(--duration-base) var(--ease-out);
+  animation: qclay-reveal var(--duration-reveal) var(--apso-ease-out) 600ms both;
+  transition: scale var(--duration-base) var(--apso-ease-out);
 }
 
 .qclay-showreel-sound svg {
@@ -741,7 +754,7 @@ fieldset[aria-invalid='true'] .qclay-choice-pill {
   opacity: 0;
   visibility: hidden;
   transition:
-    opacity 420ms var(--ease-qclay),
+    opacity 420ms var(--apso-ease-out),
     visibility 0s linear 420ms;
 }
 
@@ -749,13 +762,13 @@ fieldset[aria-invalid='true'] .qclay-choice-pill {
   opacity: 1;
   visibility: visible;
   transition:
-    opacity 520ms var(--ease-qclay) 120ms,
+    opacity 520ms var(--apso-ease-out) 120ms,
     visibility 0s linear 0s;
 }
 
 .qclay-showreel-end > * {
   transform: translate3d(0, 0.75rem, 0);
-  transition: transform 620ms var(--ease-qclay) 160ms;
+  transition: transform 620ms var(--apso-ease-out) 160ms;
 }
 
 .qclay-showreel-screen[data-state='ended'] .qclay-showreel-end > * {
@@ -789,7 +802,7 @@ fieldset[aria-invalid='true'] .qclay-choice-pill {
   font-weight: 600;
   cursor: pointer;
   transition:
-    scale var(--duration-base) var(--ease-out),
+    scale var(--duration-base) var(--apso-ease-out),
     background-color var(--duration-fast) ease;
 }
 
@@ -828,7 +841,7 @@ fieldset[aria-invalid='true'] .qclay-choice-pill {
   display: inline-flex;
   align-items: baseline;
   gap: 0.5rem;
-  padding: 0.5rem 0.875rem;
+  padding: 0.6875rem 0.875rem;
   border: 1px solid oklch(20.8% 0.042 265.755 / 0.1);
   border-radius: 0.75rem;
   background: var(--surface-raised);
@@ -836,7 +849,7 @@ fieldset[aria-invalid='true'] .qclay-choice-pill {
   color: color-mix(in oklch, var(--color-base-content) 72%, transparent);
   cursor: pointer;
   transition:
-    scale var(--duration-base) var(--ease-out),
+    scale var(--duration-base) var(--apso-ease-out),
     border-color var(--duration-fast) ease,
     background-color var(--duration-fast) ease,
     color var(--duration-fast) ease;

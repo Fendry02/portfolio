@@ -126,6 +126,63 @@ html {
   figcaption {
     text-wrap: pretty;
   }
+
+  /* With the phone's text size turned up, one word can be wider than the
+     screen. Break it rather than scroll the page sideways. These only take
+     effect when a word does not fit, so normal sizes are unchanged. */
+  body {
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: anywhere;
+  }
+
+  /* A grid item defaults to min-width: auto, so one long word widens its
+     track, and with a single column the whole page. */
+  .grid > * {
+    min-width: 0;
+  }
+
+  /* Phones: no gray flash over a tapped link (every control has its own
+     :active state), no font inflation in landscape. */
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* One keyboard focus ring for every control, in the brand blue (the light
+     contact band swaps in its darker shade). In the base layer so the
+     focus-visible:outline-none utilities on stretched links still win. */
+  :focus-visible {
+    outline: 2px solid var(--brand-blue-strong);
+    outline-offset: 2px;
+  }
+
+  /* Taps fire at once: these never double-tap to zoom. */
+  a,
+  button,
+  label,
+  summary,
+  [role='button'] {
+    touch-action: manipulation;
+  }
+
+  /* Holding a control must not select its label or open the link callout.
+     Links in body copy stay selectable: only controls opt out. */
+  button,
+  summary,
+  [role='button'],
+  .apso-btn,
+  .apso-nav-link,
+  .qclay-choice-pill {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
 }
 
 .font-display {

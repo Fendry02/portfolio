@@ -167,7 +167,7 @@ export default function ServicePage({
               href="/realisations"
               className="apso-tap interactive text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
             >
-              Toutes les réalisations →
+              Toutes les réalisations <span aria-hidden="true">→</span>
             </Link>
           </div>
           <div className="mt-12">

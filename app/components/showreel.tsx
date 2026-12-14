@@ -153,7 +153,7 @@ export default function Showreel() {
           />
           <button
             type="button"
-            className="qclay-showreel-play interactive"
+            className="qclay-showreel-play"
             onClick={() => play()}
             aria-label="Lire la vidéo de présentation, 30 secondes, avec le son"
           >
@@ -170,7 +170,7 @@ export default function Showreel() {
         {muted && !isEnded && (
           <button
             type="button"
-            className="qclay-showreel-sound interactive"
+            className="qclay-showreel-sound"
             onClick={() => play(0)}
           >
             <SpeakerHighIcon size={18} weight="fill" aria-hidden="true" />
@@ -182,17 +182,14 @@ export default function Showreel() {
         <div className="qclay-showreel-end" inert={!isEnded}>
           <p className="qclay-showreel-end-title">Un projet en tête&nbsp;?</p>
           <div className="qclay-showreel-end-actions">
-            <a
-              href="#contact"
-              className="qclay-showreel-end-cta qclay-button interactive"
-            >
+            <a href="#contact" className="qclay-showreel-end-cta qclay-button">
               Discuter de mon projet
               <ArrowRightIcon size={18} weight="bold" aria-hidden="true" />
             </a>
             <button
               type="button"
               onClick={() => play(0)}
-              className="qclay-showreel-end-replay interactive"
+              className="qclay-showreel-end-replay"
             >
               <ArrowClockwiseIcon size={18} weight="bold" aria-hidden="true" />
               Revoir
@@ -208,7 +205,7 @@ export default function Showreel() {
             key={entry.label}
             type="button"
             onClick={() => play(entry.start)}
-            className="qclay-showreel-chapter interactive"
+            className="qclay-showreel-chapter"
             data-active={!isIdle && index === chapter}
           >
             <span className="qclay-showreel-chapter-time">

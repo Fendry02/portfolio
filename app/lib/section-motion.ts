@@ -14,7 +14,8 @@ import { gsap, SplitText } from '@/app/lib/gsap'
  */
 
 const enterAt = 'top 88%'
-const reveal = { duration: 0.8, ease: 'expo.out' } as const
+// power4.out is GSAP's match for the site's CSS ease-out (--apso-ease-out).
+const reveal = { duration: 0.8, ease: 'power4.out' } as const
 
 const startsBelowFold = (element: Element) =>
   element.getBoundingClientRect().top >= window.innerHeight
@@ -54,8 +55,8 @@ function revealHeadings() {
           timeline.from(self.lines, {
             yPercent: 110,
             duration: 0.9,
-            ease: 'expo.out',
-            stagger: 0.09,
+            ease: 'power4.out',
+            stagger: 0.06,
           })
 
           if (lead) {

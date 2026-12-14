@@ -125,24 +125,22 @@ export default function Header() {
           </span>
           <span
             aria-hidden="true"
-            className={`relative block h-4 w-5 text-base-content transition-transform duration-300 ease-[var(--ease-qclay)] motion-reduce:transition-none ${
+            className={`relative block h-4 w-5 text-base-content transition-transform duration-300 ease-[var(--apso-ease-out)] motion-reduce:transition-none ${
               menuOpen ? 'rotate-90' : 'rotate-0'
             }`}
           >
             <span
-              className={`absolute left-0 top-0 h-0.5 w-5 origin-center rounded-full bg-current transition-[transform,width] duration-300 ease-[var(--ease-qclay)] motion-reduce:transition-none ${
+              className={`absolute left-0 top-0 h-0.5 w-5 origin-center rounded-full bg-current transition-[translate,rotate] duration-300 ease-[var(--apso-ease-out)] motion-reduce:transition-none ${
                 menuOpen ? 'w-5 translate-y-[7px] rotate-45' : 'w-5'
               }`}
             />
             <span
-              className={`absolute left-0 top-[7px] h-0.5 rounded-full bg-current transition-[opacity,transform,width] duration-200 ease-[var(--ease-qclay)] motion-reduce:transition-none ${
-                menuOpen
-                  ? 'w-2 translate-x-3 opacity-0'
-                  : 'w-5 translate-x-0 opacity-100'
+              className={`absolute left-0 top-[7px] h-0.5 w-5 origin-right rounded-full bg-current transition-[opacity,scale] duration-200 ease-[var(--apso-ease-out)] motion-reduce:transition-none ${
+                menuOpen ? 'scale-x-40 opacity-0' : 'opacity-100'
               }`}
             />
             <span
-              className={`absolute bottom-0 left-0 h-0.5 w-5 origin-center rounded-full bg-current transition-transform duration-300 ease-[var(--ease-qclay)] motion-reduce:transition-none ${
+              className={`absolute bottom-0 left-0 h-0.5 w-5 origin-center rounded-full bg-current transition-transform duration-300 ease-[var(--apso-ease-out)] motion-reduce:transition-none ${
                 menuOpen ? '-translate-y-[7px] -rotate-45' : ''
               }`}
             />
@@ -156,7 +154,7 @@ export default function Header() {
         id="mobile-navigation"
         aria-label="Navigation mobile"
         aria-hidden={!menuOpen}
-        className={`absolute inset-x-4 top-full mx-auto mt-2 grid max-w-6xl overflow-hidden transition-[grid-template-rows,opacity,transform] ease-[var(--ease-qclay)] motion-reduce:transition-none lg:hidden ${
+        className={`absolute inset-x-4 top-full mx-auto mt-2 grid max-w-6xl overflow-hidden transition-[grid-template-rows,opacity,transform] ease-[var(--apso-ease-out)] motion-reduce:transition-none lg:hidden ${
           menuOpen
             ? 'grid-rows-[1fr] translate-y-0 opacity-100 duration-300'
             : 'pointer-events-none grid-rows-[0fr] -translate-y-2 opacity-0 duration-200'

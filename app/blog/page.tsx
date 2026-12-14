@@ -62,10 +62,14 @@ export default async function BlogIndexPage() {
       {/* Cards sit directly under the h1, so their titles are h2. */}
       <Section className="pt-0! lg:pt-0!">
         <div className="grid gap-4 md:grid-cols-2">
-          {posts.map((post) => (
+          {posts.map((post, index) => (
             <article
               key={post.slug}
-              className="apso-card apso-link-card flex flex-col p-7 sm:p-8"
+              className={`apso-card apso-link-card flex flex-col p-7 sm:p-8 ${
+                index === posts.length - 1 && posts.length % 2 === 1
+                  ? 'md:col-span-2'
+                  : ''
+              }`}
             >
               <h2 className="apso-card-title">
                 <Link

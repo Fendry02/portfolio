@@ -191,7 +191,7 @@ export default function WebsiteCreationLyonPage() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`Visiter le site ${example.name}`}
-                className={`apso-card apso-project apso-link-card interactive group flex flex-col p-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--brand-blue-strong)] ${
+                className={`apso-card apso-project apso-link-card group flex flex-col p-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--brand-blue-strong)] ${
                   index === 0 ? 'sm:col-span-2' : ''
                 }`}
               >

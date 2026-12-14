@@ -396,7 +396,7 @@ export default async function Home() {
             href="/realisations"
             className="apso-tap interactive mt-8 inline-flex text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
           >
-            Toutes les réalisations →
+            Toutes les réalisations <span aria-hidden="true">→</span>
           </Link>
         </div>
       </section>
@@ -460,7 +460,7 @@ export default async function Home() {
             href="/services"
             className="apso-tap interactive text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
           >
-            Comparer tous les services →
+            Comparer tous les services <span aria-hidden="true">→</span>
           </Link>
           <a href="#contact" className="apso-btn interactive">
             Partagez-moi votre projet
@@ -560,7 +560,8 @@ export default async function Home() {
             href="/blog"
             className="apso-tap interactive mt-8 inline-flex text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
           >
-            Tous les guides web et automatisation →
+            Tous les guides web et automatisation{' '}
+            <span aria-hidden="true">→</span>
           </Link>
         </div>
       </section>

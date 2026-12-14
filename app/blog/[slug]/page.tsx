@@ -76,7 +76,7 @@ const proseClasses = [
   'prose-h2:mt-16 prose-h2:text-[clamp(1.75rem,3vw,2.25rem)] prose-h2:leading-[1.15]',
   'prose-h3:text-2xl',
   'prose-p:leading-8',
-  'prose-a:font-medium prose-a:underline-offset-4 prose-a:no-underline prose-a:hover:underline',
+  'prose-a:font-medium prose-a:underline-offset-4 prose-a:underline prose-a:decoration-[color:var(--brand-blue-strong)]/40 prose-a:hover:decoration-current',
   'prose-strong:font-semibold',
   'prose-code:rounded-md prose-code:bg-[color:var(--surface-raised)] prose-code:px-1.5 prose-code:py-0.5 prose-code:font-normal prose-code:before:content-none prose-code:after:content-none',
   'prose-pre:rounded-xl prose-pre:border prose-pre:border-[color:var(--surface-line)]',
@@ -193,7 +193,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               href="/blog"
               className="apso-tap interactive text-sm font-medium text-[color:var(--brand-blue-strong)] hover:underline"
             >
-              ← Tous les guides
+              <span aria-hidden="true">←</span> Tous les guides
             </Link>
           </p>
         </div>

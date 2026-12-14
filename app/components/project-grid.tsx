@@ -25,7 +25,13 @@ export default function ProjectGrid({
       {caseStudies.map((caseStudy, index) => (
         <article
           key={caseStudy.slug}
-          className="apso-card apso-project apso-link-card p-3"
+          // An odd count would leave the last card alone on the left: center
+          // it on its own row instead, at the same size as the others.
+          className={`apso-card apso-project apso-link-card p-3 ${
+            index === caseStudies.length - 1 && caseStudies.length % 2 === 1
+              ? 'md:col-span-2 md:mx-auto md:w-[calc(50%-0.5rem)]'
+              : ''
+          }`}
         >
           <div className="apso-shot aspect-[16/10]">
             <Image

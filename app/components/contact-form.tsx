@@ -25,14 +25,14 @@ const projectTypeIcons: Record<(typeof PROJECT_TYPES)[number], Icon> = {
 }
 
 const fieldBase =
-  'w-full rounded-lg border bg-base-100 px-4 py-3 text-base text-base-content transition focus:border-[color:var(--brand-blue)] focus:outline-none focus:ring-2 focus:ring-[color:var(--brand-blue)]'
+  'w-full rounded-lg border bg-base-100 px-4 py-3 text-base text-base-content focus:border-[color:var(--brand-blue)] focus:outline-none focus:ring-2 focus:ring-[color:var(--brand-blue)]'
 const labelBase = 'mb-1.5 block text-sm font-medium text-base-content/75'
 // Every field keeps one line under it for its error, empty until needed, so
 // an error arriving from the server never pushes the submit button down.
 const errorLine = 'mt-1 min-h-5 text-sm leading-5 text-red-600'
 
 function fieldClass(hasError: boolean): string {
-  return `${fieldBase} ${hasError ? 'border-red-400' : 'border-base-300'}`
+  return `${fieldBase} ${hasError ? 'border-red-600 aria-invalid:focus:border-red-600 aria-invalid:focus:ring-red-600/30' : 'border-base-300'}`
 }
 
 export default function ContactForm() {
@@ -83,6 +83,7 @@ export default function ContactForm() {
             name="name"
             type="text"
             required
+            maxLength={80}
             autoComplete="name"
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? 'name-error' : undefined}
@@ -185,7 +186,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={pending}
-          className="interactive qclay-button inline-flex items-center justify-center gap-2 rounded-lg bg-[color:var(--brand-blue)] px-5 py-3 text-sm font-medium text-white hover:bg-[color:var(--brand-blue-hover)] disabled:cursor-not-allowed disabled:opacity-70"
+          className="interactive qclay-button inline-flex items-center justify-center gap-2 rounded-lg bg-[color:var(--brand-blue)] px-5 py-3 text-sm font-medium text-white enabled:hover:bg-[color:var(--brand-blue-hover)] disabled:cursor-not-allowed disabled:opacity-70"
         >
           {pending ? (
             <>
@@ -211,7 +212,7 @@ export default function ContactForm() {
         <div
           role="status"
           aria-live="polite"
-          className="qclay-feedback-in qclay-subtle-card flex flex-col justify-center rounded-xl border border-base-300 bg-base-100 p-8 text-center"
+          className="qclay-feedback-in flex flex-col justify-center rounded-xl border border-base-300 bg-base-100 p-8 text-center"
         >
           <p className="text-lg font-semibold tracking-tight">
             Message envoyé, merci&nbsp;!

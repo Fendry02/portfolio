@@ -84,7 +84,8 @@ export default function RootLayout({
 }
 
 export const viewport: Viewport = {
-  themeColor: '#141416',
+  // The page background at the very top, so the browser bar blends in.
+  themeColor: '#0d0e10',
   colorScheme: 'dark',
 }
 
